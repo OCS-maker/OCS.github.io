@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  OCS · POLIVIRTUAL (polivirtual.html)
+  --------------------------------------------------------------------------
+  Se llega aquí desde index.html → III · Apoyo académico → POLIVIRTUAL.
+  Usa los mismos estilos, tema día/noche y transición binaria que index.html.
+
+  Está dividida en 2 ramas:
+    #matematicas  Álgebra, Geometría y Trigonometría, Geometría Analítica,
+                  Cálculo Diferencial y Cálculo Integral
+    #quimica      Química II y Química III
+
+  ➜ IMAGEN de una materia: guarda tu imagen en assets/img/polivirtual/
+    (por ejemplo algebra.jpg) y cambia el src="...en-blanco.svg" de esa materia.
+  ➜ DESCRIPCIÓN: escribe dentro del <p> marcado con "ESCRIBE AQUÍ".
+  ➜ AGREGAR otra materia: copia un bloque <article class="tarjeta"> completo.
+  ➜ BOTÓN "Obtener": abre WhatsApp con tu número (525579928461) y un mensaje
+    con el nombre de la materia. Para cambiar el número, busca 525579928461.
+  ==========================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POLIVIRTUAL | OCS</title>
+  <meta name="description" content="Apoyo en materias de POLIVIRTUAL: Matemáticas y Química.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/img/ocs-logo.png">
+
+  <!-- Tipografías (las mismas que index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+
+  <!-- Estilos del sitio -->
+  <link rel="stylesheet" href="assets/css/ocs.css">
+  <link rel="stylesheet" href="assets/css/loader.css">
+
+  <!-- Tema día/noche y transición binaria (sin "defer", igual que en index.html) -->
+  <script src="assets/js/tema.js"></script>
+  <script src="assets/js/loader.js"></script>
+</head>
+<body>
+
+  <!-- ===================================================================
+       ENCABEZADO (igual al de index.html; las pestañas regresan allá)
+       =================================================================== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a href="index.html#inicio" class="logo" aria-label="OCS · Inicio">
+        <img src="assets/img/ocs-logo.png" alt="OCS" width="700" height="238">
+      </a>
+
+      <nav class="pestanas" aria-label="Secciones">
+        <a class="pestana" href="index.html#inicio">Inicio</a>
+        <a class="pestana" href="index.html#desarrollo-web"><span class="pestana__num">I</span>Desarrollo web</a>
+        <a class="pestana" href="index.html#cursos"><span class="pestana__num">II</span>Cursos</a>
+        <!-- aria-current="page" marca esta pestaña como activa -->
+        <a class="pestana" href="index.html#apoyo-academico" aria-current="page"><span class="pestana__num">III</span>Apoyo académico</a>
+        <a class="pestana" href="index.html#sobre-mi"><span class="pestana__num">IV</span>Sobre mí</a>
+      </nav>
+
+      <button class="boton-tema" type="button" data-cambiar-tema aria-label="Cambiar entre modo día y modo noche" title="Día / Noche (automático según la hora de México)">
+        <svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icono-luna" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5a8.5 8.5 0 1 1-9-11.4 7 7 0 0 0 9 11.4z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- "panel is-activa" = mismo espaciado y animación de entrada que las pestañas -->
+    <section class="panel is-activa">
+      <div class="contenedor">
+
+        <div class="seccion-cabecera">
+          <p class="etiqueta">III · 011 — Apoyo académico · POLIVIRTUAL</p>
+          <h1 class="titulo">Materias de <em>POLIVIRTUAL.</em></h1>
+          <p class="subtitulo">
+            Elige tu materia. Están divididas en dos ramas: Matemáticas y Química.
+          </p>
+          <!-- Botones para saltar a cada rama -->
+          <div class="ramas-nav" style="margin-top: 28px">
+            <a class="chip" href="#matematicas">∫ Matemáticas</a>
+            <a class="chip" href="#quimica">⚗ Química</a>
+            <a class="chip" href="index.html#apoyo-academico">← Volver</a>
+          </div>
+        </div>
+
+
+        <!-- =============================================================
+             RAMA 1 · MATEMÁTICAS
+             ============================================================= -->
+        <div class="rama" id="matematicas">
+          <p class="etiqueta">Rama 01 · Matemáticas</p>
+          <h2 class="titulo-2">Matemáticas</h2>
+
+          <div class="rejilla rejilla--3">
+
+            <!-- Materia: Álgebra -->
+            <article class="tarjeta">
+              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen, p. ej. "algebra.jpg" -->
+              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Álgebra" width="600" height="400">
+              <div class="tarjeta__cuerpo">
+                <span class="tarjeta__tipo">Matemáticas</span>
+                <h3>Álgebra</h3>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+                <p></p>
+                <div class="botones">
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20%C3%81lgebra" target="_blank" rel="noopener noreferrer">Obtener</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Materia: Geometría y Trigonometría -->
+            <article class="tarjeta">
+              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
+              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Geometría y Trigonometría" width="600" height="400">
+              <div class="tarjeta__cuerpo">
+                <span class="tarjeta__tipo">Matemáticas</span>
+                <h3>Geometría y Trigonometría</h3>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+                <p></p>
+                <div class="botones">
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa" target="_blank" rel="noopener noreferrer">Obtener</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Materia: Geometría Analítica -->
+            <article class="tarjeta">
+              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
+              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Geometría Analítica" width="600" height="400">
+              <div class="tarjeta__cuerpo">
+                <span class="tarjeta__tipo">Matemáticas</span>
+                <h3>Geometría Analítica</h3>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+                <p></p>
+                <div class="botones">
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20Anal%C3%ADtica" target="_blank" rel="noopener noreferrer">Obtener</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Materia: Cálculo Diferencial -->
+            <article class="tarjeta">
+              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
+              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Cálculo Diferencial" width="600" height="400">
+              <div class="tarjeta__cuerpo">
+                <span class="tarjeta__tipo">Matemáticas</span>
+                <h3>Cálculo Diferencial</h3>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+                <p></p>
+                <div class="botones">
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Diferencial" target="_blank" rel="noopener noreferrer">Obtener</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Materia: Cálculo Integral -->
+            <article class="tarjeta">
+              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
+              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Cálculo Integral" width="600" height="400">
+              <div class="tarjeta__cuerpo">
+                <span class="tarjeta__tipo">Matemáticas</span>
+                <h3>Cálculo Integral</h3>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+                <p></p>
+                <div class="botones">
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Integral" target="_blank" rel="noopener noreferrer">Obtener</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+
+        <!-- =============================================================
+             RAMA 2 · QUÍMICA
+             ============================================================= -->
+        <div class="rama" id="quimica">
+          <p class="etiqueta">Rama 10 · Química</p>
+          <h2 class="titulo-2">Química</h2>
+
+          <div class="rejilla rejilla--3">
+
+            <!-- Materia: Química II -->
+            <article class="tarjeta">
+              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
+              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Química II" width="600" height="400">
+              <div class="tarjeta__cuerpo">
+                <span class="tarjeta__tipo">Química</span>
+                <h3>Química II</h3>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+                <p></p>
+                <div class="botones">
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20II" target="_blank" rel="noopener noreferrer">Obtener</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Materia: Química III -->
+            <article class="tarjeta">
+              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
+              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Química III" width="600" height="400">
+              <div class="tarjeta__cuerpo">
+                <span class="tarjeta__tipo">Química</span>
+                <h3>Química III</h3>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+                <p></p>
+                <div class="botones">
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20III" target="_blank" rel="noopener noreferrer">Obtener</a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span>© 2026 OCS · <span class="mono">01001111 01000011 01010011</span></span>
+      <nav class="pie__enlaces" aria-label="Enlaces del pie">
+        <a href="index.html#desarrollo-web">Desarrollo web</a>
+        <a href="index.html#cursos">Cursos</a>
+        <a href="index.html#apoyo-academico">Apoyo académico</a>
+        <a href="index.html#sobre-mi">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

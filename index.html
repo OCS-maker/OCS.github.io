@@ -1,362 +1,535 @@
 <!DOCTYPE html>
+<!--
+  ==========================================================================
+  OCS · PÁGINA PRINCIPAL (index.html)
+  --------------------------------------------------------------------------
+  Estructura del proyecto:
+    index.html              ← esta página (todas las pestañas viven aquí)
+    assets/css/ocs.css      ← colores, tipografía y diseño de todo el sitio
+    assets/css/loader.css   ← diseño de la pantalla de carga binaria
+    assets/js/tema.js       ← cambia día/noche según la hora de México
+    assets/js/loader.js     ← pantalla de carga / transición 101010
+    assets/js/app.js        ← lógica de las pestañas y aviso de cookies
+    assets/img/             ← imágenes (puedes reemplazarlas por las tuyas)
+
+  Cómo está organizada esta página:
+    <header>  encabezado con logo, pestañas y botón día/noche
+    <main>    5 secciones (<section class="panel">), solo se ve una a la vez:
+                #inicio            Portada
+                #desarrollo-web    I   · Desarrollo web
+                #cursos            II  · Cursos
+                #apoyo-academico   III · Apoyo académico
+                #sobre-mi          IV  · Sobre mí, redes y contacto
+    <footer>  pie de página
+
+  ➜ Para AGREGAR un curso o producto: copia un bloque <article class="tarjeta">
+    completo dentro de la sección que quieras y cambia textos, imagen y enlace.
+  ➜ Para CAMBIAR una imagen: pon tu archivo en assets/img/ y cambia el "src".
+  ➜ Para CAMBIAR el número de WhatsApp: busca "525579928461" y reemplázalo.
+  ==========================================================================
+-->
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OCS | Plataforma Educativa</title>
-  <script>
-    (function () {
-      var saved = localStorage.getItem('ocsTheme');
-      document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
-    })();
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            fondo: '#0d0d0d',
-            blanco: '#f5f5f5',
-            gris: '#353535',
-            esmeralda: '#1f4228'
-          },
-          boxShadow: {
-            suavizado: '0 20px 50px rgba(0,0,0,0.35)'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background: #0d0d0d;
-      color: #f5f5f5;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    .font-serifa {
-      font-family: "Georgia", "Times New Roman", serif;
-    }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCS</title>
+  <meta name="description" content="OCS: desarrollo web para negocios, cursos de ingreso a IPN y UNAM, apoyo académico (ETS, POLIVIRTUAL) y plantillas de Notion.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/img/ocs-logo.png">
 
-    /* --- Selector de tema (modo claro / oscuro) --- */
-    #theme-toggle .icon-sun,
-    #theme-toggle .icon-moon {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      transition: transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s ease;
-    }
-    html:not([data-theme="light"]) #theme-toggle .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
-    html:not([data-theme="light"]) #theme-toggle .icon-moon { opacity: 0; transform: rotate(80deg) scale(.4); }
-    html[data-theme="light"] #theme-toggle .icon-sun { opacity: 0; transform: rotate(-80deg) scale(.4); }
-    html[data-theme="light"] #theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
-    #theme-toggle:active { transform: scale(.92); }
+  <!-- Tipografías (Google Fonts): títulos, texto y "código" -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
 
-    /* --- Modo claro: sobreescribe la paleta oscura por defecto --- */
-    html[data-theme="light"] body { background: #f7f7f3 !important; color: #16160f !important; }
-    html[data-theme="light"] .bg-fondo { background-color: #f7f7f3 !important; }
-    html[data-theme="light"] .bg-fondo\/95 { background-color: rgba(247,247,243,.95) !important; }
-    html[data-theme="light"] .text-blanco { color: #16160f !important; }
+  <!-- Estilos del sitio -->
+  <link rel="stylesheet" href="assets/css/ocs.css">
+  <link rel="stylesheet" href="assets/css/loader.css">
 
-    html[data-theme="light"] .text-white { color: #15150f !important; }
-    html[data-theme="light"] .text-white\/60 { color: rgba(21,21,15,.6) !important; }
-    html[data-theme="light"] .text-white\/70 { color: rgba(21,21,15,.68) !important; }
-    html[data-theme="light"] .text-white\/75 { color: rgba(21,21,15,.72) !important; }
-    html[data-theme="light"] .text-white\/80 { color: rgba(21,21,15,.78) !important; }
-
-    html[data-theme="light"] .border-white\/5 { border-color: rgba(21,21,15,.08) !important; }
-    html[data-theme="light"] .border-white\/10 { border-color: rgba(21,21,15,.12) !important; }
-    html[data-theme="light"] .border-white\/15 { border-color: rgba(21,21,15,.16) !important; }
-
-    html[data-theme="light"] .bg-white\/5 { background-color: rgba(21,21,15,.045) !important; }
-    html[data-theme="light"] .bg-black\/70 { background-color: rgba(0,0,0,.4) !important; }
-
-    html[data-theme="light"] .bg-\[\#111111\],
-    html[data-theme="light"] .bg-\[\#101010\],
-    html[data-theme="light"] .bg-\[\#151515\] { background-color: #ffffff !important; }
-    html[data-theme="light"] .bg-\[\#121212\] { background-color: #efeee6 !important; }
-    html[data-theme="light"] .bg-\[\#0f0f0f\] { background-color: #f4f3ed !important; }
-    html[data-theme="light"] .bg-\[\#060606\] { background-color: #eeede4 !important; }
-
-    html[data-theme="light"] .ring-white\/10 { --tw-ring-color: rgba(21,21,15,.12) !important; }
-
-    html[data-theme="light"] .hover\:text-white:hover { color: #0d0d0d !important; }
-    html[data-theme="light"] .hover\:bg-white\/10:hover { background-color: rgba(21,21,15,.08) !important; }
-  </style>
+  <!-- 1º el tema (día/noche) y 2º la pantalla de carga. Van SIN "defer"
+       a propósito para que se apliquen antes de que se vea la página. -->
+  <script src="assets/js/tema.js"></script>
+  <script src="assets/js/loader.js"></script>
+  <!-- Lógica de pestañas (se ejecuta cuando la página ya cargó) -->
+  <script src="assets/js/app.js" defer></script>
 </head>
-<body class="min-h-screen bg-fondo text-blanco">
-  <!-- Header / Navbar -->
-  <header class="sticky top-0 z-50 bg-fondo/95 backdrop-blur-sm border-b border-white/5">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-      <div class="flex items-center gap-3">
-        <a href="#" class="font-serifa text-xl tracking-[0.35em] uppercase text-white">OCS</a>
-        <button id="theme-toggle" type="button" title="Cambiar a modo claro / oscuro" aria-label="Cambiar a modo claro u oscuro" class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:border-esmeralda hover:bg-esmeralda/10">
-          <svg class="icon-sun h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.5 14.5a8.5 8.5 0 1 1-9-11.4 7 7 0 0 0 9 11.4z"></path>
-          </svg>
-        </button>
-      </div>
-      <nav class="hidden gap-8 text-sm font-medium md:flex">
-        <a href="#inicio" class="hover:text-esmeralda transition">Inicio</a>
-        <a href="#cursos" class="hover:text-esmeralda transition">Cursos</a>
-        <a href="#metodologia" class="hover:text-esmeralda transition">Ingreso Universidad</a>
-        <a href="#metodologia" class="hover:text-esmeralda transition">Metodología</a>
-        <a href="RedesSociales.html" class="hover:text-esmeralda transition">Redes Sociales</a>
-        <a href="#contacto" class="hover:text-esmeralda transition">Contacto</a>
+<body>
+
+  <!-- ===================================================================
+       ENCABEZADO: logo + pestañas + botón día/noche
+       Cada pestaña apunta al id de una <section class="panel"> de abajo.
+       =================================================================== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a href="#inicio" class="logo" aria-label="OCS · Inicio">
+        <img src="assets/img/ocs-logo.png" alt="OCS" width="700" height="238">
+      </a>
+
+      <nav class="pestanas" aria-label="Secciones">
+        <a class="pestana" href="#inicio">Inicio</a>
+        <a class="pestana" href="#desarrollo-web"><span class="pestana__num">I</span>Desarrollo web</a>
+        <a class="pestana" href="#cursos"><span class="pestana__num">II</span>Cursos</a>
+        <a class="pestana" href="#apoyo-academico"><span class="pestana__num">III</span>Apoyo académico</a>
+        <a class="pestana" href="#sobre-mi"><span class="pestana__num">IV</span>Sobre mí</a>
       </nav>
+
+      <!-- Botón día/noche (lo controla assets/js/tema.js) -->
+      <button class="boton-tema" type="button" data-cambiar-tema aria-label="Cambiar entre modo día y modo noche" title="Día / Noche (automático según la hora de México)">
+        <svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icono-luna" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5a8.5 8.5 0 1 1-9-11.4 7 7 0 0 0 9 11.4z"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <main id="inicio" class="relative overflow-hidden">
-    <div class="mx-auto flex max-w-7xl items-center gap-12 px-6 py-20 lg:py-28">
-      <div class="max-w-2xl space-y-8">
-        <p class="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.3em] text-white/70">Educación de alto rendimiento</p>
-        <h1 class="font-serifa text-5xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl">
-          Tu camino al éxito universitario con claridad y rigor.
-        </h1>
-        <p class="text-base leading-8 text-white/80 sm:text-lg">
-          UNIMOS LA LÓGICA Y LA TECNOLOGÍA | PARA DESBLOQUEAR TU MÁXIMO NIVEL. Preparación especializada para exámenes de ingreso (UNAM, IPN), matemáticas avanzadas, cálculo y desarrollo web.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="#cursos" class="inline-flex items-center justify-center rounded-full bg-esmeralda px-7 py-3 text-sm font-semibold text-white transition hover:bg-esmeralda/90">Explorar Cursos</a>
-          <a href="https://wa.me/525579928461?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20cursos" target="_blank" rel="noreferrer noopener" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-white transition hover:border-esmeralda hover:bg-white/10">Inscribirme</a>
-        </div>
-      </div>
-      <div class="hidden lg:block">
-        <div class="relative rounded-[32px] border border-white/10 bg-white/5 p-10 shadow-suavizado">
-          <div class="space-y-6">
-            <div class="rounded-3xl bg-[#111111] p-6">
-              <p class="text-xs uppercase tracking-[0.35em] text-white/60">OCS</p>
-              <h2 class="mt-4 text-3xl font-semibold text-white">Metodología premium</h2>
-              <p class="mt-3 text-sm leading-7 text-white/70">Acompañamiento, práctica guiada y exposición al examen real.</p>
+  <main>
+
+    <!-- =================================================================
+         INICIO (portada)
+         ================================================================= -->
+    <section class="panel" id="inicio" data-titulo="Inicio">
+      <div class="contenedor">
+        <div class="portada">
+          <div>
+            <p class="etiqueta">Lógica · Cálculo · Código</p>
+            <h1 class="titulo">Unimos la lógica y la tecnología para <em>desbloquear tu máximo nivel.</em></h1>
+            <p class="subtitulo">
+              Sitios web a la medida para tu negocio, preparación para el examen de ingreso
+              al IPN y la UNAM, y apoyo académico para que avances con claridad y rigor.
+            </p>
+            <div class="botones">
+              <a class="boton" href="#cursos">Explorar cursos</a>
+              <a class="boton boton--secundario" href="#desarrollo-web">Quiero mi sitio web</a>
             </div>
-            <div class="grid gap-4">
-              <div class="rounded-3xl border border-white/10 bg-[#121212] p-5">
-                <p class="text-sm text-white/70">Programa exclusivo</p>
-                <p class="mt-3 text-xl font-semibold text-white">Éxito en ingreso</p>
-              </div>
-              <div class="rounded-3xl border border-white/10 bg-[#121212] p-5">
-                <p class="text-sm text-white/70">Conexión lógica</p>
-                <p class="mt-3 text-xl font-semibold text-white">Cálculo y razonamiento</p>
-              </div>
+          </div>
+
+          <!-- Tarjeta con el logo y fondo binario -->
+          <div class="portada__arte" aria-hidden="true">
+            <p class="portada__binario" data-binario></p>
+            <img class="portada__logo" src="assets/img/ocs-logo.png" alt="" width="700" height="238">
+            <div class="portada__formulas">
+              <span class="chip mono">∫ f(x) dx</span>
+              <span class="chip mono">dy/dx</span>
+              <span class="chip mono">&lt;/&gt;</span>
+              <span class="chip mono">if (meta) { lograr(); }</span>
             </div>
           </div>
         </div>
+
+        <!-- Accesos rápidos a cada pestaña (el número binario es decorativo) -->
+        <div class="accesos">
+          <a class="acceso" href="#desarrollo-web">
+            <div class="acceso__num">I</div><div class="acceso__bin">001</div>
+            <h3>Desarrollo web</h3>
+            <p>Tu negocio en internet con un sitio hecho a la medida.</p>
+          </a>
+          <a class="acceso" href="#cursos">
+            <div class="acceso__num">II</div><div class="acceso__bin">010</div>
+            <h3>Cursos</h3>
+            <p>Examen de admisión, asesorías y más.</p>
+          </a>
+          <a class="acceso" href="#apoyo-academico">
+            <div class="acceso__num">III</div><div class="acceso__bin">011</div>
+            <h3>Apoyo académico</h3>
+            <p>ETS, POLIVIRTUAL y plantillas de Notion.</p>
+          </a>
+          <a class="acceso" href="#sobre-mi">
+            <div class="acceso__num">IV</div><div class="acceso__bin">100</div>
+            <h3>Sobre mí</h3>
+            <p>Quién soy, qué hago y cómo contactarme.</p>
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
+
+
+    <!-- =================================================================
+         I · DESARROLLO WEB
+         ================================================================= -->
+    <section class="panel" id="desarrollo-web" data-titulo="Desarrollo web" hidden>
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <p class="etiqueta">I · 001 — Desarrollo web</p>
+          <h2 class="titulo">Un sitio web <em>personalizado</em> para tu negocio.</h2>
+          <p class="subtitulo">
+            Diseño y programo páginas para negocios de cualquier tipo: rápidas, elegantes,
+            adaptadas a celular y listas para que tus clientes te encuentren y te escriban.
+          </p>
+        </div>
+
+        <!-- Imágenes de la sección (cámbialas por capturas de tus proyectos) -->
+        <div class="galeria">
+          <img src="assets/img/web-desarrollo.svg" alt="Ilustración de un sitio web de negocio en un navegador" width="600" height="400">
+          <img src="assets/img/web-movil.svg" alt="Ilustración del mismo sitio adaptado a celular" width="600" height="400">
+        </div>
+
+        <h3 class="titulo-2">¿Qué incluye?</h3>
+        <div class="caracteristicas">
+          <div class="caracteristica">
+            <div class="caracteristica__icono">&lt;/&gt;</div>
+            <h4>Diseño a la medida</h4>
+            <p>Colores, logo y estilo de tu marca; nada de plantillas genéricas.</p>
+          </div>
+          <div class="caracteristica">
+            <div class="caracteristica__icono">▯</div>
+            <h4>Adaptado a celular</h4>
+            <p>Se ve bien en teléfono, tableta y computadora.</p>
+          </div>
+          <div class="caracteristica">
+            <div class="caracteristica__icono">✆</div>
+            <h4>Botón de WhatsApp</h4>
+            <p>Tus clientes te escriben con un clic: pedidos, citas o cotizaciones.</p>
+          </div>
+          <div class="caracteristica">
+            <div class="caracteristica__icono">⌕</div>
+            <h4>Visible en Google</h4>
+            <p>Estructura y textos optimizados (SEO básico) para que te encuentren.</p>
+          </div>
+          <div class="caracteristica">
+            <div class="caracteristica__icono">www</div>
+            <h4>Dominio y publicación</h4>
+            <p>Te ayudo a publicar el sitio con tu propio dominio.</p>
+          </div>
+          <div class="caracteristica">
+            <div class="caracteristica__icono">↻</div>
+            <h4>Mantenimiento</h4>
+            <p>Actualizaciones de menú, precios, fotos o promociones cuando lo necesites.</p>
+          </div>
+        </div>
+
+        <h3 class="titulo-2">Ideal para</h3>
+        <!-- Agrega o quita giros de negocio aquí -->
+        <div class="chips">
+          <span class="chip">Restaurantes y cafeterías</span>
+          <span class="chip">Consultorios</span>
+          <span class="chip">Tiendas y catálogos</span>
+          <span class="chip">Profesionistas independientes</span>
+          <span class="chip">Escuelas y academias</span>
+          <span class="chip">Talleres y servicios</span>
+          <span class="chip">Emprendimientos</span>
+        </div>
+
+        <h3 class="titulo-2">Proceso</h3>
+        <!-- Los números de cada paso están en binario: 1, 2, 3, 4 -->
+        <div class="pasos">
+          <div class="paso"><div class="paso__num">01</div><h4>Plática</h4><p>Me cuentas de tu negocio, objetivos y lo que necesitas.</p></div>
+          <div class="paso"><div class="paso__num">10</div><h4>Diseño</h4><p>Te muestro una propuesta visual para que la apruebes.</p></div>
+          <div class="paso"><div class="paso__num">11</div><h4>Desarrollo</h4><p>Programo el sitio y lo pruebo en todos los dispositivos.</p></div>
+          <div class="paso"><div class="paso__num">100</div><h4>Lanzamiento</h4><p>Lo publicamos y te explico cómo actualizarlo.</p></div>
+        </div>
+
+        <div class="llamado">
+          <h3 class="titulo" style="font-size: clamp(1.6rem, 3.5vw, 2.4rem)">¿Listo para llevar tu negocio a internet?</h3>
+          <p class="subtitulo">Cotiza sin compromiso. Respondo por WhatsApp.</p>
+          <div class="botones">
+            <a class="boton" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Cotizar mi sitio web</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================
+         II · CURSOS
+         Para agregar un curso nuevo: copia un <article class="tarjeta">
+         y pégalo dentro de <div class="rejilla rejilla--3">.
+         ================================================================= -->
+    <section class="panel" id="cursos" data-titulo="Cursos" hidden>
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <p class="etiqueta">II · 010 — Cursos</p>
+          <h2 class="titulo">Prepárate con <em>método</em> y práctica real.</h2>
+          <p class="subtitulo">
+            Cursos y asesorías para el examen de ingreso a nivel superior (IPN y UNAM),
+            matemáticas y cálculo. Iré agregando más contenido aquí.
+          </p>
+        </div>
+
+        <div class="rejilla rejilla--3">
+
+          <!-- Curso: Examen de admisión (Notion) -->
+          <article class="tarjeta">
+            <img class="tarjeta__img" src="assets/img/cursos-notion.svg" alt="Ilustración del curso de examen de admisión en Notion" width="600" height="400">
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo">Notion · IPN · UNAM</span>
+              <h3>Examen de admisión</h3>
+              <p>Curso completo en Notion: temario por materia, ejercicios resueltos, exámenes reales y guías.</p>
+              <ul class="lista">
+                <li>Matemáticas, física, química y más</li>
+                <li>Simulacros y revisión de respuestas</li>
+                <li>Acceso desde cualquier dispositivo</li>
+              </ul>
+              <div class="botones">
+                <a class="boton boton--pequeno" href="https://wry-grill-2b0.notion.site/EXAMEN-DE-ADMISI-N-IPN-UNAM-16c1ae44eb048083b6c3d9e747257754" target="_blank" rel="noopener noreferrer">Abrir curso en Notion</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Curso: Agenda de asesorías -->
+          <article class="tarjeta">
+            <img class="tarjeta__img" src="assets/img/cursos-agenda.svg" alt="Ilustración de una agenda de asesorías" width="600" height="400">
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo">Asesorías 1 a 1</span>
+              <h3>Agenda de asesorías</h3>
+              <p>Reserva una sesión personalizada para resolver dudas de matemáticas, cálculo o del examen.</p>
+              <ul class="lista">
+                <li>Horarios flexibles</li>
+                <li>En línea o presencial</li>
+                <li>Seguimiento de tu avance</li>
+              </ul>
+              <div class="botones">
+                <!-- Si después usas Calendly o Google Calendar, cambia este enlace -->
+                <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20agendar%20una%20asesor%C3%ADa" target="_blank" rel="noopener noreferrer">Agendar asesoría</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Curso: Guías UNAM + simulador -->
+          <article class="tarjeta">
+            <div class="portadas">
+              <img src="assets/img/guia-unam-fisico-matematicas.jpg" alt="Portada de la guía UNAM del área físico-matemáticas" width="520" height="676" loading="lazy">
+              <img src="assets/img/guia-unam-biologicas-salud.jpg" alt="Portada de la guía UNAM del área de ciencias biológicas y de la salud" width="520" height="654" loading="lazy">
+            </div>
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo">Simulador · UNAM</span>
+              <h3>Guías y simulador UNAM</h3>
+              <p>Practica con un simulacro tipo opción múltiple con cronómetro y evaluación automática.</p>
+              <div class="botones">
+                <a class="boton boton--pequeno" href="examen_unam.html">Hacer simulacro</a>
+                <a class="boton boton--pequeno boton--secundario" href="examen_unam_resumen.html">Estructura del examen</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Curso: Matemáticas y cálculo -->
+          <article class="tarjeta">
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo mono">∫ · lim · dy/dx</span>
+              <h3>Matemáticas avanzadas y cálculo</h3>
+              <p>Clases enfocadas en comprensión profunda y resolución efectiva de problemas de alto nivel.</p>
+              <div class="botones">
+                <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20las%20clases%20de%20c%C3%A1lculo" target="_blank" rel="noopener noreferrer">Pedir información</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Curso: Arche Pangea (libros / autodidacta) -->
+          <article class="tarjeta">
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo">Libros</span>
+              <h3>Arche Pangea · Educación autodidacta</h3>
+              <p>Recursos sobre libros, aprendizaje autodidacta y estrategias para elevar tu preparación.</p>
+              <div class="botones">
+                <a class="boton boton--pequeno boton--secundario" href="https://archepangea.blogspot.com/" target="_blank" rel="noopener noreferrer">Visitar blog</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Espacio reservado: reemplázalo por tu próximo curso -->
+          <article class="tarjeta tarjeta--proximamente">
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo mono">while (true) { aprender(); }</span>
+              <h3>Próximamente</h3>
+              <p>Nuevos cursos en camino.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================
+         III · APOYO ACADÉMICO
+         Productos: Apoyo a ETS, POLIVIRTUAL, Plantillas de Notion.
+         ================================================================= -->
+    <section class="panel" id="apoyo-academico" data-titulo="Apoyo académico" hidden>
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <p class="etiqueta">III · 011 — Apoyo académico</p>
+          <h2 class="titulo">Apoyo para que <em>no te quedes atrás.</em></h2>
+          <p class="subtitulo">
+            Acompañamiento y herramientas para estudiantes: preparación de ETS,
+            materias de POLIVIRTUAL y plantillas para organizar tus estudios.
+          </p>
+        </div>
+
+        <div class="rejilla rejilla--3">
+
+          <!-- Producto: Apoyo a ETS -->
+          <article class="tarjeta">
+            <img class="tarjeta__img" src="assets/img/apoyo-ets.svg" alt="Ilustración de un examen de cálculo resuelto" width="600" height="400">
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo">Exámenes</span>
+              <h3>Apoyo a ETS</h3>
+              <p>Preparación para tu Examen a Título de Suficiencia con práctica dirigida y resolución de dudas.</p>
+              <ul class="lista">
+                <li>Repaso del temario oficial</li>
+                <li>Ejercicios tipo examen</li>
+                <li>Asesoría antes de la fecha</li>
+              </ul>
+              <div class="botones">
+                <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20apoyo%20a%20ETS" target="_blank" rel="noopener noreferrer">Solicitar apoyo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto: POLIVIRTUAL
+               Al dar clic (imagen, título o botón) lleva a polivirtual.html,
+               donde están las materias divididas en Matemáticas y Química. -->
+          <article class="tarjeta">
+            <a href="polivirtual.html" aria-label="Ver materias de POLIVIRTUAL">
+              <img class="tarjeta__img" src="assets/img/apoyo-polivirtual.svg" alt="Ilustración de una plataforma de clases en línea" width="600" height="400">
+            </a>
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo">En línea</span>
+              <h3><a href="polivirtual.html" style="text-decoration: none">POLIVIRTUAL</a></h3>
+              <p>Acompañamiento en las materias de la modalidad en línea: organización, entregas y comprensión de temas.</p>
+              <ul class="lista">
+                <li>Plan semanal de actividades</li>
+                <li>Explicación de temas difíciles</li>
+                <li>Seguimiento por unidad</li>
+              </ul>
+              <div class="botones">
+                <a class="boton boton--pequeno" href="polivirtual.html">Ver materias</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto: Plantillas de Notion -->
+          <article class="tarjeta">
+            <img class="tarjeta__img" src="assets/img/apoyo-plantillas.svg" alt="Ilustración de plantillas de Notion apiladas" width="600" height="400">
+            <div class="tarjeta__cuerpo">
+              <span class="tarjeta__tipo">Notion</span>
+              <h3>Plantillas de Notion</h3>
+              <p>Plantillas listas para organizar tus materias, tareas, horarios y metas de estudio.</p>
+              <ul class="lista">
+                <li>Control de materias y calificaciones</li>
+                <li>Agenda de tareas y exámenes</li>
+                <li>Hábitos y metas</li>
+              </ul>
+              <div class="botones">
+                <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20me%20interesan%20las%20plantillas%20de%20Notion" target="_blank" rel="noopener noreferrer">Quiero una plantilla</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="llamado">
+          <h3 class="titulo" style="font-size: clamp(1.6rem, 3.5vw, 2.4rem)">¿Necesitas apoyo con otra materia?</h3>
+          <p class="subtitulo">Escríbeme y vemos cómo puedo ayudarte.</p>
+          <div class="botones">
+            <a class="boton" href="https://wa.me/525579928461?text=Hola%2C%20necesito%20apoyo%20acad%C3%A9mico" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =================================================================
+         IV · SOBRE MÍ (presentación, qué hago, redes y contacto)
+         ✎ Cambia los textos marcados con "EDITA" por tu propia información.
+         ================================================================= -->
+    <section class="panel" id="sobre-mi" data-titulo="Sobre mí" hidden>
+      <div class="contenedor">
+        <div class="perfil">
+          <!-- EDITA: pon tu foto en assets/img/ (por ejemplo yo.jpg) y cambia el src -->
+          <img class="perfil__foto" src="assets/img/perfil.svg" alt="Foto de perfil" width="600" height="400">
+
+          <div>
+            <p class="etiqueta">IV · 100 — Sobre mí</p>
+            <!-- EDITA: tu nombre y presentación -->
+            <h2 class="titulo">Hola, soy <em>OCS.</em></h2>
+            <p class="subtitulo">
+              Creo que la lógica y la tecnología son herramientas para que cualquier persona
+              alcance su máximo nivel. Por eso enseño matemáticas, cálculo y programación,
+              preparo a estudiantes para su ingreso al IPN y la UNAM, y desarrollo sitios web
+              para negocios.
+            </p>
+
+            <!-- Qué hago (EDITA libremente) -->
+            <div class="chips" style="margin-top: 28px">
+              <span class="chip">Asesor de matemáticas y cálculo</span>
+              <span class="chip">Preparación IPN · UNAM</span>
+              <span class="chip">Desarrollo web</span>
+              <span class="chip">Notion</span>
+            </div>
+
+            <div class="botones">
+              <a class="boton" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer">Contactarme</a>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="titulo-2" id="contacto">Redes sociales y contacto</h3>
+        <!-- Cada red es un enlace. Cambia href y el texto de <span> si cambias de usuario. -->
+        <div class="redes">
+          <a class="red" href="https://www.instagram.com/ocs_23.7/" target="_blank" rel="noopener noreferrer" style="--brillo: rgba(225,48,108,.35)">
+            <span class="red__icono">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#feda75"/><stop offset="25%" stop-color="#fa7e1e"/><stop offset="50%" stop-color="#d62976"/><stop offset="75%" stop-color="#962fbf"/><stop offset="100%" stop-color="#4f5bd5"/></linearGradient></defs>
+                <rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#ig)" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="url(#ig)" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.15" fill="url(#ig)"/>
+              </svg>
+            </span>
+            <div><strong>Instagram</strong><span>@ocs_23.7</span></div>
+          </a>
+
+          <a class="red" href="https://www.tiktok.com/@ocs_23.7" target="_blank" rel="noopener noreferrer" style="--brillo: rgba(37,244,238,.3)">
+            <span class="red__icono">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#25F4EE" d="M16.6 5.82c-.7-.62-1.15-1.5-1.24-2.5h-2.9v13.35c0 1.4-1.14 2.53-2.53 2.53a2.53 2.53 0 0 1-2.53-2.53c0-1.4 1.13-2.53 2.53-2.53.26 0 .5.04.74.11v-2.95a5.4 5.4 0 0 0-.74-.05 5.44 5.44 0 1 0 5.44 5.44V9.7a7.3 7.3 0 0 0 4.26 1.37V8.17a4.44 4.44 0 0 1-3.03-1.35z" transform="translate(-0.35,0)"/>
+                <path fill="#FE2C55" d="M17.1 5.32c-.7-.62-1.15-1.5-1.24-2.5h-2.9v13.35c0 1.4-1.14 2.53-2.53 2.53a2.53 2.53 0 0 1-2.53-2.53c0-1.4 1.13-2.53 2.53-2.53.26 0 .5.04.74.11v-2.95a5.4 5.4 0 0 0-.74-.05 5.44 5.44 0 1 0 5.44 5.44V9.2a7.3 7.3 0 0 0 4.26 1.37V7.67a4.44 4.44 0 0 1-3.03-1.35z" transform="translate(0.35,0)"/>
+                <path fill="#ffffff" d="M16.85 5.57c-.7-.62-1.15-1.5-1.24-2.5h-2.9v13.35c0 1.4-1.14 2.53-2.53 2.53a2.53 2.53 0 0 1-2.53-2.53c0-1.4 1.13-2.53 2.53-2.53.26 0 .5.04.74.11v-2.95a5.4 5.4 0 0 0-.74-.05 5.44 5.44 0 1 0 5.44 5.44V9.45a7.3 7.3 0 0 0 4.26 1.37V7.92a4.44 4.44 0 0 1-3.03-1.35z"/>
+              </svg>
+            </span>
+            <div><strong>TikTok</strong><span>@ocs_23.7</span></div>
+          </a>
+
+          <a class="red" href="https://www.facebook.com/santiago.olivares.901012?locale=es_LA" target="_blank" rel="noopener noreferrer" style="--brillo: rgba(24,119,242,.35)">
+            <span class="red__icono">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06C2 17.06 5.66 21.2 10.44 22v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.2 22 17.06 22 12.06z"/></svg>
+            </span>
+            <div><strong>Facebook</strong><span>Santiago Olivares</span></div>
+          </a>
+
+          <a class="red" href="https://wa.me/525579928461" target="_blank" rel="noopener noreferrer" style="--brillo: rgba(37,211,102,.35)">
+            <span class="red__icono">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#25D366" d="M12.02 2C6.5 2 2.03 6.46 2.03 11.98c0 1.98.56 3.82 1.51 5.4L2 22l4.75-1.5a9.96 9.96 0 0 0 5.27 1.5h.01c5.52 0 9.98-4.46 9.98-9.98C21.99 6.46 17.53 2 12.02 2zm0 18.13a8.1 8.1 0 0 1-4.15-1.14l-.3-.18-2.82.89.9-2.75-.19-.29a8.12 8.12 0 0 1-1.25-4.68c0-4.5 3.66-8.15 8.16-8.15 4.49 0 8.14 3.66 8.14 8.15 0 4.5-3.65 8.15-8.14 8.15z"/>
+                <path fill="#ffffff" d="M16.4 14.24c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.83-.2-.48-.4-.42-.55-.42-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/>
+              </svg>
+            </span>
+            <div><strong>WhatsApp</strong><span>+52 55 7992 8461</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Cursos Destacados -->
-  <section id="cursos" class="border-t border-white/5 py-20">
-    <div class="mx-auto max-w-7xl px-6">
-      <div class="mb-12 max-w-3xl">
-        <p class="text-sm uppercase tracking-[0.35em] text-esmeralda">Cursos destacados</p>
-        <h2 class="mt-4 text-3xl font-semibold text-white sm:text-4xl">Diseñados para elevar tu preparación.</h2>
-      </div>
-      <div class="grid gap-6 lg:grid-cols-3">
-        <article class="group rounded-[28px] border border-white/10 bg-[#101010] p-8 transition hover:-translate-y-1 hover:border-esmeralda/30">
-          <a href="https://wry-grill-2b0.notion.site/EXAMEN-DE-ADMISI-N-IPN-UNAM-16c1ae44eb048083b6c3d9e747257754" target="_blank" rel="noreferrer noopener" class="block">
-            <span class="text-sm uppercase tracking-[0.25em] text-esmeralda">Ingreso Universidad</span>
-            <h3 class="mt-5 text-2xl font-semibold text-white">Preparación intensiva para examen de ingreso</h3>
-            <p class="mt-4 text-sm leading-7 text-white/70">Simulacros, revisión de exámenes reales y asesoría personalizada para UNAM, IPN y más.</p>
-            <div class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-esmeralda">Ver detalles →</div>
-          </a>
-        </article>
-        <article class="group rounded-[28px] border border-white/10 bg-[#101010] p-8 transition hover:-translate-y-1 hover:border-esmeralda/30">
-          <span class="text-sm uppercase tracking-[0.25em] text-esmeralda">Matemáticas</span>
-          <h3 class="mt-5 text-2xl font-semibold text-white">Matemáticas avanzadas y cálculo</h3>
-          <p class="mt-4 text-sm leading-7 text-white/70">Clases enfocadas en comprensión profunda y resolución efectiva de problemas de alto nivel.</p>
-          <div class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-esmeralda">Ver detalles →</div>
-        </article>
-        <article class="group rounded-[28px] border border-white/10 bg-[#101010] p-8 transition hover:-translate-y-1 hover:border-esmeralda/30">
-          <span class="text-sm uppercase tracking-[0.25em] text-esmeralda">Programación</span>
-          <h3 class="mt-5 text-2xl font-semibold text-white">Desarrollo web y lógica de programación</h3>
-          <p class="mt-4 text-sm leading-7 text-white/70">Fundamentos sólidos de lógica y creación de proyectos web reales con HTML, CSS y JavaScript.</p>
-          <div class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-esmeralda">Ver detalles →</div>
-        </article>
-                <article class="group rounded-[28px] border border-white/10 bg-[#101010] p-8 transition hover:-translate-y-1 hover:border-esmeralda/30">
-          <a href="https://archepangea.blogspot.com/" target="_blank" rel="noreferrer noopener" class="block">
-            <span class="text-sm uppercase tracking-[0.25em] text-esmeralda">Libros</span>
-            <h3 class="mt-5 text-2xl font-semibold text-white">Arche Pangea Educación Autodidacta</h3>
-            <p class="mt-4 text-sm leading-7 text-white/70">Recursos sobre libros, aprendizaje autodidacta y estrategias para el estudiante que busca elevar su preparación.</p>
-            <div class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-esmeralda">Ver detalles →</div>
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Metodología -->
-  <section id="metodologia" class="border-t border-white/5 py-20">
-    <div class="mx-auto max-w-7xl px-6">
-      <div class="mb-10 max-w-3xl">
-        <p class="text-sm uppercase tracking-[0.35em] text-esmeralda">Nuestra metodología</p>
-        <h2 class="mt-4 text-3xl font-semibold text-white sm:text-4xl">Tres pilares para tu crecimiento académico.</h2>
-      </div>
-      <div class="grid gap-6 lg:grid-cols-3">
-        <div class="rounded-[28px] border border-white/10 bg-[#101010] p-8">
-          <h3 class="text-xl font-semibold text-white">Educación guiada</h3>
-          <p class="mt-4 text-sm leading-7 text-white/75">Tutorías especializadas, seguimiento constante y rutas de aprendizaje claras.</p>
-        </div>
-        <div class="rounded-[28px] border border-white/10 bg-[#101010] p-8">
-          <h3 class="text-xl font-semibold text-white">Resolución de exámenes</h3>
-          <p class="mt-4 text-sm leading-7 text-white/75">Práctica con exámenes oficiales, análisis de respuestas y técnicas de confianza.</p>
-        </div>
-        <div class="rounded-[28px] border border-white/10 bg-[#101010] p-8">
-          <h3 class="text-xl font-semibold text-white">Desarrollo de pensamiento lógico</h3>
-          <p class="mt-4 text-sm leading-7 text-white/75">Capacitación en razonamiento crítico para abordar problemas complejos con claridad.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contacto y Footer -->
-  <footer id="contacto" class="border-t border-white/5 bg-[#060606] py-16">
-    <div class="mx-auto max-w-7xl px-6">
-      <div class="grid gap-10 lg:grid-cols-3">
-        <div>
-          <p class="text-sm uppercase tracking-[0.35em] text-esmeralda">OCS</p>
-          <p class="mt-5 max-w-md text-sm leading-7 text-white/75">Plataforma educativa diseñada para estudiantes que buscan excelencia académica y resultados reales en el ingreso universitario.</p>
-        </div>
-        <div>
-          <h4 class="text-sm uppercase tracking-[0.35em] text-esmeralda">Enlaces</h4>
-          <ul class="mt-5 space-y-3 text-sm text-white/70">
-            <li><a href="#cursos" class="hover:text-white">Cursos</a></li>
-            <li><a href="#metodologia" class="hover:text-white">Metodología</a></li>
-            <li><a href="RedesSociales.html" class="hover:text-white">Redes Sociales</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-sm uppercase tracking-[0.35em] text-esmeralda">Legal</h4>
-          <ul class="mt-5 space-y-3 text-sm text-white/70">
-            <li><a href="#" class="hover:text-white">Aviso de Privacidad</a></li>
-            <li><a href="#" class="hover:text-white">Términos y Condiciones</a></li>
-            <li><a href="#" class="hover:text-white">Política de Cookies</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="mt-14 border-t border-white/10 pt-8 text-sm text-white/60">
-        © 2026 OCS. Todos los derechos reservados.
-      </div>
+  <!-- ===================================================================
+       PIE DE PÁGINA (el año se pone solo con app.js)
+       =================================================================== -->
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span>© <span data-anio>2026</span> OCS · <span class="mono">01001111 01000011 01010011</span></span>
+      <nav class="pie__enlaces" aria-label="Enlaces del pie">
+        <a href="#desarrollo-web">Desarrollo web</a>
+        <a href="#cursos">Cursos</a>
+        <a href="#apoyo-academico">Apoyo académico</a>
+        <a href="#sobre-mi">Contacto</a>
+      </nav>
     </div>
   </footer>
 
-  <!-- Banner de Consentimiento de Cookies -->
-  <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-5xl rounded-3xl border border-white/10 bg-[#111111] p-6 shadow-suavizado text-white">
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      <div class="max-w-3xl">
-        <p class="text-sm font-medium uppercase tracking-[0.3em] text-esmeralda">Privacidad y cookies</p>
-        <p class="mt-3 text-sm leading-7 text-white/80">
-          Usamos cookies esenciales y analíticas para mejorar tu experiencia. Puedes aceptar todas, rechazar o configurar tus preferencias.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <button id="accept-all" class="rounded-full bg-esmeralda px-5 py-2 text-sm font-semibold text-white transition hover:bg-esmeralda/90">Aceptar todas</button>
-        <button id="reject-all" class="rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-semibold text-white transition hover:border-esmeralda">Rechazar</button>
-        <button id="configure" class="rounded-full border border-white/10 bg-white/5 px-5 py-2 text-sm font-semibold text-white transition hover:border-esmeralda">Configurar</button>
-      </div>
+  <!-- Aviso de cookies (desaparece al aceptar o rechazar) -->
+  <div class="cookies" id="aviso-cookies" role="dialog" aria-label="Aviso de cookies" hidden>
+    <p>Usamos almacenamiento local para recordar tus preferencias y mejorar tu experiencia.</p>
+    <div class="botones" style="margin-top: 0">
+      <button class="boton boton--pequeno" type="button" data-cookies="aceptar">Aceptar</button>
+      <button class="boton boton--pequeno boton--secundario" type="button" data-cookies="rechazar">Rechazar</button>
     </div>
   </div>
 
-  <!-- Modal de Configuración de Cookies -->
-  <div id="cookie-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 px-4 py-10">
-    <div class="w-full max-w-2xl rounded-[32px] border border-white/10 bg-[#101010] p-8 shadow-suavizado">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-2xl font-semibold text-white">Configuración de cookies</h2>
-          <p class="mt-2 text-sm leading-7 text-white/70">Selecciona tus preferencias y guarda los cambios.</p>
-        </div>
-        <button id="close-modal" class="text-sm uppercase tracking-[0.25em] text-white/70 transition hover:text-white">Cerrar</button>
-      </div>
-      <div class="mt-8 space-y-6">
-        <div class="rounded-3xl border border-white/10 bg-[#0f0f0f] p-6">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-lg font-semibold text-white">Cookies esenciales</h3>
-              <p class="mt-2 text-sm text-white/70">Necesarias para el funcionamiento básico del sitio.</p>
-            </div>
-            <span class="rounded-full bg-esmeralda/20 px-4 py-2 text-sm font-semibold text-esmeralda">Siempre activas</span>
-          </div>
-        </div>
-        <div class="rounded-3xl border border-white/10 bg-[#0f0f0f] p-6">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-lg font-semibold text-white">Cookies analíticas</h3>
-              <p class="mt-2 text-sm text-white/70">Mejoran la experiencia y ayudan a optimizar contenidos.</p>
-            </div>
-            <label class="inline-flex cursor-pointer items-center gap-3">
-              <span class="text-sm text-white/70">Activar</span>
-              <input id="analytics-toggle" type="checkbox" class="h-5 w-10 rounded-full border border-white/15 bg-white/5 accent-esmeralda" checked>
-            </label>
-          </div>
-        </div>
-      </div>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <button id="save-settings" class="rounded-full bg-esmeralda px-6 py-3 text-sm font-semibold text-white transition hover:bg-esmeralda/90">Guardar preferencias</button>
-        <button id="cancel-settings" class="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:border-esmeralda">Cancelar</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
-    themeToggle.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('ocsTheme', next);
-    });
-
-    const banner = document.getElementById('cookie-banner');
-    const modal = document.getElementById('cookie-modal');
-    const acceptAll = document.getElementById('accept-all');
-    const rejectAll = document.getElementById('reject-all');
-    const configure = document.getElementById('configure');
-    const closeModal = document.getElementById('close-modal');
-    const saveSettings = document.getElementById('save-settings');
-    const cancelSettings = document.getElementById('cancel-settings');
-    const analyticsToggle = document.getElementById('analytics-toggle');
-
-    function hideBanner() {
-      banner.style.display = 'none';
-    }
-
-    function setConsent(value) {
-      localStorage.setItem('ocsCookieConsent', value);
-      hideBanner();
-    }
-
-    function openModal() {
-      modal.classList.remove('hidden');
-    }
-
-    function closeModalWindow() {
-      modal.classList.add('hidden');
-    }
-
-    acceptAll.addEventListener('click', () => setConsent('all'));
-    rejectAll.addEventListener('click', () => setConsent('rejected'));
-    configure.addEventListener('click', () => openModal());
-    closeModal.addEventListener('click', () => closeModalWindow());
-    cancelSettings.addEventListener('click', () => closeModalWindow());
-
-    saveSettings.addEventListener('click', () => {
-      const analyticsConsent = analyticsToggle.checked ? 'enabled' : 'disabled';
-      localStorage.setItem('ocsCookieConsent', `configured:${analyticsConsent}`);
-      closeModalWindow();
-      hideBanner();
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const consent = localStorage.getItem('ocsCookieConsent');
-      if (consent) {
-        hideBanner();
-      }
-    });
-  </script>
 </body>
 </html>
