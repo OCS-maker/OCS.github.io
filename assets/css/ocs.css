@@ -614,3 +614,19 @@ html[data-theme="light"] .llamado .boton { background: #fff; color: #191970; bor
   .panel.is-activa { animation: none; }
   .tarjeta, .acceso, .red, .boton { transition: none; }
 }
+
+
+/* ==========================================================================
+   9. PÁGINA POLIVIRTUAL (polivirtual.html)
+   ========================================================================== */
+/* Botones para saltar a cada rama (Matemáticas / Química) */
+.ramas-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.ramas-nav a { text-decoration: none; }
+.ramas-nav a:hover { border-color: var(--borde-fuerte); color: var(--texto); }
+
+/* Separación de cada rama y espacio para que el encabezado no tape el título */
+.rama { margin-top: 72px; scroll-margin-top: 96px; }
+.rama .titulo-2 { margin-top: 0; }
+
+/* Las imágenes de las materias tienen fondo blanco mientras no les pongas una */
+.tarjeta__img--materia { background: #ffffff; }
