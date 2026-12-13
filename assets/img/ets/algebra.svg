@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191970"/><stop offset="1" stop-color="#05051a"/></linearGradient>
+<radialGradient id="gl" cx=".85" cy=".1" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="600" height="400" fill="url(#bg)"/><rect width="600" height="400" fill="url(#gl)"/>
+<g font-family="monospace" font-size="12" fill="#fff" opacity=".08"><text x="16" y="28">01001111 01000011 01010011</text><text x="440" y="388">1010 0110 11</text></g><g font-family="Georgia, serif" fill="#ffffff" text-anchor="middle"><text x="300" y="150" font-size="46">(a + b)² = a² + 2ab + b²</text>
+  <text x="300" y="235" font-size="40" opacity=".8">x² − 5x + 6 = 0</text></g>
+  <g font-family="monospace" fill="#ffffff" font-size="26" opacity=".6"><text x="140" y="320">x₁ = 2</text><text x="380" y="320">x₂ = 3</text></g></svg>
