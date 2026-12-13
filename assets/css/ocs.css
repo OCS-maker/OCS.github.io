@@ -671,3 +671,25 @@ html[data-theme="light"] .insignia--titulo.insignia--nms { border: 1px solid rgb
 
 /* Áreas (Matemáticas, Química, Física) dentro de cada nivel */
 .rama--area { margin-top: 48px; }
+
+
+/* ==========================================================================
+   11. PRECIOS (polivirtual.html y ets.html)
+   ========================================================================== */
+.precios { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.precio {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+}
+.precio strong {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.precio span { font-size: 0.8rem; color: var(--texto-suave); }

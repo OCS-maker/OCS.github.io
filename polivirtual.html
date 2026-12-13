@@ -11,12 +11,14 @@
                   Cálculo Diferencial y Cálculo Integral
     #quimica      Química II y Química III
 
-  ➜ IMAGEN de una materia: guarda tu imagen en assets/img/polivirtual/
-    (por ejemplo algebra.jpg) y cambia el src="...en-blanco.svg" de esa materia.
+  ➜ IMAGEN de una materia: están en assets/img/polivirtual/. Para usar otra,
+    guarda tu imagen ahí (por ejemplo algebra.jpg) y cambia el src de esa materia.
+  ➜ PRECIOS: completo $700 y por tarea $100. Para cambiarlos usa
+    Editar → Reemplazar (Ctrl+H) y reemplaza "$700" o "$100" en todo el archivo.
   ➜ DESCRIPCIÓN: escribe dentro del <p> marcado con "ESCRIBE AQUÍ".
   ➜ AGREGAR otra materia: copia un bloque <article class="tarjeta"> completo.
-  ➜ BOTÓN "Obtener": abre WhatsApp con tu número (525579928461) y un mensaje
-    con el nombre de la materia. Para cambiar el número, busca 525579928461.
+  ➜ BOTONES "Completo" y "Por tarea": abren WhatsApp con tu número
+    (525579928461) y un mensaje con la materia y lo que quieren. Para cambiar el número, busca 525579928461.
   ==========================================================================
 -->
 <html lang="es">
@@ -79,6 +81,11 @@
           <p class="subtitulo">
             Elige tu materia. Están divididas en dos ramas: Matemáticas y Química.
           </p>
+          <!-- Resumen de precios (cámbialos también en cada materia) -->
+          <div class="precios" style="margin-top: 24px">
+            <div class="precio"><strong>$700</strong><span>MXN · POLIVIRTUAL completo</span></div>
+            <div class="precio"><strong>$100</strong><span>MXN · por tarea</span></div>
+          </div>
           <!-- Botones para saltar a cada rama -->
           <div class="ramas-nav" style="margin-top: 28px">
             <a class="chip" href="#matematicas">∫ Matemáticas</a>
@@ -99,75 +106,100 @@
 
             <!-- Materia: Álgebra -->
             <article class="tarjeta">
-              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen, p. ej. "algebra.jpg" -->
-              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Álgebra" width="600" height="400">
+              <img class="tarjeta__img" src="assets/img/polivirtual/algebra.svg" alt="Álgebra" width="600" height="400">
               <div class="tarjeta__cuerpo">
                 <span class="tarjeta__tipo">Matemáticas</span>
                 <h3>Álgebra</h3>
                 <!-- ESCRIBE AQUÍ qué contiene esta materia -->
                 <p></p>
+                <!-- Precios de esta materia -->
+                <div class="precios">
+                  <div class="precio"><strong>$700</strong><span>completo</span></div>
+                  <div class="precio"><strong>$100</strong><span>por tarea</span></div>
+                </div>
                 <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20%C3%81lgebra" target="_blank" rel="noopener noreferrer">Obtener</a>
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20%C3%81lgebra" target="_blank" rel="noopener noreferrer">Completo · $700</a>
+                  <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20%C3%81lgebra" target="_blank" rel="noopener noreferrer">Por tarea · $100</a>
                 </div>
               </div>
             </article>
 
             <!-- Materia: Geometría y Trigonometría -->
             <article class="tarjeta">
-              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
-              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Geometría y Trigonometría" width="600" height="400">
+              <img class="tarjeta__img" src="assets/img/polivirtual/geometria-trigonometria.svg" alt="Geometría y Trigonometría" width="600" height="400">
               <div class="tarjeta__cuerpo">
                 <span class="tarjeta__tipo">Matemáticas</span>
                 <h3>Geometría y Trigonometría</h3>
                 <!-- ESCRIBE AQUÍ qué contiene esta materia -->
                 <p></p>
+                <!-- Precios de esta materia -->
+                <div class="precios">
+                  <div class="precio"><strong>$700</strong><span>completo</span></div>
+                  <div class="precio"><strong>$100</strong><span>por tarea</span></div>
+                </div>
                 <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa" target="_blank" rel="noopener noreferrer">Obtener</a>
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa" target="_blank" rel="noopener noreferrer">Completo · $700</a>
+                  <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa" target="_blank" rel="noopener noreferrer">Por tarea · $100</a>
                 </div>
               </div>
             </article>
 
             <!-- Materia: Geometría Analítica -->
             <article class="tarjeta">
-              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
-              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Geometría Analítica" width="600" height="400">
+              <img class="tarjeta__img" src="assets/img/polivirtual/geometria-analitica.svg" alt="Geometría Analítica" width="600" height="400">
               <div class="tarjeta__cuerpo">
                 <span class="tarjeta__tipo">Matemáticas</span>
                 <h3>Geometría Analítica</h3>
                 <!-- ESCRIBE AQUÍ qué contiene esta materia -->
                 <p></p>
+                <!-- Precios de esta materia -->
+                <div class="precios">
+                  <div class="precio"><strong>$700</strong><span>completo</span></div>
+                  <div class="precio"><strong>$100</strong><span>por tarea</span></div>
+                </div>
                 <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20Anal%C3%ADtica" target="_blank" rel="noopener noreferrer">Obtener</a>
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Geometr%C3%ADa%20Anal%C3%ADtica" target="_blank" rel="noopener noreferrer">Completo · $700</a>
+                  <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20Anal%C3%ADtica" target="_blank" rel="noopener noreferrer">Por tarea · $100</a>
                 </div>
               </div>
             </article>
 
             <!-- Materia: Cálculo Diferencial -->
             <article class="tarjeta">
-              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
-              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Cálculo Diferencial" width="600" height="400">
+              <img class="tarjeta__img" src="assets/img/polivirtual/calculo-diferencial.svg" alt="Cálculo Diferencial" width="600" height="400">
               <div class="tarjeta__cuerpo">
                 <span class="tarjeta__tipo">Matemáticas</span>
                 <h3>Cálculo Diferencial</h3>
                 <!-- ESCRIBE AQUÍ qué contiene esta materia -->
                 <p></p>
+                <!-- Precios de esta materia -->
+                <div class="precios">
+                  <div class="precio"><strong>$700</strong><span>completo</span></div>
+                  <div class="precio"><strong>$100</strong><span>por tarea</span></div>
+                </div>
                 <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Diferencial" target="_blank" rel="noopener noreferrer">Obtener</a>
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20C%C3%A1lculo%20Diferencial" target="_blank" rel="noopener noreferrer">Completo · $700</a>
+                  <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Diferencial" target="_blank" rel="noopener noreferrer">Por tarea · $100</a>
                 </div>
               </div>
             </article>
 
             <!-- Materia: Cálculo Integral -->
             <article class="tarjeta">
-              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
-              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Cálculo Integral" width="600" height="400">
+              <img class="tarjeta__img" src="assets/img/polivirtual/calculo-integral.svg" alt="Cálculo Integral" width="600" height="400">
               <div class="tarjeta__cuerpo">
                 <span class="tarjeta__tipo">Matemáticas</span>
                 <h3>Cálculo Integral</h3>
                 <!-- ESCRIBE AQUÍ qué contiene esta materia -->
                 <p></p>
+                <!-- Precios de esta materia -->
+                <div class="precios">
+                  <div class="precio"><strong>$700</strong><span>completo</span></div>
+                  <div class="precio"><strong>$100</strong><span>por tarea</span></div>
+                </div>
                 <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Integral" target="_blank" rel="noopener noreferrer">Obtener</a>
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20C%C3%A1lculo%20Integral" target="_blank" rel="noopener noreferrer">Completo · $700</a>
+                  <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Integral" target="_blank" rel="noopener noreferrer">Por tarea · $100</a>
                 </div>
               </div>
             </article>
@@ -187,30 +219,40 @@
 
             <!-- Materia: Química II -->
             <article class="tarjeta">
-              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
-              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Química II" width="600" height="400">
+              <img class="tarjeta__img" src="assets/img/polivirtual/quimica-2.svg" alt="Química II" width="600" height="400">
               <div class="tarjeta__cuerpo">
                 <span class="tarjeta__tipo">Química</span>
                 <h3>Química II</h3>
                 <!-- ESCRIBE AQUÍ qué contiene esta materia -->
                 <p></p>
+                <!-- Precios de esta materia -->
+                <div class="precios">
+                  <div class="precio"><strong>$700</strong><span>completo</span></div>
+                  <div class="precio"><strong>$100</strong><span>por tarea</span></div>
+                </div>
                 <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20II" target="_blank" rel="noopener noreferrer">Obtener</a>
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Qu%C3%ADmica%20II" target="_blank" rel="noopener noreferrer">Completo · $700</a>
+                  <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20II" target="_blank" rel="noopener noreferrer">Por tarea · $100</a>
                 </div>
               </div>
             </article>
 
             <!-- Materia: Química III -->
             <article class="tarjeta">
-              <!-- IMAGEN: cambia "en-blanco.svg" por tu imagen -->
-              <img class="tarjeta__img tarjeta__img--materia" src="assets/img/polivirtual/en-blanco.svg" alt="Química III" width="600" height="400">
+              <img class="tarjeta__img" src="assets/img/polivirtual/quimica-3.svg" alt="Química III" width="600" height="400">
               <div class="tarjeta__cuerpo">
                 <span class="tarjeta__tipo">Química</span>
                 <h3>Química III</h3>
                 <!-- ESCRIBE AQUÍ qué contiene esta materia -->
                 <p></p>
+                <!-- Precios de esta materia -->
+                <div class="precios">
+                  <div class="precio"><strong>$700</strong><span>completo</span></div>
+                  <div class="precio"><strong>$100</strong><span>por tarea</span></div>
+                </div>
                 <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20III" target="_blank" rel="noopener noreferrer">Obtener</a>
+                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Qu%C3%ADmica%20III" target="_blank" rel="noopener noreferrer">Completo · $700</a>
+                  <a class="boton boton--pequeno boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20III" target="_blank" rel="noopener noreferrer">Por tarea · $100</a>
                 </div>
               </div>
             </article>
