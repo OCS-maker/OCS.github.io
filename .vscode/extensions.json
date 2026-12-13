@@ -1,0 +1,6 @@
+{
+  // VS Code te sugerirá instalar estas extensiones al abrir la carpeta.
+  // Live Server: clic derecho en index.html → "Open with Live Server"
+  // para ver el sitio en el navegador y que se recargue al guardar.
+  "recommendations": ["ritwickdey.LiveServer"]
+}

@@ -1,0 +1,6 @@
+{
+  // Página que abre Live Server (botón "Go Live" en la barra inferior)
+  "liveServer.settings.root": "/",
+  "liveServer.settings.file": "index.html",
+  "liveServer.settings.port": 5500
+}
