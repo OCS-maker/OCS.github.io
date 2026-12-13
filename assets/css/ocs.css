@@ -630,3 +630,44 @@ html[data-theme="light"] .llamado .boton { background: #fff; color: #191970; bor
 
 /* Las imágenes de las materias tienen fondo blanco mientras no les pongas una */
 .tarjeta__img--materia { background: #ffffff; }
+
+
+/* ==========================================================================
+   10. PÁGINA APOYO A ETS (ets.html) · ETIQUETAS NMS / NS
+   --------------------------------------------------------------------------
+   .insignia--nms = Nivel Medio Superior (blanca con texto azul)
+   .insignia--ns  = Nivel Superior (azul con texto blanco)
+   Cambia aquí los colores si quieres distinguirlas de otra forma.
+   ========================================================================== */
+.tarjeta { position: relative; }   /* para colocar la etiqueta sobre la imagen */
+.insignia {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.insignia small { font-family: "Inter", sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0; opacity: 0.8; }
+.insignia--nms { background: #ffffff; color: #191970; }
+.insignia--ns  { background: #191970; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.5); }
+
+/* Versión grande, junto al título de cada nivel */
+.insignia--titulo {
+  position: static;
+  vertical-align: middle;
+  font-size: 1rem;
+  padding: 6px 16px;
+  box-shadow: none;
+}
+html[data-theme="light"] .insignia--titulo.insignia--nms { border: 1px solid rgba(25, 25, 112, 0.35); }
+
+/* Áreas (Matemáticas, Química, Física) dentro de cada nivel */
+.rama--area { margin-top: 48px; }
