@@ -1,149 +1,37 @@
 /* ==========================================================================
    OCS · PANTALLA DE CARGA / TRANSICIÓN BINARIA
-   --------------------------------------------------------------------------
-   Este archivo SOLO contiene los estilos de la transición (lluvia de 0 y 1,
-   fórmulas de cálculo, fragmentos de código y el logo OCS al centro).
-   Es independiente del resto del sitio: puedes incluirlo en cualquier página
-   junto con assets/js/loader.js y la transición funcionará ahí también.
-
-   Para cambiar colores de la transición, edita las variables de abajo.
+   Lluvia de 0 y 1, fórmulas y código, con el logo OCS al centro.
+   Los tiempos y los textos se cambian en assets/js/loader.js (CONFIG).
    ========================================================================== */
-
 .ocs-loader {
-  /* Colores de la transición en modo NOCHE (por defecto) */
-  --ld-fondo: #000000;          /* fondo de la pantalla de carga        */
-  --ld-fondo-2: #191970;        /* resplandor azul que se desvanece      */
-  --ld-digito: #ffffff;         /* color de los 0 y 1                    */
-  --ld-texto: #ffffff;          /* textos (fórmulas, "Compilando…")      */
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; place-items: center; overflow: hidden;
+  /* NOCHE: negro que se desvanece en azul */
+  background: linear-gradient(180deg, #000000 0%, #0d0d45 60%, #191970 100%);
+  color: #fff;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.22s ease-out, visibility 0s linear 0.22s;
+}
+/* DÍA: azul de la marca */
+html[data-theme="light"] .ocs-loader { background: linear-gradient(180deg, #191970 0%, #3a3b94 100%); }
 
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  /* Degradado desvanecido: azul al centro → negro en las orillas */
-  background:
-    radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--ld-fondo-2) 85%, transparent) 0%, transparent 65%),
-    var(--ld-fondo);
-  color: var(--ld-texto);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  /* Duración del fundido de entrada/salida (cámbiala aquí y en loader.js) */
-  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
-}
+.ocs-loader.is-active { opacity: 1; visibility: visible; pointer-events: all; transition: opacity 0.22s ease-out, visibility 0s; }
+.ocs-loader.sin-fundido { transition: none; }
 
-/* Colores de la transición en modo DÍA (blanco + azul) */
-html[data-theme="light"] .ocs-loader {
-  --ld-fondo: #191970;
-  --ld-fondo-2: #ffffff;
-  --ld-digito: #ffffff;
-  --ld-texto: #ffffff;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.22) 0%, transparent 60%),
-    linear-gradient(160deg, #191970 0%, #0d0d45 100%);
+/* Los dígitos se desvanecen hacia el centro para que el logo se lea limpio */
+.ocs-loader canvas, .ocs-loader__simbolos {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  -webkit-mask-image: radial-gradient(ellipse 340px 200px at 50% 50%, transparent 60%, #000 135%);
+  mask-image: radial-gradient(ellipse 340px 200px at 50% 50%, transparent 60%, #000 135%);
 }
+.ocs-loader__simbolos span {
+  position: absolute; padding: 2px 10px; white-space: nowrap;
+  font: 400 clamp(1rem, 1.8vw, 1.5rem)/1.3 "Cambria Math", "STIX Two Math", Georgia, serif;
+}
+.ocs-loader__centro { position: relative; display: grid; justify-items: center; gap: 24px; }
+.ocs-loader__centro svg { width: clamp(180px, 34vw, 300px); height: auto; fill: #fff; }
+.ocs-loader__binario { font: 400 0.875rem/1 ui-monospace, Consolas, Menlo, monospace; }
 
-/* Estado visible (lo activa loader.js) */
-.ocs-loader.is-active {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: all;
-  transition: opacity 0.35s ease, visibility 0s;
-}
-
-/* Lienzo donde se dibuja la lluvia binaria (canvas) */
-.ocs-loader canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.55;
-}
-
-/* Fórmulas y fragmentos de código que flotan alrededor */
-.ocs-loader__simbolos {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.ocs-loader__simbolo {
-  position: absolute;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: clamp(0.75rem, 1.6vw, 1.05rem);
-  color: var(--ld-texto);
-  white-space: nowrap;
-  opacity: 0;
-  animation: ocs-flotar 1.6s ease-in-out forwards;
-}
-@keyframes ocs-flotar {
-  0%   { opacity: 0;   transform: translateY(12px) scale(0.96); }
-  30%  { opacity: 0.8; }
-  100% { opacity: 0;   transform: translateY(-18px) scale(1); }
-}
-
-/* Bloque central: logo OCS + texto + barra de progreso */
-.ocs-loader__centro {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 1.1rem;
-  padding: 2rem 2.5rem;
-  border-radius: 24px;
-  /* "Cristal" detrás del logo para que se lea sobre los dígitos */
-  background: color-mix(in srgb, var(--ld-fondo) 55%, transparent);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-/* Logo OCS (imagen negra con fondo transparente → la volvemos blanca) */
-.ocs-loader__logo {
-  width: clamp(150px, 32vw, 260px);
-  height: auto;
-  filter: invert(1) drop-shadow(0 0 18px rgba(255, 255, 255, 0.35));
-  animation: ocs-pulso 1.2s ease-in-out infinite;
-}
-@keyframes ocs-pulso {
-  0%, 100% { transform: scale(1);    opacity: 1; }
-  50%      { transform: scale(1.04); opacity: 0.85; }
-}
-
-/* Texto "compilando" con dígitos binarios que cambian */
-.ocs-loader__estado {
-  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-/* Barra de progreso */
-.ocs-loader__barra {
-  width: clamp(160px, 30vw, 240px);
-  height: 3px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.18);
-  overflow: hidden;
-}
-.ocs-loader__barra span {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: #ffffff;
-  box-shadow: 0 0 12px #ffffff;
-}
-.ocs-loader.is-active .ocs-loader__barra span {
-  animation: ocs-progreso var(--ld-duracion, 0.9s) ease-out forwards;
-}
-@keyframes ocs-progreso {
-  to { width: 100%; }
-}
-
-/* Accesibilidad: si la persona pidió "reducir movimiento" en su sistema,
-   quitamos animaciones grandes (la transición sigue, pero más tranquila). */
 @media (prefers-reduced-motion: reduce) {
-  .ocs-loader__logo,
-  .ocs-loader__simbolo { animation: none; opacity: 0.6; }
-  .ocs-loader canvas { display: none; }
+  .ocs-loader canvas, .ocs-loader__simbolos { display: none; }
 }

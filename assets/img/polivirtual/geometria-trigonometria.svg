@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191970"/><stop offset="1" stop-color="#05051a"/></linearGradient>
-<radialGradient id="gl" cx=".85" cy=".1" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<rect width="600" height="400" fill="url(#bg)"/><rect width="600" height="400" fill="url(#gl)"/>
-<g font-family="monospace" font-size="12" fill="#fff" opacity=".08"><text x="16" y="28">01001111 01000011 01010011</text><text x="440" y="388">1010 0110 11</text></g><path d="M150 300 H450 V90 Z" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M425 300 v-25 h25" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M215 300 a65 65 0 0 0 -12 -38" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="225" y="288" font-family="Georgia, serif" font-size="26" fill="#ffffff">θ</text>
-  <g font-family="monospace" fill="#ffffff" font-size="20"><text x="290" y="330">a</text><text x="465" y="200">b</text><text x="270" y="180">c</text></g>
-  <text x="300" y="375" text-anchor="middle" font-family="monospace" font-size="22" fill="#ffffff">sen θ = b / c   ·   a² + b² = c²</text></svg>

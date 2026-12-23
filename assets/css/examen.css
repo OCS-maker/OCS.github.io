@@ -1,0 +1,28 @@
+/* ==========================================================================
+   OCS · SIMULADOR UNAM  (examen.css) · solo para examen_unam.html
+   Los colores salen de ocs.css
+   ========================================================================== */
+.examen { padding-top: 48px; padding-bottom: 96px; }
+.examen__cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.examen__reloj { font: 500 2rem/1 var(--titulos); font-variant-numeric: tabular-nums; }
+.examen__columnas { display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: start; }
+.progress-bar { height: 4px; background: var(--superficie-2); }
+.progress-fill { height: 100%; width: 0; background: var(--texto); }
+.meta { display: flex; justify-content: space-between; margin: 12px 0 40px; color: var(--texto-suave); font-variant-numeric: tabular-nums; }
+.subject { margin-bottom: 8px; color: var(--texto-suave); }
+.question-title { min-height: 3.5em; margin-bottom: 20px; font-size: 1.375rem; font-weight: 600; line-height: 1.4; }
+.options { display: grid; gap: 10px; }
+.option { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 18px; border: 1px solid var(--borde-fuerte); border-radius: 10px; cursor: pointer; }
+.option input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--acento); }
+.option.selected { border-color: var(--texto); background: var(--superficie-2); font-weight: 600; }
+.actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.boton:disabled { opacity: 0.4; cursor: default; }
+.resumen { padding: 28px; border-radius: 16px; background: var(--superficie); }
+.resumen h2 { margin-bottom: 16px; font-size: 1.25rem; font-weight: 600; }
+.score-box { margin-bottom: 20px; color: var(--texto-suave); }
+.score-box strong { display: block; color: var(--texto); }
+.score-box.good strong { color: var(--bien); }
+.summary-list li { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--borde); font-variant-numeric: tabular-nums; }
+.result-list { display: grid; gap: 6px; margin-top: 16px; }
+@media (hover: hover) { .option:hover { background: var(--superficie-2); } }
+@media (max-width: 900px) { .examen__columnas { grid-template-columns: 1fr; gap: 48px; } }
