@@ -1,0 +1,24 @@
+BANCO DE PREGUNTAS DE OCS
+=========================
+Hay un archivo por materia. Cada renglón es una pregunta:
+
+  { p: "La pregunta", r: ["CORRECTA", "incorrecta", "incorrecta", "incorrecta"] },
+
+La primera respuesta siempre es la correcta; el simulador las revuelve solo.
+Cuántas preguntas salen de cada materia se cambia en assets/js/simulador.js (CONFIG).
+
+CÓMO ESCRIBIR FÓRMULAS
+  x^{2}          exponente
+  H_{2}O         subíndice
+  {1|2}          fracción (arriba | abajo)
+  √{x + 1}       raíz
+  __texto__      subrayado (dos guiones bajos de cada lado)
+  _____          espacio por completar (tres guiones bajos o más)
+  \n             salto de renglón
+
+EXTRAS (van después de las respuestas)
+  figura: "coseno"     dibuja una gráfica. Se definen en simulador.js, en FIGURAS
+  lectura: "huesos"    liga la pregunta a un texto (solo en espanol.js)
+
+SI LA PÁGINA DEJA DE FUNCIONAR después de editar, casi siempre falta una coma al
+final del renglón o quedó una comilla " dentro del texto. VS Code lo marca en rojo.

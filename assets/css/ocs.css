@@ -359,10 +359,20 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 .mitades > *, .demo > *, .practica > * { min-width: 0; }
 .mitades__texto { display: grid; gap: 20px; justify-items: start; }
 
+/* Tabla de examen_unam_resumen.html */
+.tabla-caja { max-width: 860px; overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabla th, .tabla td { padding: 12px 0; border-bottom: 1px solid var(--borde); text-align: right; white-space: nowrap; }
+.tabla th:first-child { text-align: left; }
+.tabla tbody th { font-weight: 400; }
+.tabla thead th { color: var(--texto-suave); font-weight: 500; }
+.tabla tfoot :is(th, td) { font-weight: 600; border-bottom: 0; }
+.tabla__areas { margin-top: 24px; font-size: 0.9375rem; }
+
 /* Gráfica de barras: preguntas por materia */
 .barras { display: grid; gap: 10px; }
 .barras li { display: grid; grid-template-columns: 9.5rem 1fr 2ch; gap: 16px; align-items: center; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
-.barras li > i { display: block; height: 20px; width: calc(var(--n) / 24 * 100%); border-radius: 0 4px 4px 0; background: var(--texto-tenue); }
+.barras li > i { display: block; height: 20px; width: calc(var(--n) / var(--max, 26) * 100%); border-radius: 0 4px 4px 0; background: var(--texto-tenue); }
 .barras li.lider > i { background: var(--texto); }
 .barras li.lider { font-weight: 600; }
 .barras b { font-weight: inherit; text-align: right; }
@@ -556,6 +566,7 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
   .practica, .llamado { padding: 28px 20px; }
   .derivada { padding: 16px; }
   .barras li { grid-template-columns: 8.75rem 1fr 2ch; gap: 10px; }
+  .tabla thead th { font-size: 0.8125rem; }
   .recurso--guias { grid-template-columns: 1fr; }
   .recurso__portadas img { width: calc(50% - 6px); }
   .plantilla { padding: 20px; }

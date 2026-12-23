@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simulacro de examen UNAM | OCS</title>
-  <meta name="description" content="Simulacro tipo UNAM: 24 preguntas de opción múltiple en 30 minutos, con resultado al instante.">
+  <title>Simulador de examen de admisión UNAM | OCS</title>
+  <meta name="description" content="Simulador del examen de admisión UNAM: 120 preguntas, las cuatro áreas, temporizador de 3 horas y revisión de tus errores.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="canonical" href="https://ocs-maker.github.io/OCS.github.io/examen_unam.html">
@@ -12,8 +12,8 @@
   <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Simulacro de examen UNAM | OCS">
-  <meta property="og:description" content="Simulacro tipo UNAM: 24 preguntas de opción múltiple en 30 minutos, con resultado al instante.">
+  <meta property="og:title" content="Simulador de examen de admisión UNAM | OCS">
+  <meta property="og:description" content="Simulador del examen de admisión UNAM: 120 preguntas, las cuatro áreas, temporizador de 3 horas y revisión de tus errores.">
   <meta property="og:url" content="https://ocs-maker.github.io/OCS.github.io/examen_unam.html">
   <meta property="og:image" content="https://ocs-maker.github.io/OCS.github.io/assets/img/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -55,34 +55,111 @@
     </div>
   </header>
 
+  <!-- SIMULADOR
+       Tiene tres pantallas y solo se ve una a la vez (assets/js/simulador.js):
+         vista-inicio     elegir tipo de examen y área
+         vista-examen     reloj, preguntas y mapa
+         vista-resultado  aciertos por materia y revisión
+       Las preguntas están en assets/js/banco/ (lee LEEME.txt). -->
   <main class="contenedor examen">
-    <div class="examen__cabecera">
-      <h1 class="titulo-2">Simulacro de admisión UNAM</h1>
-      <div class="examen__reloj" id="timer">30:00</div>
-    </div>
-    <div class="examen__columnas">
-      <section>
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="meta"><span id="progressText">Pregunta 1 de 24</span><span id="answeredText">0 respondidas</span></div>
-        <div id="questionBox"></div>
-        <div class="actions">
-          <button class="boton boton--secundario" id="backBtn">Anterior</button>
-          <button class="boton" id="nextBtn">Siguiente</button>
+    <noscript><p>Activa JavaScript en tu navegador para usar el simulador.</p></noscript>
+
+    <!-- ============ 1. INICIO ============ -->
+    <section id="vista-inicio" hidden>
+      <header class="cabecera">
+        <h1 class="titulo">Simulador del examen de admisión</h1>
+        <p class="subtitulo">120 preguntas, repartidas por materia como en el examen real. Cada intento sortea preguntas distintas del banco.</p>
+      </header>
+
+      <div class="pendiente" id="pendiente" hidden>
+        <div><h2>Tienes un examen a medias</h2><p id="pendiente-texto"></p></div>
+        <button class="boton" type="button" id="continuar">Continuar</button>
+      </div>
+
+      <div class="inicio__columnas">
+        <div class="inicio__formulario">
+          <fieldset><legend>Tipo de examen</legend><div class="elecciones elecciones--dos" id="tipos"></div></fieldset>
+          <fieldset><legend>Área de tu carrera</legend><div class="elecciones" id="areas"></div></fieldset>
+          <div>
+            <button class="boton" type="button" id="empezar">Empezar examen</button>
+            <p class="suave inicio__nota">El reloj arranca al empezar y no se detiene, aunque cierres la página. Tus respuestas se guardan en este navegador.</p>
+          </div>
         </div>
-      </section>
-      <aside class="resumen">
-        <h2>Tu avance</h2>
-        <div class="score-box" id="scoreBox"><strong>Contesta la primera pregunta</strong><div>Aquí verás tu resultado.</div></div>
-        <ul class="summary-list">
-          <li><span>Preguntas</span><strong>24</strong></li>
-          <li><span>Respondidas</span><strong id="summaryAnswered">0</strong></li>
-          <li><span>Aciertos</span><strong id="summaryCorrect">0</strong></li>
-          <li><span>Calificación</span><strong id="summaryScore">0/24</strong></li>
-        </ul>
-        <div id="resultSummary" class="result-list" aria-live="polite"></div>
-      </aside>
-    </div>
+        <div class="inicio__reparto">
+          <h2 id="reparto-titulo">Preguntas por materia</h2>
+          <ul class="barras" id="reparto"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. EXAMEN ============ -->
+    <section id="vista-examen" hidden>
+      <h1 class="solo-lector">Examen en curso</h1>
+      <div class="examen__barra">
+        <div class="examen__barra-fila">
+          <div class="examen__datos"><strong id="examen-nombre"></strong><span id="conteo"></span></div>
+          <div class="examen__reloj" id="reloj" role="timer" aria-label="Tiempo restante">3:00:00</div>
+          <button class="boton boton--secundario boton--chico" type="button" id="terminar">Terminar</button>
+        </div>
+        <div class="examen__linea"><i id="avance"></i></div>
+      </div>
+      <p class="solo-lector" id="aviso" aria-live="polite"></p>
+
+      <div class="examen__columnas">
+        <div>
+          <div id="pregunta"></div>
+          <div class="examen__acciones">
+            <button class="boton boton--secundario" type="button" id="anterior">Anterior</button>
+            <button class="boton boton--secundario" type="button" id="marcar">Marcar para revisar</button>
+            <button class="boton" type="button" id="siguiente">Siguiente</button>
+          </div>
+        </div>
+        <aside class="mapa">
+          <h2>Mapa del examen</h2>
+          <ul class="mapa__clave"><li><i class="hecha"></i>Contestada</li><li><i></i>Sin contestar</li><li><i class="marcada"></i>Marcada</li></ul>
+          <div id="mapa"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 3. RESULTADO ============ -->
+    <section id="vista-resultado" hidden>
+      <div class="resultado">
+        <div>
+          <h1 class="resultado__numero"><span id="aciertos">0</span> <small id="aciertos-total"></small></h1>
+          <p class="subtitulo" id="detalle"></p>
+          <p class="suave resultado__nota">Los aciertos que pide la UNAM cambian cada año según la carrera y el plantel. Compara tu número con el de la tuya.</p>
+          <div class="botones">
+            <button class="boton" type="button" id="otro">Hacer otro examen</button>
+            <a class="boton boton--secundario" id="asesoria" target="_blank" rel="noopener noreferrer" href="https://wa.me/525579928461">Pedir asesoría</a>
+          </div>
+        </div>
+        <div>
+          <h2>Aciertos por materia</h2>
+          <ul class="barras barras--resultado" id="por-materia"></ul>
+        </div>
+      </div>
+      <div class="bloque">
+        <h2 class="titulo-2">Revisa tus respuestas</h2>
+        <div class="filtros" id="filtros" role="radiogroup" aria-label="Qué preguntas ver">
+          <label><input type="radio" name="filtro" value="mal" checked><span>Incorrectas</span></label>
+          <label><input type="radio" name="filtro" value="vacias"><span>Sin contestar</span></label>
+          <label><input type="radio" name="filtro" value="todas"><span>Todas</span></label>
+        </div>
+        <ol class="revision" id="revision"></ol>
+      </div>
+    </section>
   </main>
+
+  <!-- Pregunta antes de calificar -->
+  <dialog class="dialogo" id="dialogo" aria-labelledby="dialogo-titulo">
+    <h2 id="dialogo-titulo">¿Terminar el examen?</h2>
+    <p id="dialogo-texto"></p>
+    <div class="botones">
+      <button class="boton" type="button" id="calificar">Terminar y calificar</button>
+      <button class="boton boton--secundario" type="button" id="seguir">Seguir contestando</button>
+    </div>
+  </dialog>
 
   <!-- PIE DE PÁGINA -->
   <footer class="pie">
@@ -97,152 +174,17 @@
     </div>
   </footer>
 
-  <script>
-    const questions = [
-      { subject: 'Historia Universal', text: 'Proceso histórico que marca el inicio de la Edad Contemporánea.', options: ['La Revolución Francesa', 'La caída del Imperio Romano de Oriente', 'La Guerra de los Cien Años', 'La Reforma'], answer: 0 },
-      { subject: 'Historia Universal', text: 'En el ámbito político, la Ilustración influyó en el establecimiento de un sistema denominado:', options: ['Monarquía absoluta', 'Filosofía ilustrada', 'Sistema feudal', 'Despotismo ilustrado'], answer: 3 },
-      { subject: 'Historia Universal', text: '¿A qué hace referencia el texto sobre el imperio colonial inglés?', options: ['A la descolonización', 'A la revolución industrial', 'Al imperialismo inglés', 'A la doctrina Monroe'], answer: 2 },
-      { subject: 'Historia Universal', text: '¿Qué régimen político se caracterizó por la sumisión total del individuo a un proyecto de futuro?', options: ['Socialista', 'Anarquismo', 'Totalitario', 'Conservador'], answer: 2 },
-      { subject: 'Historia Universal', text: '¿Qué organización defendía la libertad democrática mediante colaboración política, económica y militar?', options: ['OTAN', 'Pacto de Varsovia', 'Unión Europea', 'Tratado de Libre Comercio'], answer: 0 },
-      { subject: 'Historia de México', text: 'Primera forma de gobierno que se estableció en el México independiente:', options: ['Dictadura', 'República federal', 'Monarquía', 'Imperio'], answer: 3 },
-      { subject: 'Historia de México', text: 'Con los gobiernos surgidos de la Revolución de Ayutla se establecieron principios:', options: ['Conservadores', 'De la democracia liberal', 'Monárquicos', 'Liberales en el gobierno'], answer: 1 },
-      { subject: 'Historia de México', text: '¿Qué documento expresó el proyecto económico, político y social de los liberales?', options: ['Constitución de 1857', 'Bases Orgánicas', 'Siete Leyes de 1836', 'Plan de Tacubaya'], answer: 0 },
-      { subject: 'Historia de México', text: '¿Quién dio seguimiento al proyecto insurgente tras la muerte de Hidalgo?', options: ['Allende', 'Iturbide', 'Calleja', 'Morelos'], answer: 3 },
-      { subject: 'Historia de México', text: '¿Qué plan tuvo como finalidad destruir el poder de Santa Anna?', options: ['Plan de Ayutla', 'Plan de Tuxtepec', 'Plan de Guadalupe', 'Plan de San Luis'], answer: 0 },
-      { subject: 'Español', text: '¿Qué tipo de texto predomina cuando se busca explicar un proceso paso a paso?', options: ['Narrativo', 'Descriptivo', 'Expositivo', 'Argumentativo'], answer: 2 },
-      { subject: 'Español', text: 'En una oración, la palabra que nombra al sujeto de una acción es:', options: ['Adjetivo', 'Verbo', 'Sustantivo', 'Adverbio'], answer: 2 },
-      { subject: 'Español', text: '¿Qué opción presenta un sinónimo correcto de “claro”?', options: ['Oscuro', 'Difuso', 'Limpio', 'Lúcido'], answer: 3 },
-      { subject: 'Matemáticas', text: '¿Cuál es el resultado de 12 × 8?', options: ['84', '90', '96', '100'], answer: 2 },
-      { subject: 'Matemáticas', text: 'El valor de x en 3x + 6 = 21 es:', options: ['3', '5', '7', '9'], answer: 1 },
-      { subject: 'Matemáticas', text: 'El área de un cuadrado de lado 7 cm es:', options: ['14 cm²', '28 cm²', '49 cm²', '56 cm²'], answer: 2 },
-      { subject: 'Física', text: 'La fuerza que opone el movimiento de un cuerpo en contacto con una superficie se denomina:', options: ['Impulso', 'Fricción', 'Inercia', 'Aceleración'], answer: 1 },
-      { subject: 'Física', text: 'En una caída libre, la aceleración gravitacional es aproximadamente:', options: ['8 m/s²', '9.8 m/s²', '10.5 m/s²', '12 m/s²'], answer: 1 },
-      { subject: 'Biología', text: 'La unidad básica de la vida es:', options: ['El átomo', 'La célula', 'El tejido', 'El órgano'], answer: 1 },
-      { subject: 'Biología', text: '¿Qué proceso permite a las plantas fabricar su alimento?', options: ['Respiración', 'Fotosíntesis', 'Digestión', 'Excreción'], answer: 1 },
-      { subject: 'Química', text: '¿Qué tipo de enlace se forma al compartir electrones?', options: ['Iónico', 'Metálico', 'Covalente', 'Puente de hidrógeno'], answer: 2 },
-      { subject: 'Química', text: 'Un pH de 2 indica que la sustancia es:', options: ['Neutra', 'Ácida', 'Básica', 'Alcalina'], answer: 1 },
-      { subject: 'Geografía', text: 'La línea imaginaria que divide la Tierra en hemisferio norte y sur es:', options: ['Meridiano de Greenwich', 'Trópico de Cáncer', 'Ecuador', 'Trópico de Capricornio'], answer: 2 },
-      { subject: 'Literatura', text: 'La obra que narra hechos ficticios con personajes y conflicto se conoce como:', options: ['Poema', 'Ensayo', 'Novela', 'Artículo'], answer: 2 }
-    ];
-
-    let current = 0;
-    const answers = new Array(questions.length).fill(null);
-    const questionBox = document.getElementById('questionBox');
-    const progressFill = document.getElementById('progressFill');
-    const progressText = document.getElementById('progressText');
-    const answeredText = document.getElementById('answeredText');
-    const summaryAnswered = document.getElementById('summaryAnswered');
-    const summaryCorrect = document.getElementById('summaryCorrect');
-    const summaryScore = document.getElementById('summaryScore');
-    const scoreBox = document.getElementById('scoreBox');
-    const resultSummary = document.getElementById('resultSummary');
-    const backBtn = document.getElementById('backBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const timerEl = document.getElementById('timer');
-
-    function renderQuestion() {
-      const q = questions[current];
-      const selected = answers[current];
-      questionBox.innerHTML = `
-        <div class="subject">${q.subject}</div>
-        <div class="question-title">${current + 1}. ${q.text}</div>
-        <div class="options">
-          ${q.options.map((opt, idx) => `
-            <label class="option ${selected === idx ? 'selected' : ''}">
-              <input type="radio" name="q${current}" value="${idx}" ${selected === idx ? 'checked' : ''} />
-              <span>${opt}</span>
-            </label>
-          `).join('')}
-        </div>
-      `;
-      const labels = questionBox.querySelectorAll('.option');
-      labels.forEach(label => {
-        label.addEventListener('click', () => {
-          const val = Number(label.querySelector('input').value);
-          answers[current] = val;
-          renderQuestion();
-          updateSummary();
-        });
-      });
-      updateProgress();
-      updateSummary();
-    }
-
-    function updateProgress() {
-      const percent = ((current + 1) / questions.length) * 100;
-      progressFill.style.width = `${percent}%`;
-      progressText.textContent = `Pregunta ${current + 1} de ${questions.length}`;
-      const answered = answers.filter(v => v !== null).length;
-      answeredText.textContent = `${answered} respondidas`;
-      backBtn.disabled = current === 0;
-      nextBtn.textContent = current === questions.length - 1 ? 'Enviar examen' : 'Siguiente';
-    }
-
-    function updateSummary() {
-      const answered = answers.filter(v => v !== null).length;
-      const correct = answers.reduce((acc, value, idx) => acc + (value === questions[idx].answer ? 1 : 0), 0);
-      summaryAnswered.textContent = answered;
-      summaryCorrect.textContent = correct;
-      summaryScore.textContent = `${correct}/${questions.length}`;
-      if (answered === 0) return;   // aún no contesta: se queda el mensaje inicial
-      const result = correct >= 18 ? 'Aprobado' : 'Requiere más práctica';
-      scoreBox.innerHTML = `<strong>${result}</strong><div>${correct} aciertos de ${questions.length} preguntas.</div>`;
-      scoreBox.className = `score-box ${correct >= 18 ? 'good' : correct >= 12 ? 'warn' : 'bad'}`;
-    }
-
-    function finishExam() {
-      const correct = answers.reduce((acc, value, idx) => acc + (value === questions[idx].answer ? 1 : 0), 0);
-      const bySubject = questions.reduce((acc, q, idx) => {
-        const key = q.subject;
-        if (!acc[key]) acc[key] = { correct: 0, total: 0 };
-        acc[key].total += 1;
-        if (answers[idx] === q.answer) acc[key].correct += 1;
-        return acc;
-      }, {});
-      const entries = Object.entries(bySubject).map(([subject, data]) => `<div class="result-item">${subject}: ${data.correct}/${data.total}</div>`).join('');
-      resultSummary.innerHTML = `
-        <div><strong>Resultado final</strong></div>
-        <div class="result-item">Aciertos: ${correct}/${questions.length}</div>
-        <div class="result-item">Estado: ${correct >= 18 ? 'Aprobado' : 'Requiere más práctica'}</div>
-        ${entries}
-      `;
-    }
-
-    backBtn.addEventListener('click', () => {
-      if (current > 0) {
-        current -= 1;
-        renderQuestion();
-      }
-    });
-
-    nextBtn.addEventListener('click', () => {
-      if (current < questions.length - 1) {
-        current += 1;
-        renderQuestion();
-      } else {
-        finishExam();
-        nextBtn.textContent = 'Examen completado';
-        nextBtn.disabled = true;
-        backBtn.disabled = true;
-      }
-    });
-
-    let timeLeft = 30 * 60;
-    const timer = setInterval(() => {
-      timeLeft -= 1;
-      const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-      const secs = String(timeLeft % 60).padStart(2, '0');
-      timerEl.textContent = `${mins}:${secs}`;
-      if (timeLeft <= 0) {
-        clearInterval(timer);
-        finishExam();
-        nextBtn.textContent = 'Tiempo agotado';
-        nextBtn.disabled = true;
-        backBtn.disabled = true;
-      }
-    }, 1000);
-
-    renderQuestion();
-  </script>
+  <!-- Banco de preguntas: un archivo por materia. Después va el simulador -->
+  <script src="assets/js/banco/espanol.js"></script>
+  <script src="assets/js/banco/matematicas.js"></script>
+  <script src="assets/js/banco/fisica.js"></script>
+  <script src="assets/js/banco/quimica.js"></script>
+  <script src="assets/js/banco/biologia.js"></script>
+  <script src="assets/js/banco/historia-universal.js"></script>
+  <script src="assets/js/banco/historia-mexico.js"></script>
+  <script src="assets/js/banco/geografia.js"></script>
+  <script src="assets/js/banco/literatura.js"></script>
+  <script src="assets/js/banco/filosofia.js"></script>
+  <script src="assets/js/simulador.js"></script>
 </body>
 </html>
