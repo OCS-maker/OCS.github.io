@@ -59,23 +59,35 @@
       <div class="contenedor">
         <header class="cabecera">
           <h1 class="titulo">Cómo se reparte el examen</h1>
-          <p class="subtitulo">120 preguntas de opción múltiple, según las guías. Cada una vale un acierto.</p>
+          <p class="subtitulo">120 preguntas de opción múltiple en 3 horas. Cada una vale un acierto y el reparto depende del área de tu carrera.</p>
         </header>
-        <div style="max-width: 760px">
-            <ul class="barras">
-              <li class="lider"><span>Matemáticas</span><i style="--n: 24"></i><b>24</b></li>
-              <li><span>Español</span><i style="--n: 18"></i><b>18</b></li>
-              <li><span>Biología</span><i style="--n: 13"></i><b>13</b></li>
-              <li><span>Química</span><i style="--n: 13"></i><b>13</b></li>
-              <li><span>Física</span><i style="--n: 12"></i><b>12</b></li>
-              <li><span>Literatura</span><i style="--n: 10"></i><b>10</b></li>
-              <li><span>Geografía</span><i style="--n: 10"></i><b>10</b></li>
-              <li><span>Historia Universal</span><i style="--n: 10"></i><b>10</b></li>
-              <li><span>Historia de México</span><i style="--n: 10"></i><b>10</b></li>
-            </ul>
+        <!-- Preguntas por materia y área. Si cambian, actualiza también assets/js/simulador.js -->
+        <div class="tabla-caja" tabindex="0" role="region" aria-label="Preguntas por materia y área">
+        <table class="tabla">
+          <thead><tr><th scope="col">Materia</th><th scope="col">Área 1</th><th scope="col">Área 2</th><th scope="col">Área 3</th><th scope="col">Área 4</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Español</th><td>18</td><td>18</td><td>18</td><td>18</td></tr>
+            <tr><th scope="row">Matemáticas</th><td>26</td><td>24</td><td>24</td><td>22</td></tr>
+            <tr><th scope="row">Física</th><td>16</td><td>12</td><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Química</th><td>10</td><td>13</td><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Biología</th><td>10</td><td>13</td><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Historia Universal</th><td>10</td><td>10</td><td>14</td><td>10</td></tr>
+            <tr><th scope="row">Historia de México</th><td>10</td><td>10</td><td>14</td><td>10</td></tr>
+            <tr><th scope="row">Literatura</th><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Geografía</th><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Filosofía</th><td>–</td><td>–</td><td>–</td><td>10</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>120</td><td>120</td><td>120</td><td>120</td></tr></tfoot>
+        </table>
         </div>
+        <ul class="tabla__areas suave">
+          <li>Área 1: Ciencias Físico-Matemáticas y de las Ingenierías</li>
+          <li>Área 2: Ciencias Biológicas, Químicas y de la Salud</li>
+          <li>Área 3: Ciencias Sociales</li>
+          <li>Área 4: Humanidades y de las Artes</li>
+        </ul>
         <div class="botones" style="margin-top: 48px">
-          <a class="boton" href="examen_unam.html">Hacer simulacro</a>
+          <a class="boton" href="examen_unam.html">Abrir simulador</a>
           <a class="boton boton--secundario" href="index.html#cursos">Volver a Cursos</a>
         </div>
       </div>
