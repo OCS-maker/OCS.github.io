@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191970"/><stop offset="1" stop-color="#05051a"/></linearGradient>
-<radialGradient id="gl" cx=".85" cy=".1" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<rect width="600" height="400" fill="url(#bg)"/><rect width="600" height="400" fill="url(#gl)"/>
-<g font-family="monospace" font-size="12" fill="#fff" opacity=".08"><text x="16" y="28">01001111 01000011 01010011</text><text x="440" y="388">1010 0110 11</text></g><polygon points="300,80 387,130 387,230 300,280 213,230 213,130" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="300" cy="180" r="55" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M387 130 l50 -28 M387 230 l50 28 M213 130 l-50 -28"/></g>
-  <g font-family="monospace" fill="#ffffff" font-size="20"><text x="442" y="100">CH₃</text><text x="442" y="272">OH</text><text x="120" y="100">H</text></g>
-  <text x="300" y="370" text-anchor="middle" font-family="monospace" font-size="22" fill="#ffffff">Química orgánica · C₆H₆</text></svg>

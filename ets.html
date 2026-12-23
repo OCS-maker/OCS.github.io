@@ -2,76 +2,68 @@
 <!--
   ==========================================================================
   OCS · APOYO A ETS (ets.html)
-  --------------------------------------------------------------------------
-  Se llega aquí desde index.html → III · Apoyo académico → Apoyo a ETS.
-  Usa los mismos estilos, tema día/noche y transición binaria que index.html.
+  Se llega desde index.html → III · Apoyo académico → Apoyo a ETS.
+    #nms  Nivel Medio Superior: Matemáticas, Química I a IV, Física I a III
+    #ns   Nivel Superior: Cálculo Dif. e Integral, Vectorial, Ec. Diferenciales
 
-  Está dividida por nivel:
-    #nms  NMS · Nivel Medio Superior
-            Matemáticas: Álgebra → Probabilidad y Estadística
-            Química: Química I → Química IV
-            Física: Física I → Física III
-    #ns   NS · Nivel Superior
-            Cálculo Diferencial e Integral, Cálculo Vectorial,
-            Ecuaciones Diferenciales
-
-  ➜ ETIQUETA de nivel: <span class="insignia insignia--nms"> o insignia--ns
-    (los estilos están en assets/css/ocs.css, sección 10).
-  ➜ IMAGEN de una materia: están en assets/img/ets/. Para usar otra, guarda
-    tu archivo ahí y cambia el src de esa materia.
-  ➜ PRECIOS: NMS $800 y NS $1200 por materia. Para cambiarlos usa
-    Editar → Reemplazar (Ctrl+H) y reemplaza "$800" o "$1200" en todo el archivo.
-  ➜ DESCRIPCIÓN: escribe dentro del <p> marcado con "ESCRIBE AQUÍ".
-  ➜ AGREGAR otra materia: copia un bloque <article class="tarjeta"> completo.
-  ➜ BOTÓN "Obtener": abre WhatsApp con tu número (525579928461) y un mensaje
-    con la materia y el nivel. Para cambiar el número, busca 525579928461.
+  ➜ PRECIOS: NMS $800 y NS $1200. Con Ctrl+H reemplaza "$800" o "$1200".
+  ➜ DESCRIPCIÓN: escribe dentro del <p></p> marcado con "ESCRIBE AQUÍ".
+  ➜ IMAGEN: están en assets/img/materias/. Cambia el src de la materia.
+  ➜ AGREGAR materia: copia un <article class="materia"> completo.
+  ➜ WhatsApp: reemplaza 525579928461.
   ==========================================================================
 -->
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apoyo a ETS | OCS</title>
-  <meta name="description" content="Apoyo para ETS de Nivel Medio Superior y Nivel Superior: matemáticas, química y física.">
+  <meta name="description" content="Apoyo para ETS del IPN en Matemáticas, Química y Física. Nivel medio superior $800 y nivel superior $1200 por materia.">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" type="image/png" href="assets/img/ocs-logo.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="canonical" href="https://ocs-maker.github.io/OCS.github.io/ets.html">
 
-  <!-- Tipografías (las mismas que index.html) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Apoyo a ETS | OCS">
+  <meta property="og:description" content="Apoyo para ETS del IPN en Matemáticas, Química y Física. Nivel medio superior $800 y nivel superior $1200 por materia.">
+  <meta property="og:url" content="https://ocs-maker.github.io/OCS.github.io/ets.html">
+  <meta property="og:image" content="https://ocs-maker.github.io/OCS.github.io/assets/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Estilos del sitio -->
+  <!-- Tipografías y estilos -->
+  <link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/texto.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/ocs.css">
   <link rel="stylesheet" href="assets/css/loader.css">
 
-  <!-- Tema día/noche y transición binaria (sin "defer", igual que en index.html) -->
+  <!-- Tema día/noche y pantalla de carga: van sin "defer" para aplicarse
+       antes de que se vea la página -->
   <script src="assets/js/tema.js"></script>
   <script src="assets/js/loader.js"></script>
 </head>
 <body>
 
-  <!-- ===================================================================
-       ENCABEZADO (igual al de index.html; las pestañas regresan allá)
-       =================================================================== -->
+  <!-- ENCABEZADO: logo, pestañas, botón día/noche y menú de celular -->
   <header class="encabezado">
     <div class="contenedor encabezado__fila">
-      <a href="index.html#inicio" class="logo" aria-label="OCS · Inicio">
-        <img src="assets/img/ocs-logo.png" alt="OCS" width="700" height="238">
+      <a href="index.html#inicio" class="logo" aria-label="OCS, ir al inicio">
+        <svg viewBox="0 0 904 312" aria-hidden="true"><path fill-rule="evenodd" d="M165 307C70 304 1 236 5 148C9 72 65 17 148 6C199 0 251 12 287 38C343 80 361 158 329 223C300 280 242 310 165 307ZM491 306C410 298 352 238 349 161C347 84 395 25 471 10C534 -3 600 11 632 44C641 53 648 62 648 66C648 67 607 106 606 105C606 105 605 100 603 94C591 34 555 4 504 11C453 18 419 67 414 143C407 240 459 307 536 300C587 295 623 265 641 212C644 204 645 203 647 203C650 203 650 203 645 216C628 268 595 298 546 305C537 307 501 307 491 306ZM753 306C708 299 673 278 659 248C657 245 656 242 657 242C657 242 666 233 677 224L697 207L700 218C708 260 732 289 766 299C776 302 801 301 811 298C855 285 865 244 834 213C819 199 804 190 755 166C712 145 702 139 689 126C658 94 664 48 701 25C756 -10 864 3 894 47C896 50 898 54 898 54C898 55 857 90 856 90C855 90 855 87 854 82C845 26 807 -0 753 14C718 22 704 54 723 79C730 90 742 97 787 120C856 154 878 170 890 192C913 235 891 282 839 299C818 306 778 309 753 306ZM186 302C214 299 238 284 255 258C310 175 283 41 206 14C184 7 154 9 134 19C59 57 45 211 111 276C132 297 157 305 186 302Z"/></svg>
       </a>
-
-      <nav class="pestanas" aria-label="Secciones">
+      <nav class="pestanas" id="pestanas" aria-label="Secciones">
         <a class="pestana" href="index.html#inicio">Inicio</a>
         <a class="pestana" href="index.html#desarrollo-web"><span class="pestana__num">I</span>Desarrollo web</a>
         <a class="pestana" href="index.html#cursos"><span class="pestana__num">II</span>Cursos</a>
-        <!-- aria-current="page" marca esta pestaña como activa -->
         <a class="pestana" href="index.html#apoyo-academico" aria-current="page"><span class="pestana__num">III</span>Apoyo académico</a>
         <a class="pestana" href="index.html#sobre-mi"><span class="pestana__num">IV</span>Sobre mí</a>
       </nav>
-
-      <button class="boton-tema" type="button" data-cambiar-tema aria-label="Cambiar entre modo día y modo noche" title="Día / Noche (automático según la hora de México)">
-        <svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-        <svg class="icono-luna" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.5a8.5 8.5 0 1 1-9-11.4 7 7 0 0 0 9 11.4z"/></svg>
+      <button class="boton-icono" type="button" data-cambiar-tema aria-label="Cambiar entre modo día y modo noche">
+        <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 11.5 3.1a7 7 0 0 0 9 11.4z"/></svg>
+      </button>
+      <button class="boton-icono boton-menu" type="button" data-menu aria-expanded="false" aria-controls="pestanas" aria-label="Menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
     </div>
   </header>
@@ -79,313 +71,247 @@
   <main>
     <section class="panel is-activa">
       <div class="contenedor">
+        <header class="cabecera">
+          <h1 class="titulo">Apoyo para tu ETS</h1>
+          <p class="subtitulo">Elige tu nivel y tu materia. El botón abre WhatsApp con tu mensaje listo.</p>
+          <nav class="saltos" aria-label="Niveles">
+            <a href="#nms">Nivel Medio Superior</a>
+            <a href="#ns">Nivel Superior</a>
+            <a href="index.html#apoyo-academico">Volver a Apoyo académico</a>
+          </nav>
+        </header>
 
-        <div class="seccion-cabecera">
-          <p class="etiqueta">III · 011 — Apoyo académico · ETS</p>
-          <h1 class="titulo">Apoyo para tu <em>ETS.</em></h1>
-          <p class="subtitulo">
-            Prepárate para tu Examen a Título de Suficiencia. Elige tu nivel y tu materia.
-          </p>
-          <!-- Botones para saltar a cada nivel -->
-          <div class="ramas-nav" style="margin-top: 28px">
-            <a class="chip" href="#nms">NMS · Nivel Medio Superior</a>
-            <a class="chip" href="#ns">NS · Nivel Superior</a>
-            <a class="chip" href="index.html#apoyo-academico">← Volver</a>
-          </div>
-        </div>
-
-
-        <!-- =============================================================
-             NMS · NIVEL MEDIO SUPERIOR
-             ============================================================= -->
-        <div class="rama" id="nms">
-          <h2 class="titulo"><span class="insignia insignia--nms insignia--titulo">NMS</span> Nivel Medio Superior</h2>
-          <!-- Precio por materia de NMS -->
-          <div class="precios" style="margin-top: 20px"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-
-          <!-- ---------- NMS · Matemáticas ---------- -->
-          <div class="rama rama--area">
-            <p class="etiqueta">01 · Matemáticas</p>
-            <h3 class="titulo-2">Matemáticas</h3>
-            <div class="rejilla rejilla--3">
+        <!-- ============ NMS · NIVEL MEDIO SUPERIOR ============ -->
+        <div class="nivel" id="nms">
+          <div class="nivel__cabecera"><h2 class="titulo-2">Nivel Medio Superior (NMS)</h2><strong>$800 MXN por materia</strong></div>
+          <h3 class="area">Matemáticas</h3>
+          <div class="materias">
             <!-- Materia: Álgebra (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/algebra.svg" alt="Ilustración de Álgebra" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Álgebra</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/algebra.svg" alt="Ilustración de Álgebra" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Álgebra</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20%C3%81lgebra%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20%C3%81lgebra%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Álgebra, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Geometría y Trigonometría (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/geometria-trigonometria.svg" alt="Ilustración de Geometría y Trigonometría" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Geometría y Trigonometría</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/geometria-trigonometria.svg" alt="Ilustración de Geometría y Trigonometría" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Geometría y Trigonometría</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Geometría y Trigonometría, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Geometría Analítica (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/geometria-analitica.svg" alt="Ilustración de Geometría Analítica" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Geometría Analítica</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/geometria-analitica.svg" alt="Ilustración de Geometría Analítica" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Geometría Analítica</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Geometr%C3%ADa%20Anal%C3%ADtica%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Geometr%C3%ADa%20Anal%C3%ADtica%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Geometría Analítica, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Cálculo Diferencial (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/calculo-diferencial.svg" alt="Ilustración de Cálculo Diferencial" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Cálculo Diferencial</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/calculo-diferencial.svg" alt="Ilustración de Cálculo Diferencial" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Cálculo Diferencial</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Diferencial%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Diferencial%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Diferencial, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Cálculo Integral (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/calculo-integral.svg" alt="Ilustración de Cálculo Integral" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Cálculo Integral</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/calculo-integral.svg" alt="Ilustración de Cálculo Integral" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Cálculo Integral</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Integral%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Integral%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Integral, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Probabilidad y Estadística (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/probabilidad-estadistica.svg" alt="Ilustración de Probabilidad y Estadística" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Probabilidad y Estadística</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/probabilidad-estadistica.svg" alt="Ilustración de Probabilidad y Estadística" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Probabilidad y Estadística</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Probabilidad%20y%20Estad%C3%ADstica%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Probabilidad%20y%20Estad%C3%ADstica%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Probabilidad y Estadística, NMS">Obtener</a>
                 </div>
               </div>
             </article>
-            </div>
           </div>
 
-          <!-- ---------- NMS · Química ---------- -->
-          <div class="rama rama--area">
-            <p class="etiqueta">10 · Química</p>
-            <h3 class="titulo-2">Química</h3>
-            <div class="rejilla rejilla--3">
+          <h3 class="area">Química</h3>
+          <div class="materias materias--4">
             <!-- Materia: Química I (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/quimica-1.svg" alt="Ilustración de Química I" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Química</span>
-                <h3>Química I</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/quimica-1.svg" alt="Ilustración de Química I" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Química I</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20I%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20I%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química I, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Química II (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/quimica-2.svg" alt="Ilustración de Química II" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Química</span>
-                <h3>Química II</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/quimica-2.svg" alt="Ilustración de Química II" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Química II</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20II%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20II%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química II, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Química III (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/quimica-3.svg" alt="Ilustración de Química III" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Química</span>
-                <h3>Química III</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/quimica-3.svg" alt="Ilustración de Química III" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Química III</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20III%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20III%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química III, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Química IV (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/quimica-4.svg" alt="Ilustración de Química IV" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Química</span>
-                <h3>Química IV</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/quimica-4.svg" alt="Ilustración de Química IV" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Química IV</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20IV%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20IV%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química IV, NMS">Obtener</a>
                 </div>
               </div>
             </article>
-            </div>
           </div>
 
-          <!-- ---------- NMS · Física ---------- -->
-          <div class="rama rama--area">
-            <p class="etiqueta">11 · Física</p>
-            <h3 class="titulo-2">Física</h3>
-            <div class="rejilla rejilla--3">
+          <h3 class="area">Física</h3>
+          <div class="materias">
             <!-- Materia: Física I (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/fisica-1.svg" alt="Ilustración de Física I" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Física</span>
-                <h3>Física I</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/fisica-1.svg" alt="Ilustración de Física I" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Física I</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20I%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20I%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Física I, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Física II (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/fisica-2.svg" alt="Ilustración de Física II" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Física</span>
-                <h3>Física II</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/fisica-2.svg" alt="Ilustración de Física II" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Física II</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20II%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20II%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Física II, NMS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Física III (NMS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--nms" title="Nivel Medio Superior">NMS<small>Nivel Medio Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/fisica-3.svg" alt="Ilustración de Física III" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Física</span>
-                <h3>Física III</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/fisica-3.svg" alt="Ilustración de Física III" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Física III</h4><span class="insignia insignia--nms">NMS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$800</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20III%20%28NMS%29" target="_blank" rel="noopener noreferrer">Obtener · $800</a>
+                <div class="materia__compra">
+                  <span class="precio">$800 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20III%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Física III, NMS">Obtener</a>
                 </div>
               </div>
             </article>
-            </div>
           </div>
         </div>
 
-
-        <!-- =============================================================
-             NS · NIVEL SUPERIOR
-             ============================================================= -->
-        <div class="rama" id="ns">
-          <h2 class="titulo"><span class="insignia insignia--ns insignia--titulo">NS</span> Nivel Superior</h2>
-          <!-- Precio por materia de NS -->
-          <div class="precios" style="margin-top: 20px"><div class="precio"><strong>$1200</strong><span>MXN · por materia</span></div></div>
-
-          <!-- ---------- NS · Matemáticas ---------- -->
-          <div class="rama rama--area">
-            <p class="etiqueta">01 · Matemáticas</p>
-            <h3 class="titulo-2">Matemáticas</h3>
-            <div class="rejilla rejilla--3">
+        <!-- ============ NS · NIVEL SUPERIOR ============ -->
+        <div class="nivel" id="ns">
+          <div class="nivel__cabecera"><h2 class="titulo-2">Nivel Superior (NS)</h2><strong>$1200 MXN por materia</strong></div>
+          <h3 class="area">Matemáticas</h3>
+          <div class="materias">
             <!-- Materia: Cálculo Diferencial e Integral (NS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--ns" title="Nivel Superior">NS<small>Nivel Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/calculo-diferencial-integral.svg" alt="Ilustración de Cálculo Diferencial e Integral" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Cálculo Diferencial e Integral</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/calculo-diferencial-integral.svg" alt="Ilustración de Cálculo Diferencial e Integral" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Cálculo Diferencial e Integral</h4><span class="insignia insignia--ns">NS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$1200</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Diferencial%20e%20Integral%20%28NS%29" target="_blank" rel="noopener noreferrer">Obtener · $1200</a>
+                <div class="materia__compra">
+                  <span class="precio">$1200 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Diferencial%20e%20Integral%20%28NS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Diferencial e Integral, NS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Cálculo Vectorial (NS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--ns" title="Nivel Superior">NS<small>Nivel Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/calculo-vectorial.svg" alt="Ilustración de Cálculo Vectorial" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Cálculo Vectorial</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/calculo-vectorial.svg" alt="Ilustración de Cálculo Vectorial" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Cálculo Vectorial</h4><span class="insignia insignia--ns">NS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$1200</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Vectorial%20%28NS%29" target="_blank" rel="noopener noreferrer">Obtener · $1200</a>
+                <div class="materia__compra">
+                  <span class="precio">$1200 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Vectorial%20%28NS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Vectorial, NS">Obtener</a>
                 </div>
               </div>
             </article>
             <!-- Materia: Ecuaciones Diferenciales (NS) -->
-            <article class="tarjeta">
-              <span class="insignia insignia--ns" title="Nivel Superior">NS<small>Nivel Superior</small></span>
-              <img class="tarjeta__img" src="assets/img/ets/ecuaciones-diferenciales.svg" alt="Ilustración de Ecuaciones Diferenciales" width="600" height="400" loading="lazy">
-              <div class="tarjeta__cuerpo">
-                <span class="tarjeta__tipo">Matemáticas</span>
-                <h3>Ecuaciones Diferenciales</h3>
-                <!-- ESCRIBE AQUÍ qué contiene esta materia -->
+            <article class="materia">
+              <img src="assets/img/materias/ecuaciones-diferenciales.svg" alt="Ilustración de Ecuaciones Diferenciales" width="600" height="400" loading="lazy">
+              <div class="materia__cuerpo">
+                <div class="materia__titulo"><h4>Ecuaciones Diferenciales</h4><span class="insignia insignia--ns">NS</span></div>
+                <!-- ESCRIBE AQUÍ qué contiene esta materia (dentro del <p>) -->
                 <p></p>
-                <div class="precios"><div class="precio"><strong>$1200</strong><span>MXN · por materia</span></div></div>
-                <div class="botones">
-                  <a class="boton boton--pequeno" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Ecuaciones%20Diferenciales%20%28NS%29" target="_blank" rel="noopener noreferrer">Obtener · $1200</a>
+                <div class="materia__compra">
+                  <span class="precio">$1200 <small>MXN</small></span>
+                  <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Ecuaciones%20Diferenciales%20%28NS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Ecuaciones Diferenciales, NS">Obtener</a>
                 </div>
               </div>
             </article>
-            </div>
           </div>
         </div>
-
       </div>
     </section>
   </main>
@@ -393,7 +319,7 @@
   <!-- PIE DE PÁGINA -->
   <footer class="pie">
     <div class="contenedor pie__fila">
-      <span>© 2026 OCS · <span class="mono">01001111 01000011 01010011</span></span>
+      <span>© 2026 OCS</span>
       <nav class="pie__enlaces" aria-label="Enlaces del pie">
         <a href="index.html#desarrollo-web">Desarrollo web</a>
         <a href="index.html#cursos">Cursos</a>

@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191970"/><stop offset="1" stop-color="#05051a"/></linearGradient>
-<radialGradient id="gl" cx=".85" cy=".1" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
-<rect width="600" height="400" fill="url(#bg)"/><rect width="600" height="400" fill="url(#gl)"/>
-<g font-family="monospace" font-size="12" fill="#fff" opacity=".08"><text x="16" y="28">01001111 01000011 01010011</text><text x="440" y="388">1010 0110 11</text></g><g stroke="#ffffff" stroke-opacity=".55" stroke-width="2"><path d="M90 300h380"/><path d="M110 320v-230"/></g><path d="M460 294l12 6-12 6M104 82l6-12 6 12" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/><path d="M200 300 V210 C240 180 300 120 360 130 S400 160 420 170 V300 Z" fill="#fff" fill-opacity=".22"/>
-  <path d="M120 260 C160 240 200 212 200 210 C240 180 300 120 360 130 S440 180 480 190" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <g font-family="monospace" fill="#ffffff" font-size="18"><text x="194" y="325">a</text><text x="414" y="325">b</text></g>
-  <text x="300" y="372" text-anchor="middle" font-family="monospace" font-size="26" fill="#ffffff">∫ₐᵇ f(x) dx</text></svg>

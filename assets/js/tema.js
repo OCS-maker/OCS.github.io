@@ -10,6 +10,8 @@
    recuerda solo mientras la pestaña esté abierta (sessionStorage). Al volver
    otro día, el sitio regresa al modo automático.
 
+   También abre y cierra el menú de celular.
+
    Este archivo se carga en el <head> SIN "defer" para aplicar el tema antes
    de que se dibuje la página (así no hay parpadeo de colores).
    ========================================================================== */
@@ -73,6 +75,22 @@
     var siguiente = actual === 'light' ? 'dark' : 'light';
     guardarManual(siguiente);
     aplicar(siguiente);
+  });
+
+  // 4) Menú de celular (botón con data-menu en el encabezado)
+  function menu(abrir) {
+    var boton = document.querySelector('[data-menu]'), lista = document.getElementById('pestanas');
+    if (!boton || !lista) return;
+    lista.classList.toggle('is-abierta', abrir);
+    boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+  }
+  document.addEventListener('click', function (e) {
+    var boton = e.target.closest && e.target.closest('[data-menu]');
+    menu(boton ? boton.getAttribute('aria-expanded') !== 'true' : false);
+  });
+  document.addEventListener('keydown', function (e) {
+    var boton = document.querySelector('[data-menu][aria-expanded="true"]');
+    if (e.key === 'Escape' && boton) { menu(false); boton.focus(); }
   });
 
   // Disponible para otros scripts, por si lo necesitas
