@@ -5,10 +5,11 @@
   --------------------------------------------------------------------------
     assets/css/ocs.css      colores, tipografía y diseño de todo el sitio
     assets/css/loader.css   diseño de la pantalla de carga binaria
-    assets/js/tema.js       día/noche según la hora de México y menú de celular
+    assets/js/tema.js       colores Oscuro, IPN y UNAM, y menú de celular
     assets/js/loader.js     transición 101010 (tiempos y fórmulas en CONFIG)
     assets/js/app.js        pestañas y aviso de cookies
     assets/js/fourier.js    dibujo del logo OCS en la portada
+    assets/js/dibujos.js    dibujos animados de cada sección (3D, moléculas, binario)
     assets/js/demos.js      sitio de ejemplo, pregunta de práctica y derivada
     assets/img/             imágenes
 
@@ -45,17 +46,18 @@
   <link rel="stylesheet" href="assets/css/ocs.css">
   <link rel="stylesheet" href="assets/css/loader.css">
 
-  <!-- Tema día/noche y pantalla de carga: van sin "defer" para aplicarse
+  <!-- Tema de color y pantalla de carga: van sin "defer" para aplicarse
        antes de que se vea la página -->
   <script src="assets/js/tema.js"></script>
   <script src="assets/js/loader.js"></script>
   <script src="assets/js/app.js" defer></script>
   <script src="assets/js/fourier.js" defer></script>
   <script src="assets/js/demos.js" defer></script>
+  <script src="assets/js/dibujos.js" defer></script>
 </head>
 <body>
 
-  <!-- ENCABEZADO: logo, pestañas, botón día/noche y menú de celular -->
+  <!-- ENCABEZADO: logo, pestañas, botón de tema (Oscuro, IPN, UNAM) y menú de celular -->
   <header class="encabezado">
     <div class="contenedor encabezado__fila">
       <a href="#inicio" class="logo" aria-label="OCS, ir al inicio">
@@ -68,10 +70,7 @@
         <a class="pestana" href="#apoyo-academico"><span class="pestana__num">III</span>Apoyo académico</a>
         <a class="pestana" href="#sobre-mi"><span class="pestana__num">IV</span>Sobre mí</a>
       </nav>
-      <button class="boton-icono" type="button" data-cambiar-tema aria-label="Cambiar entre modo día y modo noche">
-        <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 11.5 3.1a7 7 0 0 0 9 11.4z"/></svg>
-      </button>
+      <button class="boton-tema" type="button" data-cambiar-tema aria-label="Cambiar los colores del sitio"><i aria-hidden="true"></i><span data-tema-nombre>Oscuro</span></button>
       <button class="boton-icono boton-menu" type="button" data-menu aria-expanded="false" aria-controls="pestanas" aria-label="Menú">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
@@ -142,10 +141,43 @@
          ================================================================= -->
     <section class="panel" id="desarrollo-web" data-titulo="Desarrollo web | OCS">
       <div class="contenedor">
-        <header class="cabecera">
-          <h1 class="titulo">Un sitio web hecho para tu negocio</h1>
-          <p class="subtitulo">Pruébalo aquí: elige un giro, escribe tu nombre y cambia el color.</p>
+        <!-- DIBUJO I: una página web separada en sus capas (assets/js/dibujos.js) -->
+        <header class="apertura">
+          <div class="apertura__texto">
+            <h1 class="titulo">Un sitio web hecho para tu negocio</h1>
+            <p class="subtitulo">Escribo el código, armo la estructura y cuido el diseño. Tú recibes una página lista para atender clientes.</p>
+            <div class="botones">
+              <a class="boton" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Cotizar mi sitio web</a>
+            </div>
+          </div>
+          <figure class="dibujo" data-capas>
+            <div class="capas" aria-hidden="true">
+              <div class="capas__escena">
+                <div class="capa capa--codigo"><b>Código</b><pre>&lt;header&gt;
+  &lt;h1&gt;Café de especialidad&lt;/h1&gt;
+  &lt;a href="#menu"&gt;Ver menú&lt;/a&gt;
+&lt;/header&gt;
+.hero {
+  display: grid;
+  background: #1f5c46;
+}
+pedido.onclick = () =&gt;
+  abrir(whatsapp);</pre></div>
+                <div class="capa capa--estructura"><b>Estructura</b><svg viewBox="0 0 400 262"><path d="M16 14h90v14H16zM264 14h32v14h-32zM308 14h32v14h-32zM352 14h32v14h-32zM16 44h176v134H16zM208 44h176v134H208zM208 44l176 134M384 44L208 178M32 70h120v12H32zM32 92h90v12H32zM32 126h64v22H32zM16 196h112v48H16zM144 196h112v48H144zM272 196h112v48H272z"/></svg></div>
+                <div class="capa capa--diseno"><b>Diseño</b><svg viewBox="0 0 400 262"><path d="M0 40h400v142H0z" fill="#1f5c46"/><path d="M200 40h200v142H200z" fill="#4c8470"/><circle cx="300" cy="111" r="42" fill="#fff" fill-opacity=".9"/><path d="M0 182h400v80H0z" fill="#f6f4ee"/><circle cx="40" cy="222" r="16" fill="#1f5c46"/><circle cx="82" cy="222" r="16" fill="#4c8470"/><circle cx="124" cy="222" r="16" fill="#d9a441"/><text x="28" y="134" font-size="72" fill="#fff" style="font-family: var(--titulos)">Aa</text><path d="M180 214h190M180 232h130" stroke="#1f5c46" stroke-opacity=".5" stroke-width="6"/></svg></div>
+                <div class="capa capa--sitio"><b>Tu sitio</b><div class="sitio" data-sitio="cafeteria" data-color="#1f5c46"></div></div>
+              </div>
+            </div>
+            <figcaption class="dibujo__control">
+              <label for="capas">Separa las capas de tu página: código, estructura, diseño y resultado</label>
+              <input class="deslizador" id="capas" type="range" min="0" max="100" value="100" autocomplete="off">
+            </figcaption>
+          </figure>
         </header>
+
+        <div class="bloque">
+        <h2 class="titulo-2">Pruébalo con tu negocio</h2>
+        <p class="subtitulo bloque__texto">Elige un giro, escribe tu nombre y cambia el color.</p>
 
         <!-- DEMO: los textos de cada giro están en assets/js/demos.js -->
         <div class="demo lamina" data-demo-sitio>
@@ -183,16 +215,31 @@
             <p class="demo__nota">Es un ejemplo con textos y precios inventados. Tu sitio se diseña desde cero con tu información.</p>
           </div>
         </div>
+        </div>
+
+        <!-- GIROS: un dibujo animado por tipo de negocio. Su movimiento está en ocs.css, sección 12 -->
+        <div class="bloque">
+          <h2 class="titulo-2">Para el negocio que tengas</h2>
+          <ul class="giros">
+            <li class="giro"><svg class="escena" viewBox="0 0 300 210" aria-hidden="true"><path d="M92 96h112v34c0 26-20 44-46 44h-20c-26 0-46-18-46-44z"/><path d="M204 106h14a19 19 0 0 1 0 38h-16M70 190h156"/><path class="e-vapor" d="M124 80c-10-14 10-20 0-36M148 80c-10-14 10-20 0-36M172 80c-10-14 10-20 0-36"/><path class="e-detalle" d="M104 116h88"/></svg><h3>Restaurantes y cafés</h3><p>Menú, horarios y pedidos</p></li>
+            <li class="giro"><svg class="escena" viewBox="0 0 300 210" aria-hidden="true"><rect x="60" y="40" width="180" height="130" rx="10"/><path d="M150 170v22M112 192h76"/><path opacity=".35" d="M60 105h180"/><path class="e-pulso e-detalle" pathLength="1" d="M60 105h44l10-14 12 28 16-58 16 74 12-30h70"/></svg><h3>Consultorios</h3><p>Servicios y citas en línea</p></li>
+            <li class="giro"><svg class="escena" viewBox="0 0 300 210" aria-hidden="true"><path d="M70 92v96h160V92M62 92l14-42h148l14 42z"/><path d="M62 92a18 18 0 0 0 35 0 18 18 0 0 0 35 0 18 18 0 0 0 36 0 18 18 0 0 0 35 0 18 18 0 0 0 35 0"/><path d="M178 188v-56h34v56M90 132h66v36H90z"/><path class="e-letrero e-detalle" d="M100 72h100"/><circle class="e-detalle" cx="186" cy="162" r="2"/></svg><h3>Tiendas</h3><p>Catálogo y envíos</p></li>
+            <li class="giro"><svg class="escena" viewBox="0 0 300 210" aria-hidden="true"><rect x="52" y="34" width="196" height="122" rx="6"/><path d="M96 156l-14 36M204 156l14 36M150 156v36"/><path opacity=".4" d="M72 96h156M150 50v92"/><path class="e-traza e-detalle" pathLength="1" d="M72 96c13-52 26-52 39 0s26 52 39 0 26-52 39 0 26 52 39 0"/></svg><h3>Escuelas y cursos</h3><p>Temarios e inscripciones</p></li>
+            <li class="giro"><svg class="escena" viewBox="0 0 300 210" aria-hidden="true"><g class="e-rueda" style="transform-origin: 92px 146px"><circle cx="92" cy="146" r="40"/><path opacity=".5" d="M92 106v80M52 146h80M64 118l56 56M120 118l-56 56"/></g><g class="e-rueda" style="transform-origin: 212px 146px"><circle cx="212" cy="146" r="40"/><path opacity=".5" d="M212 106v80M172 146h80M184 118l56 56M240 118l-56 56"/></g><path d="M92 146l30-62h64l26 62M122 84l26 62H92M148 146l38-62M186 84l-6-22h20M122 84l-6-16M102 68h26"/><circle class="e-detalle" cx="148" cy="146" r="8"/></svg><h3>Talleres</h3><p>Servicios, precios y ubicación</p></li>
+            <li class="giro"><svg class="escena" viewBox="0 0 300 210" aria-hidden="true"><rect x="76" y="44" width="148" height="100" rx="8"/><path d="M52 168h196l-20-24H72z"/><path class="e-teclea" pathLength="1" d="M94 66h70"/><path class="e-teclea e-detalle" style="animation-delay: .5s" pathLength="1" d="M106 84h84"/><path class="e-teclea" style="animation-delay: 1s" pathLength="1" d="M106 102h52"/><path class="e-teclea" style="animation-delay: 1.5s" pathLength="1" d="M94 120h34"/></svg><h3>Profesionistas</h3><p>Tu trabajo y cómo contactarte</p></li>
+          </ul>
+        </div>
 
         <div class="bloque dos-columnas">
           <h2 class="titulo-2">Qué incluye</h2>
+          <!-- Cada viñeta es un dibujo animado; su movimiento está en ocs.css, sección 12 -->
           <div class="incluye">
-            <div><h3>Diseño a la medida</h3><p>Con los colores, el logo y el estilo de tu marca</p></div>
-            <div><h3>Adaptado a celular</h3><p>Se acomoda a teléfono, tableta y computadora</p></div>
-            <div><h3>Botón de WhatsApp</h3><p>Pedidos, citas o cotizaciones con un clic</p></div>
-            <div><h3>Visible en Google</h3><p>Estructura y textos preparados para que te encuentren</p></div>
-            <div><h3>Dominio y publicación</h3><p>Te ayudo a publicarlo con tu propio dominio</p></div>
-            <div><h3>Mantenimiento</h3><p>Cambios de menú, precios, fotos o promociones</p></div>
+            <div><svg class="vineta" viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="8" width="100" height="64" rx="6"/><path class="v-color" d="M10 14a6 6 0 0 1 6-6h88a6 6 0 0 1 6 6v18H10z"/><path d="M22 46h40M22 58h28"/><circle class="v-punto" cx="78" cy="54" r="5"/><circle class="v-punto v-2" cx="94" cy="54" r="5"/></svg><h3>Diseño a la medida</h3><p>Con los colores, el logo y el estilo de tu marca</p></div>
+            <div><svg class="vineta" viewBox="0 0 120 80" aria-hidden="true"><g class="v-ancho"><rect x="10" y="10" width="100" height="60" rx="6" vector-effect="non-scaling-stroke"/><path d="M10 24h100" vector-effect="non-scaling-stroke"/><rect class="v-lleno" x="22" y="34" width="76" height="12"/><path d="M22 56h76" vector-effect="non-scaling-stroke"/></g></svg><h3>Adaptado a celular</h3><p>Se acomoda a teléfono, tableta y computadora</p></div>
+            <div><svg class="vineta" viewBox="0 0 120 80" aria-hidden="true"><path class="v-globo" d="M14 12h52a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H26l-10 8v-8h-2a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z"/><g class="v-globo v-2"><path class="v-lleno" d="M54 44h52a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-2v8l-10-8H54a6 6 0 0 1-6-6V50a6 6 0 0 1 6-6z"/></g><path class="v-globo" d="M20 24h40"/></svg><h3>Botón de WhatsApp</h3><p>Pedidos, citas o cotizaciones con un clic</p></div>
+            <div><svg class="vineta" viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="8" width="100" height="20" rx="10"/><circle cx="24" cy="18" r="4"/><path class="v-escribe" d="M36 18h56" pathLength="1"/><path class="v-sube v-fuerte" d="M12 42h60M12 50h84"/><path d="M12 64h48M12 72h70" opacity=".45"/></svg><h3>Visible en Google</h3><p>Estructura y textos preparados para que te encuentren</p></div>
+            <div><svg class="vineta" viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="30"/><path d="M30 40h60M35 24h50M35 56h50"/><ellipse class="v-giro" cx="60" cy="40" rx="30" ry="30"/><ellipse class="v-giro v-2" cx="60" cy="40" rx="30" ry="30"/><circle class="v-punto v-lleno" cx="90" cy="40" r="4"/></svg><h3>Dominio y publicación</h3><p>Te ayudo a publicarlo con tu propio dominio</p></div>
+            <div><svg class="vineta" viewBox="0 0 120 80" aria-hidden="true"><path d="M12 20h96M12 40h96M12 60h96" opacity=".5"/><circle class="v-perilla" cx="34" cy="20" r="7"/><circle class="v-perilla v-2" cx="34" cy="40" r="7"/><circle class="v-perilla v-3" cx="34" cy="60" r="7"/></svg><h3>Mantenimiento</h3><p>Cambios de menú, precios, fotos o promociones</p></div>
           </div>
         </div>
 
@@ -208,7 +255,7 @@
         </div>
 
         <div class="bloque llamado lamina">
-          <div><h2 class="titulo-2">Cuéntame de tu negocio</h2><p class="suave">Restaurantes, consultorios, tiendas, escuelas, talleres o profesionistas independientes.</p></div>
+          <div><h2 class="titulo-2">Cuéntame de tu negocio</h2><p class="suave">Dime qué vendes o qué servicio das y te propongo cómo quedaría tu página.</p></div>
           <a class="boton boton--claro" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Cotizar mi sitio web</a>
         </div>
       </div>
@@ -220,9 +267,10 @@
          ================================================================= -->
     <section class="panel" id="cursos" data-titulo="Cursos | OCS">
       <div class="contenedor">
+        <!-- DIBUJO II: superficie en 3D que se puede girar (assets/js/dibujos.js) -->
         <!-- Curso: Examen de admisión (Notion) -->
-        <div class="mitades">
-          <div class="mitades__texto">
+        <header class="apertura">
+          <div class="apertura__texto">
             <h1 class="titulo">Prepárate para el examen de admisión</h1>
             <p class="subtitulo">Curso en Notion para IPN y UNAM: temario por materia, ejercicios resueltos y guías.</p>
             <div class="botones">
@@ -232,7 +280,25 @@
               <a class="boton boton--secundario" href="examen_unam.html#ipn">Simulador IPN</a>
             </div>
           </div>
+          <figure class="dibujo" data-superficie>
+            <canvas class="dibujo__lienzo" role="img" aria-label="Superficie matemática en tres dimensiones que gira"></canvas>
+            <figcaption class="dibujo__control">
+              <p><span class="formula" data-formula>z = sen x · cos y</span><span>Arrástrala para girarla</span></p>
+              <div class="selector">
+                <button type="button" data-ver aria-pressed="true">Ondas</button>
+                <button type="button" data-ver aria-pressed="false">Silla</button>
+                <button type="button" data-ver aria-pressed="false">Gota</button>
+                <button type="button" data-ver aria-pressed="false">Campana</button>
+              </div>
+            </figcaption>
+          </figure>
+        </header>
+
+        <!-- Foto y gráfica del examen -->
+        <div class="bloque reparto">
+          <figure class="foto"><img src="assets/img/fotos/biblioteca.webp" alt="Sala de lectura circular con libreros de piso a techo" width="1280" height="720" loading="lazy"></figure>
           <div>
+            <h2 class="titulo-2">Estudia lo que más preguntas trae</h2>
             <p class="barras__nota">Examen UNAM, Área 2: 120 preguntas</p>
             <ul class="barras">
               <li class="lider"><span>Matemáticas</span><i style="--n: 24"></i><b>24</b></li>
@@ -328,10 +394,29 @@
          ================================================================= -->
     <section class="panel" id="apoyo-academico" data-titulo="Apoyo académico | OCS">
       <div class="contenedor">
-        <header class="cabecera">
-          <h1 class="titulo">Apoyo para sacar tus materias</h1>
-          <p class="subtitulo">Elige lo que necesitas y pídelo por WhatsApp.</p>
+        <!-- DIBUJO III: Pitágoras, cafeína y péndulo doble (assets/js/dibujos.js) -->
+        <header class="apertura">
+          <div class="apertura__texto">
+            <h1 class="titulo">Apoyo para sacar tus materias</h1>
+            <p class="subtitulo">Matemáticas, Química y Física para tu ETS o tu POLIVIRTUAL. Elige lo que necesitas y pídelo por WhatsApp.</p>
+            <div class="botones">
+              <a class="boton" href="ets.html">Apoyo a ETS</a>
+              <a class="boton boton--secundario" href="polivirtual.html">POLIVIRTUAL</a>
+            </div>
+          </div>
+          <figure class="dibujo" data-materias>
+            <canvas class="dibujo__lienzo" role="img" aria-label="Dibujo animado de matemáticas, química o física"></canvas>
+            <figcaption class="dibujo__control">
+              <p data-pie>Teorema de Pitágoras: al mover los triángulos, el hueco c² se vuelve a² más b².</p>
+              <div class="selector">
+                <button type="button" data-ver aria-pressed="true">Matemáticas</button>
+                <button type="button" data-ver aria-pressed="false">Química</button>
+                <button type="button" data-ver aria-pressed="false">Física</button>
+              </div>
+            </figcaption>
+          </figure>
         </header>
+
 
         <div class="productos">
           <!-- Producto: Apoyo a ETS → ets.html -->
@@ -387,9 +472,14 @@
           </div>
         </div>
 
-        <div class="enlace-fila" style="margin-top: 64px">
-          <span>¿Necesitas apoyo con otra materia?</span>
-          <a href="https://wa.me/525579928461?text=Hola%2C%20necesito%20apoyo%20acad%C3%A9mico" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        <!-- Foto y contacto para otras materias -->
+        <div class="bloque foto foto--llamado">
+          <img src="assets/img/fotos/laboratorio.webp" alt="" width="800" height="1208" loading="lazy">
+          <div>
+            <h2 class="titulo-2">¿Necesitas apoyo con otra materia?</h2>
+            <p>Dime cuál es y qué fecha tienes.</p>
+            <a class="boton boton--claro" href="https://wa.me/525579928461?text=Hola%2C%20necesito%20apoyo%20acad%C3%A9mico" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
@@ -405,13 +495,35 @@
           <!-- EDITA: para poner tu foto, guárdala en assets/img/yo.jpg y cambia
                este bloque por:
                <div class="lamina perfil__imagen" style="padding: 0"><img src="assets/img/yo.jpg" alt="Tu nombre"></div> -->
-          <div class="lamina perfil__imagen"><div class="bits" role="img" aria-label="Las letras OCS escritas en binario"><i></i><i class="uno"></i><i></i><i></i><i class="uno"></i><i class="uno"></i><i class="uno"></i><i class="uno"></i><i></i><i class="uno"></i><i></i><i></i><i></i><i></i><i class="uno"></i><i class="uno"></i><i></i><i class="uno"></i><i></i><i class="uno"></i><i></i><i></i><i class="uno"></i><i class="uno"></i></div></div>
+          <!-- DIBUJO IV: figuras hechas con 0 y 1 (assets/js/dibujos.js) -->
+          <figure class="lamina perfil__imagen" data-binario>
+            <canvas role="img" aria-label="Ceros y unos que forman el logo OCS y símbolos de cálculo y programación"></canvas>
+            <figcaption>
+              <span data-pie>El logo en ceros y unos</span>
+              <div class="selector">
+                <button type="button" data-ver aria-pressed="true">OCS</button>
+                <button type="button" data-ver aria-pressed="false" aria-label="Integral">∫</button>
+                <button type="button" data-ver aria-pressed="false" aria-label="Código">&lt;/&gt;</button>
+                <button type="button" data-ver aria-pressed="false" aria-label="x al cuadrado">x²</button>
+              </div>
+            </figcaption>
+          </figure>
           <div class="perfil__texto">
             <!-- EDITA: tu nombre y presentación -->
             <h1 class="titulo">Hola, soy OCS</h1>
             <p class="subtitulo">Enseño matemáticas, cálculo y programación, preparo a estudiantes para entrar al IPN y la UNAM, y desarrollo sitios web para negocios.</p>
             <p class="subtitulo">Creo que con lógica y tecnología cualquier persona puede alcanzar su máximo nivel.</p>
             <a class="boton" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer">Escribirme por WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Lo que hago: lleva a cada sección -->
+        <div class="bloque">
+          <h2 class="titulo-2">Lo que hago</h2>
+          <div class="hago">
+            <a class="hago__uno" href="#desarrollo-web"><div class="hago__arte" aria-hidden="true"><div class="navegador"><div class="navegador__barra"><i></i><i></i><i></i><span>barrolunar.mx</span></div><div class="sitio" data-sitio="tienda" data-color="#a03f27"></div></div></div><h3>Programo sitios web</h3><p>Para negocios de cualquier tipo</p></a>
+            <a class="hago__uno" href="#cursos"><div class="hago__arte foto"><img src="assets/img/fotos/biblioteca.webp" alt="" width="1280" height="720" loading="lazy"></div><h3>Preparo para el examen</h3><p>Ingreso al IPN y a la UNAM</p></a>
+            <a class="hago__uno" href="#apoyo-academico"><div class="hago__arte"><img src="assets/img/materias/ecuaciones-diferenciales.svg" alt="" width="600" height="400" loading="lazy"></div><h3>Doy apoyo académico</h3><p>Matemáticas, Química y Física</p></a>
           </div>
         </div>
 
@@ -456,7 +568,7 @@
 
   <!-- Aviso de cookies (desaparece al aceptar o rechazar) -->
   <div class="cookies" id="aviso-cookies" role="region" aria-label="Aviso de cookies" hidden>
-    <p>Guardamos en tu navegador tus preferencias, como el modo día o noche.</p>
+    <p>Guardamos en tu navegador tus preferencias, como el color del sitio que elegiste.</p>
     <div class="botones">
       <button class="boton boton--chico" type="button" data-cookies="aceptar">Aceptar</button>
       <button class="boton boton--secundario boton--chico" type="button" data-cookies="rechazar">Rechazar</button>

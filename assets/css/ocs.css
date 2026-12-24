@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Índice:
      1. Tipografías
-     2. Paleta de colores (día / noche)   ← aquí cambias los colores
+     2. Temas: Oscuro, IPN y UNAM   ← aquí cambias los colores
      3. Base
      4. Encabezado, pestañas y menú de celular
      5. Botones y piezas que se repiten
@@ -13,7 +13,8 @@
      9. III · Apoyo académico (productos, ETS y POLIVIRTUAL)
     10. IV  · Sobre mí y redes
     11. Pie de página y aviso de cookies
-    12. Tabletas y celulares
+    12. Dibujos dinámicos, viñetas y fotos
+    13. Tabletas y celulares
    ========================================================================== */
 
 
@@ -36,15 +37,12 @@
 
 
 /* ==========================================================================
-   2. PALETA DE COLORES
-   Colores base: Negro, Azul #191970 y Blanco.
-   El cambio día/noche lo hace assets/js/tema.js según la hora de México.
+   2. TEMAS DE COLOR
+   Oscuro es el predeterminado. IPN y UNAM solo cambian lo que es distinto.
+   El botón del encabezado (assets/js/tema.js) pasa de uno a otro.
    ========================================================================== */
 :root {
-  --azul: #191970;
-  --azul-hondo: #0d0d45;
-
-  /* ---- NOCHE: negro con blanco ---- */
+  /* ---- OSCURO (predeterminado): negro con blanco y azul #191970 ---- */
   --fondo: #000000;
   --superficie: #0c0d1c;            /* tarjetas */
   --superficie-2: #171930;          /* controles, elementos resaltados */
@@ -55,13 +53,21 @@
   --borde-fuerte: rgba(255, 255, 255, 0.34);
   --acento: #ffffff;                /* botón principal */
   --acento-texto: #0d0d45;
+  --marca: #191970;                 /* color del tema: letras sobre botones blancos */
+  --marca-honda: #0d0d45;
   --bien: #7fd1a5;
   --mal: #ff9c9c;
-  /* Desvanecido detrás del dibujo de la portada: negro → azul → negro */
+  /* Desvanecido detrás del dibujo de la portada */
   --desvanecido: linear-gradient(180deg, #000000 0%, #0a0a33 22%, #191970 62%, #10104c 82%, #000000 100%);
-
-  /* Fondo de las imágenes y demos (igual de día y de noche) */
+  /* Fondo de las imágenes y demos */
   --lamina: linear-gradient(180deg, #0d0d45, #191970);
+  /* Dibujos dinámicos (dibujos.js): líneas y color de detalle, en rojo, verde, azul */
+  --trazo: 255, 255, 255;
+  --detalle: 155, 165, 255;
+  --tinte: none;                    /* ajusta el azul de las ilustraciones al tema */
+  /* Simulador: franja del encabezado y color de avance */
+  --franja: #191970; --franja-texto: #ffffff; --franja-detalle: #ffffff;
+  --realce: #ffffff; --realce-texto: #0d0d45;
 
   --titulos: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
   --textos: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -71,24 +77,51 @@
   color-scheme: dark;
 }
 
-html[data-theme="light"] {
-  /* ---- DÍA: blanco con azul ---- */
-  --fondo: #ffffff;
-  --superficie: #f3f4fb;
-  --superficie-2: #e6e8f5;
-  --texto: #191970;
-  --texto-suave: #45467f;
-  --texto-tenue: #64658f;
-  --borde: rgba(25, 25, 112, 0.15);
-  --borde-fuerte: rgba(25, 25, 112, 0.42);
-  --acento: #191970;
-  --acento-texto: #ffffff;
-  --bien: #146c43;
-  --mal: #b3261e;
-  /* Desvanecido detrás del dibujo de la portada: blanco → azul */
-  --desvanecido: linear-gradient(180deg, #ffffff 0, #d3d5ee 40px, #7f82be 84px, #3f4199 126px, #23247c 190px, #191970 280px);
-  color-scheme: light;
+/* ---- IPN: guinda y blanco ---- */
+html[data-theme="ipn"] {
+  --fondo: #240716;
+  --superficie: #370f24;
+  --superficie-2: #4c1933;
+  --texto-suave: #e6c8d6;
+  --texto-tenue: #c39ab0;
+  --borde: rgba(255, 255, 255, 0.16);
+  --borde-fuerte: rgba(255, 255, 255, 0.4);
+  --acento-texto: #6c1d45;
+  --marca: #6c1d45;
+  --marca-honda: #4a122e;
+  --desvanecido: linear-gradient(180deg, #240716 0%, #4a122e 24%, #7d2350 62%, #55163a 82%, #240716 100%);
+  --lamina: linear-gradient(180deg, #4f1432, #7d2350);
+  --detalle: 244, 164, 198;
+  --tinte: hue-rotate(76deg) saturate(0.68) brightness(1.2);
+  --franja: #7d2350;
+  --realce-texto: #6c1d45;
 }
+
+/* ---- UNAM: azul y oro ---- */
+html[data-theme="unam"] {
+  --fondo: #00162e;
+  --superficie: #002347;
+  --superficie-2: #003362;
+  --texto-suave: #bfd0e4;
+  --texto-tenue: #8fa9c6;
+  --borde: rgba(255, 255, 255, 0.16);
+  --borde-fuerte: rgba(255, 255, 255, 0.38);
+  --acento: #f0b429;
+  --acento-texto: #00213f;
+  --marca: #003d79;
+  --marca-honda: #002750;
+  --desvanecido: linear-gradient(180deg, #00162e 0%, #002b57 24%, #004a91 62%, #003160 82%, #00162e 100%);
+  --lamina: linear-gradient(180deg, #002b57, #004a91);
+  --detalle: 240, 180, 41;
+  --tinte: hue-rotate(-36deg) saturate(1.1) brightness(1.15);
+  --franja: #004a91; --franja-detalle: #f0b429;
+  --realce: #f0b429; --realce-texto: #00213f;
+}
+
+/* Al cambiar de tema, el color nuevo se abre en círculo desde el botón (tema.js) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: abrir-tema 0.6s var(--curva); }
+@keyframes abrir-tema { from { clip-path: circle(0 at var(--tema-x) var(--tema-y)); } to { clip-path: circle(var(--tema-r) at var(--tema-x) var(--tema-y)); } }
 
 
 /* ==========================================================================
@@ -119,8 +152,6 @@ h1, h2, h3 { text-wrap: balance; }
 /* Grosor de los trazos finos de los títulos: menor número = más gruesos */
 h1, h2, h3, h4, strong, .pestana__num, .acceso__num, .sitio__titular, .examen__reloj { font-variation-settings: "opsz" 16; }
 h1 { font-variation-settings: "opsz" 26; }
-/* De día (letra azul sobre blanco) los trazos finos se ven débiles: aquí se refuerzan */
-html[data-theme="light"] :is(h1, h2, h3, h4, .pestana__num, .acceso__num, .examen__reloj) { -webkit-text-stroke: .45px currentColor; }
 p { text-wrap: pretty; }
 
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
@@ -191,7 +222,9 @@ p { text-wrap: pretty; }
   cursor: pointer;
 }
 .boton-icono svg { grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna { visibility: hidden; }
+/* Botón de tema: muestra de color + nombre */
+.boton-tema { flex: none; display: inline-flex; align-items: center; gap: 10px; min-width: 104px; height: 44px; padding: 0 14px 0 12px; border: 1px solid var(--borde-fuerte); border-radius: 10px; background: transparent; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background-color 0.16s var(--curva); }
+.boton-tema i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.7); background: linear-gradient(135deg, var(--marca) 50%, var(--acento) 50%); }
 .boton-menu { display: none; }
 
 
@@ -211,10 +244,10 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 .boton:active { transform: scale(0.98); }
 .boton--secundario { background: transparent; border-color: var(--borde-fuerte); color: var(--texto); }
 .boton--chico { min-height: 44px; padding: 0 16px; font-size: 0.9375rem; }
-/* Botón sobre fondo azul (igual de día y de noche) */
-.boton--claro { background: #fff; border-color: #fff; color: var(--azul); }
+/* Botón blanco para las láminas de color */
+.boton--claro { background: #fff; border-color: #fff; color: var(--marca); }
 
-/* Lámina azul: fondo de las demos, siempre con texto blanco */
+/* Lámina: fondo de color de las demos, siempre con texto blanco */
 .lamina { background: var(--lamina); color: #fff; border-radius: 16px; }
 
 /* Barra deslizante (range) */
@@ -232,7 +265,7 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 
 /* Llamado final de cada pestaña */
 .llamado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 48px; }
-.llamado .suave { margin-top: 8px; color: #c9cbe8; }
+.llamado .suave { margin-top: 8px; color: rgba(255, 255, 255, 0.8); }
 
 
 /* ==========================================================================
@@ -246,7 +279,7 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 .fourier { padding: 64px 0 48px; background: var(--desvanecido); color: #fff; }
 .fourier canvas { width: 100%; aspect-ratio: 1200 / 452; }
 .fourier__pie { display: grid; grid-template-columns: 7fr 5fr; gap: 16px 64px; align-items: center; }
-.fourier__pie p { max-width: 34rem; color: #d3d5ee; }
+.fourier__pie p { max-width: 34rem; color: rgba(255, 255, 255, 0.84); }
 .fourier__control { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: center; }
 .fourier__control label { grid-column: 1 / -1; font-weight: 500; }
 .fourier__control output { font-variant-numeric: tabular-nums; }
@@ -267,12 +300,12 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 .acceso p { max-width: 26rem; color: var(--texto-suave); }
 .acceso__visual { margin-top: auto; }
 .acceso.lamina { background: var(--lamina); }
-.acceso.lamina p, .acceso.lamina .acceso__num { color: #c9cbe8; }
+.acceso.lamina p, .acceso.lamina .acceso__num { color: rgba(255, 255, 255, 0.8); }
 .acceso .bits { width: min(100%, 420px); }
 .acceso--sitio .acceso__visual { margin: auto -32px -32px 0; }
 .acceso--sitio .navegador { border-radius: 12px 0 0 0; }
 .acceso--curva { padding-bottom: 0; }
-.acceso.acceso--curva { background: var(--azul-hondo); }
+.acceso.acceso--curva { background: var(--marca-honda); }
 .acceso--curva .acceso__visual { width: calc(100% + 64px); max-width: none; margin: auto -32px 0; }
 .acceso--guias { padding-bottom: 0; }
 .acceso--guias .acceso__visual { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -289,18 +322,18 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 .demo fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .demo legend, .demo__nombre { display: block; padding: 0; margin-bottom: 10px; font-weight: 500; }
 .campo { width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 10px; background: rgba(0, 0, 0, 0.22); color: #fff; font-size: 1rem; }
-.campo::placeholder { color: #b9bbdf; opacity: 1; }
+.campo::placeholder { color: rgba(255, 255, 255, 0.72); opacity: 1; }
 .demo :focus-visible, .lamina :focus-visible { outline-color: #fff; }
 
 .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .opcion { position: relative; }
 .opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .opcion span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 10px; font-size: 0.9375rem; transition: background-color 0.16s var(--curva); }
-.opcion input:checked + span { background: #fff; border-color: #fff; color: var(--azul); font-weight: 600; }
+.opcion input:checked + span { background: #fff; border-color: #fff; color: var(--marca); font-weight: 600; }
 .opcion input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
 .colores { display: flex; gap: 12px; }
 .colores .opcion span { width: 44px; padding: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); background: var(--muestra); }
-.colores .opcion input:checked + span { background: var(--muestra); border-color: #fff; box-shadow: 0 0 0 3px var(--azul), 0 0 0 5px #fff; }
+.colores .opcion input:checked + span { background: var(--muestra); border-color: #fff; box-shadow: 0 0 0 3px var(--marca), 0 0 0 5px #fff; }
 
 .demo__vista { position: relative; padding: 0 17% 48px 0; }
 .navegador { border-radius: 12px; overflow: hidden; background: #fff; }
@@ -309,7 +342,7 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 .navegador__barra span { margin-left: 10px; font-size: 0.75rem; color: #45467f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .telefono { position: absolute; right: 0; bottom: 0; width: 27%; min-width: 150px; padding: 7px; border-radius: 26px; background: #05051a; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); }
 .telefono .sitio { border-radius: 19px; overflow: hidden; }
-.demo__nota { margin-top: 20px; font-size: 0.875rem; color: #c9cbe8; }
+.demo__nota { margin-top: 20px; font-size: 0.875rem; color: rgba(255, 255, 255, 0.8); }
 
 /* --- El sitio de ejemplo. Un solo diseño que se acomoda a su marco --- */
 .sitio { container-type: inline-size; background: #fff; color: #1b1b22; text-align: left; }
@@ -431,9 +464,9 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 .plantilla th, .plantilla td { padding: 10px 12px 10px 0; border-bottom: 1px solid #e1e2ec; white-space: nowrap; }
 .plantilla tr:last-child td { border-bottom: 0; }
 .estado { display: inline-flex; align-items: center; gap: 8px; }
-.estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--azul); }
-.estado--mitad::before { background: linear-gradient(90deg, var(--azul) 50%, transparent 50%); }
-.estado--listo::before { background: var(--azul); }
+.estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--marca); }
+.estado--mitad::before { background: linear-gradient(90deg, var(--marca) 50%, transparent 50%); }
+.estado--listo::before { background: var(--marca); }
 
 /* Botones para saltar entre niveles o ramas (ets.html, polivirtual.html) */
 .saltos { display: flex; flex-wrap: wrap; gap: 8px 28px; }
@@ -470,9 +503,10 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
    10. IV · SOBRE MÍ Y REDES
    ========================================================================== */
 .perfil { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 72px; align-items: center; }
-.perfil__imagen { display: grid; place-items: center; aspect-ratio: 1; padding: 13%; overflow: hidden; }
-.perfil__imagen .bits { width: 100%; }
-.perfil__imagen > img { width: 100%; height: 100%; object-fit: cover; }   /* para tu foto */
+.perfil__imagen { display: grid; overflow: hidden; }
+.perfil__imagen canvas { width: 100%; aspect-ratio: 64 / 54; padding: 0; touch-action: pan-y; }
+.perfil__imagen figcaption { display: grid; gap: 12px; padding: 0 24px 24px; text-align: center; }
+.perfil__imagen > img { width: 100%; aspect-ratio: 1; object-fit: cover; }   /* para tu foto */
 .perfil__texto { display: grid; gap: 24px; justify-items: start; }
 .redes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
 .red { display: flex; align-items: center; gap: 14px; min-height: 80px; padding: 16px 20px; border: 1px solid var(--borde); border-radius: 12px; text-decoration: none; transition: background-color 0.16s var(--curva); }
@@ -500,8 +534,10 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 /* Cambios al pasar el cursor: solo en equipos con mouse */
 @media (hover: hover) {
   .pestana:hover, .pie a:hover { color: var(--texto); }
-  .boton-icono:hover, .red:hover { background: var(--superficie-2); }
+  .boton-icono:hover, .boton-tema:hover, .red:hover { background: var(--superficie-2); }
   .boton:hover { opacity: 0.88; }
+  .selector button[aria-pressed="false"]:hover { background: var(--superficie-2); }
+  .lamina .selector button[aria-pressed="false"]:hover { background: rgba(255, 255, 255, 0.12); }
   .boton--secundario:hover, .respuesta:not([aria-disabled]):hover { opacity: 1; background: var(--superficie-2); }
   .fourier .boton:hover, .opcion:hover input:not(:checked) + span { background-color: rgba(255, 255, 255, 0.12); opacity: 1; }
   .colores .opcion:hover input:not(:checked) + span { background: var(--muestra); border-color: #fff; }
@@ -510,7 +546,116 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
 
 
 /* ==========================================================================
-   12. TABLETAS Y CELULARES
+   12. DIBUJOS DINÁMICOS, VIÑETAS Y FOTOS
+   Los que se dibujan con código (3D, molécula, binario) están en dibujos.js.
+   Los que se mueven con CSS están aquí.
+   ========================================================================== */
+/* Arranque de cada sección: texto a un lado y dibujo al otro */
+.apertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px 56px; align-items: center; margin-bottom: 72px; }
+.apertura__texto { display: grid; gap: 24px; justify-items: start; }
+.dibujo { min-width: 0; }
+.dibujo__lienzo { width: 100%; aspect-ratio: 6 / 5; touch-action: pan-y; }
+[data-superficie] canvas { cursor: grab; }
+[data-superficie] canvas:active { cursor: grabbing; }
+.dibujo__control { display: grid; gap: 14px; margin-top: 12px; }
+.dibujo__control p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; min-height: 3.2em; align-content: flex-end; font-size: 0.9375rem; color: var(--texto-suave); }
+.dibujo__control .formula { font-size: 1.25rem; line-height: 1.3; color: var(--texto); }
+.dibujo__control label { font-size: 0.9375rem; color: var(--texto-suave); }
+
+/* Botones que eligen el dibujo */
+.selector { display: flex; border: 1px solid var(--borde-fuerte); border-radius: 10px; overflow: hidden; }
+.selector button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; border: 0; border-left: 1px solid var(--borde); background: transparent; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: background-color 0.16s var(--curva), color 0.16s var(--curva); }
+.selector button:first-child { border-left: 0; }
+.selector button[aria-pressed="true"] { background: var(--acento); color: var(--acento-texto); }
+.selector button:focus-visible { outline-offset: -4px; }
+
+/* --- I. Página en capas. --s va de 0 (junta) a 1 (separada); lo mueve dibujos.js --- */
+[data-capas] { container-type: inline-size; }   /* cqi = % del ancho del dibujo */
+.capas { display: grid; place-items: center; aspect-ratio: 6 / 5; perspective: 250cqi; }
+.capas__escena { --s: 0; --gx: 0; --gy: 0; position: relative; width: 70%; aspect-ratio: 400 / 262; transform-style: preserve-3d;
+  transform: translateY(calc(var(--s) * -14%)) rotateX(calc(10deg + var(--s) * 48deg - var(--gy) * 14deg)) rotateZ(calc(var(--s) * -36deg)) rotateY(calc(-10deg + var(--s) * 10deg + var(--gx) * 16deg)) scale(calc(1.1 - var(--s) * 0.3)); }
+.capas__escena, .capa { transition: transform 1.1s var(--curva); }
+.sin-espera, .sin-espera .capa { transition-duration: 0.12s; }
+.capa { position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 8px; background: color-mix(in srgb, var(--marca-honda) 86%, transparent); transform: translateZ(calc((var(--n) - 1.5) * (2px + var(--s) * 23cqi))); }
+.capa > svg, .capa > .sitio, .capa > pre { width: 100%; height: 100%; border-radius: 7px; overflow: hidden; }
+.capa > b { position: absolute; left: 0; bottom: 100%; margin-bottom: 6px; font-size: 0.9375rem; font-weight: 600; line-height: 1; opacity: calc(var(--s) * 1.4 - 0.3); }
+.capa--codigo { --n: 0; }
+.capa--estructura { --n: 1; }
+.capa--diseno { --n: 2; }
+.capa--sitio { --n: 3; }
+.capa--codigo pre { margin: 0; padding: 4%; font: 500 clamp(8px, 1vw, 13px)/1.6 ui-monospace, Consolas, Menlo, monospace; color: rgb(var(--detalle)); }
+.capa--estructura svg { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.5; }
+.capa--diseno { background: #fff; }
+
+/* --- Dibujos de línea: giros (I) y viñetas de "Qué incluye" --- */
+.giros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+.giro { padding: 0 24px 24px; border-radius: 16px; background: var(--superficie); }
+.giro h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
+.giro p { color: var(--texto-suave); }
+.escena, .vineta { fill: none; stroke: var(--texto); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.escena { width: 100%; max-width: 300px; margin: 0 auto; }
+.e-detalle { stroke: rgb(var(--detalle)); }
+.vineta { width: 120px; height: 80px; margin: 0 0 16px -10px; stroke-width: 2; }
+.vineta .v-lleno, .vineta .v-color, .vineta .v-perilla { fill: rgb(var(--detalle)); stroke: rgb(var(--detalle)); }
+.vineta .v-perilla { fill: var(--fondo); }
+.v-2 { animation-delay: 0.6s !important; }
+.v-3 { animation-delay: 1.2s !important; }
+
+/* Movimientos. Para quitar uno, borra su renglón */
+.e-vapor { stroke: rgb(var(--detalle)); stroke-dasharray: 14 60; animation: vapor 3.2s linear infinite; }
+.e-pulso { stroke-dasharray: 0.35 1; animation: pulso 2.6s linear infinite; }
+.e-letrero { animation: letrero 4s steps(1) infinite; }
+.e-traza { stroke-dasharray: 1; animation: traza 5s var(--curva) infinite; }
+.e-rueda { animation: rueda 6s linear infinite; }
+.e-teclea { stroke-dasharray: 1; animation: teclea 5s linear infinite both; }
+.v-color { animation: color 6s ease-in-out infinite; }
+.v-ancho { transform-origin: 60px 40px; animation: ancho 5s var(--curva) infinite; }
+.v-globo { animation: globo 5s var(--curva) infinite both; }
+.v-escribe { stroke-dasharray: 1; animation: traza 5s linear infinite; }
+.v-sube { stroke: rgb(var(--detalle)); animation: globo 5s var(--curva) 0.8s infinite both; }
+.v-giro { transform-origin: 60px 40px; animation: meridiano 5s linear infinite; }
+.v-giro.v-2 { animation-delay: -2.5s !important; }
+.v-perilla { animation: perilla 5s var(--curva) infinite; }
+@keyframes vapor { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -74; } }
+@keyframes pulso { from { stroke-dashoffset: 0.35; } to { stroke-dashoffset: -1; } }
+@keyframes letrero { 0%, 100% { opacity: 1; } 46% { opacity: 0.25; } 50% { opacity: 1; } 54% { opacity: 0.25; } 58% { opacity: 1; } }
+@keyframes traza { 0% { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+@keyframes rueda { to { transform: rotate(360deg); } }
+@keyframes teclea { 0% { stroke-dashoffset: 1; } 12%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes color { 0%, 28% { filter: none; } 33%, 61% { filter: hue-rotate(110deg); } 66%, 94% { filter: hue-rotate(230deg); } }
+@keyframes ancho { 0%, 30% { transform: none; } 50%, 80% { transform: scaleX(0.36); } 100% { transform: none; } }
+@keyframes globo { 0% { opacity: 0; transform: translateY(6px); } 10%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes meridiano { from { transform: scaleX(1); } 50% { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes perilla { 0%, 20% { transform: none; } 45%, 70% { transform: translateX(46px); } 100% { transform: none; } }
+
+/* --- Fotos en blanco y negro: el color lo pone el tema. Créditos en assets/img/fotos --- */
+.foto { position: relative; overflow: hidden; border-radius: 16px; background: var(--marca); isolation: isolate; }
+.foto img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: 0.55; }
+.reparto { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; align-items: stretch; }
+.reparto .foto { min-height: 420px; }
+.reparto .foto img { position: absolute; inset: 0; }
+.reparto .barras__nota { margin-top: 16px; font-weight: 400; color: var(--texto-suave); }
+.foto--llamado { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: linear-gradient(100deg, var(--marca-honda), var(--marca)); color: #fff; }
+.foto--llamado img { grid-area: 1 / 1; height: 440px; object-position: 60% 40%; mix-blend-mode: screen; opacity: 0.95; }
+.foto--llamado > div { display: grid; gap: 16px; justify-items: start; padding: 48px 48px 48px 0; }
+.apertura + .bloque { margin-top: 72px; }
+.bloque__texto { margin: 12px 0 32px; }
+
+/* --- IV. Lo que hago --- */
+.hago { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 20px; margin-top: 40px; }
+.hago__uno { text-decoration: none; }
+.hago__arte { aspect-ratio: 3 / 2; margin-bottom: 20px; border-radius: 16px; overflow: hidden; background: var(--lamina); }
+.hago__arte > .navegador { margin: 28px -40px 0 28px; border-radius: 10px 0 0 0; }
+.hago__arte > img { width: 100%; height: 100%; object-fit: cover; }
+.hago h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
+.hago p { color: var(--texto-suave); }
+
+/* Las ilustraciones de las materias toman el color del tema */
+.materia > img, .producto__arte img, .acceso--curva img, .hago__arte:not(.foto) > img { filter: var(--tinte); }
+
+
+/* ==========================================================================
+   13. TABLETAS Y CELULARES
    ========================================================================== */
 @media (max-width: 1080px) {
   .demo { grid-template-columns: 1fr; }
@@ -536,7 +681,10 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
   .pestana[aria-current="page"]::after { display: none; }
   .pestana[aria-current="page"] { font-weight: 600; }
 
-  .portada__texto, .fourier__pie, .dos-columnas, .mitades, .practica, .productos, .perfil { grid-template-columns: 1fr; }
+  .portada__texto, .fourier__pie, .dos-columnas, .mitades, .practica, .productos, .perfil, .apertura, .reparto { grid-template-columns: minmax(0, 1fr); }
+  .giros { grid-template-columns: 1fr 1fr; }
+  .reparto .foto { min-height: 0; aspect-ratio: 16 / 9; }
+  .apertura .dibujo { max-width: 620px; }
   .acceso, .acceso--ancho { grid-column: 1 / -1; min-height: 0; }
   .proceso { grid-template-columns: 1fr 1fr; }
   .bloque { margin-top: 88px; }
@@ -563,6 +711,15 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
   .demo__vista .navegador { display: none; }
   .telefono { position: static; width: 270px; margin: 0 auto; }
   .proceso { gap: 28px; }
+  .giros { gap: 12px; }
+  .giro { padding: 0 16px 20px; }
+  .giro h3, .giro p { font-size: 0.9375rem; }
+  .hago, .foto--llamado { grid-template-columns: minmax(0, 1fr); }
+  .foto--llamado img { height: 240px; }
+  .foto--llamado > div { padding: 0 24px 32px; }
+  .capa > b { font-size: 0.75rem; }
+  .capa--sitio .sitio { width: 180%; height: 180%; transform: scale(0.5556); transform-origin: 0 0; }   /* se ve como en computadora */
+  .boton-tema { min-width: 0; padding: 0 12px 0 10px; }
   .practica, .llamado { padding: 28px 20px; }
   .derivada { padding: 16px; }
   .barras li { grid-template-columns: 8.75rem 1fr 2ch; gap: 10px; }

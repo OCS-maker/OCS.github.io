@@ -1,15 +1,14 @@
 /* ==========================================================================
-   OCS · TEMA AUTOMÁTICO DÍA / NOCHE  (tema.js)
+   OCS · COLORES DEL SITIO: OSCURO, IPN Y UNAM  (tema.js)
    --------------------------------------------------------------------------
-   - De DÍA (hora de México): fondo BLANCO con AZUL (#191970).
-   - De NOCHE (hora de México): fondo NEGRO con BLANCO.
-   La hora se toma de la zona "America/Mexico_City", así que funciona igual
-   aunque la persona visite el sitio desde otro país.
+   El botón del encabezado cambia de color en este orden:
 
-   El botón ☀/☾ del encabezado permite cambiarlo a mano; esa elección se
-   recuerda solo mientras la pestaña esté abierta (sessionStorage). Al volver
-   otro día, el sitio regresa al modo automático.
+       Oscuro (negro)  →  IPN (guinda y blanco)  →  UNAM (azul y oro)  →  ...
 
+   El predeterminado es Oscuro. La elección se guarda en el navegador, así que
+   se respeta en las demás páginas y en la siguiente visita.
+
+   Los colores de cada tema se editan en assets/css/ocs.css, sección 2.
    También abre y cierra el menú de celular.
 
    Este archivo se carga en el <head> SIN "defer" para aplicar el tema antes
@@ -19,65 +18,54 @@
   'use strict';
 
   /* ---------------- CONFIG · edita aquí ---------------- */
-  var ZONA_HORARIA = 'America/Mexico_City';
-  var HORA_INICIO_DIA = 7;   // 7:00 am → empieza el modo día
-  var HORA_INICIO_NOCHE = 19; // 7:00 pm → empieza el modo noche
-  var CLAVE_MANUAL = 'ocsTemaManual'; // nombre con el que se guarda la elección manual
+  var TEMAS = {            // clave: nombre que se lee en el botón y color de la barra del celular
+    oscuro: { nombre: 'Oscuro', barra: '#000000' },
+    ipn: { nombre: 'IPN', barra: '#240716' },
+    unam: { nombre: 'UNAM', barra: '#00162e' }
+  };
+  var PREDETERMINADO = 'oscuro';
+  var CLAVE = 'ocsTema';   // nombre con el que se guarda la elección
   /* ----------------------------------------------------- */
 
-  // Devuelve la hora actual (0–23) en la Ciudad de México
-  function horaMexico() {
-    try {
-      var partes = new Intl.DateTimeFormat('es-MX', {
-        timeZone: ZONA_HORARIA, hour: 'numeric', hourCycle: 'h23'
-      }).formatToParts(new Date());
-      for (var i = 0; i < partes.length; i++) {
-        if (partes[i].type === 'hour') return parseInt(partes[i].value, 10);
-      }
-    } catch (e) { /* navegador muy viejo: usamos la hora local */ }
-    return new Date().getHours();
-  }
+  var html = document.documentElement, orden = Object.keys(TEMAS), actual = PREDETERMINADO;
 
-  // 'light' = día (blanco + azul) · 'dark' = noche (negro + blanco)
-  function temaPorHora() {
-    var h = horaMexico();
-    return (h >= HORA_INICIO_DIA && h < HORA_INICIO_NOCHE) ? 'light' : 'dark';
-  }
-
-  function leerManual() {
-    try { return sessionStorage.getItem(CLAVE_MANUAL); } catch (e) { return null; }
-  }
-  function guardarManual(valor) {
-    try { sessionStorage.setItem(CLAVE_MANUAL, valor); } catch (e) { /* modo privado */ }
-  }
-
-  function aplicar(tema) {
-    document.documentElement.setAttribute('data-theme', tema);
-    // Color de la barra del navegador en celulares
+  function pintar(tema) {
+    actual = TEMAS[tema] ? tema : PREDETERMINADO;
+    html.setAttribute('data-theme', actual);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', tema === 'light' ? '#ffffff' : '#000000');
+    if (meta) meta.setAttribute('content', TEMAS[actual].barra);
+    [].forEach.call(document.querySelectorAll('[data-cambiar-tema]'), function (b) {
+      var n = b.querySelector('[data-tema-nombre]');
+      if (n) n.textContent = TEMAS[actual].nombre;
+      b.setAttribute('aria-label', 'Cambiar los colores del sitio. Ahora: ' + TEMAS[actual].nombre);
+    });
+    document.dispatchEvent(new CustomEvent('ocs:tema', { detail: actual }));   // avisa a los dibujos
+  }
+
+  // Cambia el tema y lo guarda. Con "origen" (el botón), el color nuevo se abre en círculo desde ahí
+  function elegir(tema, origen) {
+    if (tema === actual) return;
+    try { localStorage.setItem(CLAVE, tema); } catch (e) { /* modo privado */ }
+    if (!origen || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { pintar(tema); return; }
+    var b = origen.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    html.style.setProperty('--tema-x', x + 'px'); html.style.setProperty('--tema-y', y + 'px');
+    html.style.setProperty('--tema-r', Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px');
+    document.startViewTransition(function () { pintar(tema); });
   }
 
   // 1) Aplicar de inmediato (antes de dibujar la página)
-  aplicar(leerManual() || temaPorHora());
+  var guardado = null;
+  try { guardado = localStorage.getItem(CLAVE); } catch (e) { /* modo privado */ }
+  pintar(guardado || PREDETERMINADO);
+  document.addEventListener('DOMContentLoaded', function () { pintar(actual); });   // ya existe el botón: pone su nombre
 
-  // 2) Revisar cada minuto: si cambió de día a noche (y no hay elección
-  //    manual), el sitio cambia solo de color.
-  setInterval(function () {
-    if (!leerManual()) aplicar(temaPorHora());
-  }, 60 * 1000);
-
-  // 3) Botón para cambiar a mano (cualquier elemento con data-cambiar-tema)
+  // 2) Botón para cambiar de tema (cualquier elemento con data-cambiar-tema)
   document.addEventListener('click', function (e) {
     var boton = e.target.closest && e.target.closest('[data-cambiar-tema]');
-    if (!boton) return;
-    var actual = document.documentElement.getAttribute('data-theme');
-    var siguiente = actual === 'light' ? 'dark' : 'light';
-    guardarManual(siguiente);
-    aplicar(siguiente);
+    if (boton) elegir(orden[(orden.indexOf(actual) + 1) % orden.length], boton);
   });
 
-  // 4) Menú de celular (botón con data-menu en el encabezado)
+  // 3) Menú de celular (botón con data-menu en el encabezado)
   function menu(abrir) {
     var boton = document.querySelector('[data-menu]'), lista = document.getElementById('pestanas');
     if (!boton || !lista) return;
@@ -94,5 +82,6 @@
   });
 
   // Disponible para otros scripts, por si lo necesitas
-  window.OCSTema = { horaMexico: horaMexico, temaPorHora: temaPorHora, aplicar: aplicar };
+  // (mostrar = cambia el color sin guardarlo)
+  window.OCSTema = { elegir: elegir, mostrar: function (t) { if (t !== actual) pintar(t); }, actual: function () { return actual; } };
 })();
