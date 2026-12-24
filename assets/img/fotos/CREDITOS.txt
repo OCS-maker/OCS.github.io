@@ -1,0 +1,8 @@
+FOTOS DEL SITIO
+===============
+Las dos son de Wikimedia Commons con licencia CC0 (uso libre, sin pedir permiso).
+Se pasaron a blanco y negro; el color lo pone el tema del sitio (ocs.css, sección 12).
+
+biblioteca.webp    Picton Reading Room, Biblioteca Central de Liverpool. Foto: Michael D Beckwith
+laboratorio.webp   Material de vidrio (Lab-217044). Foto: PublicDomainPictures, editada por Nina-marta.
+                   Aquí está en negativo.

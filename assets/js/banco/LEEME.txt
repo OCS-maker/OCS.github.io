@@ -7,6 +7,7 @@ los demás son del examen de la UNAM. Cada renglón es una pregunta:
 
 La primera respuesta siempre es la correcta; el simulador las revuelve solo.
 Cuántas preguntas salen de cada materia se cambia en assets/js/simulador.js (CONFIG).
+Si creas un archivo nuevo, escribe su nombre también ahí, en MATERIAS.
 
 CÓMO ESCRIBIR FÓRMULAS
   x^{2}          exponente

@@ -39,7 +39,7 @@
   html.classList.add('ocs-precarga');
   var estilo = document.createElement('style');
   estilo.textContent = 'html.ocs-precarga body>*:not(.ocs-loader){visibility:hidden}' +
-    'html.ocs-precarga{background:#000}html.ocs-precarga[data-theme="light"]{background:#191970}';
+    'html.ocs-precarga{background:var(--fondo,#000)}';
   document.head.appendChild(estilo);
 
   function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }

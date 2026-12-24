@@ -75,18 +75,44 @@
       }
     }
   };
+  /* Cada archivo de assets/js/banco/ con el nombre de su materia.
+     Si creas un archivo nuevo, agrégalo aquí: se descarga solo cuando su examen lo usa. */
+  const MATERIAS = {
+    espanol: 'Español', matematicas: 'Matemáticas', fisica: 'Física', quimica: 'Química',
+    biologia: 'Biología', 'historia-universal': 'Historia Universal', 'historia-mexico': 'Historia de México', geografia: 'Geografía',
+    literatura: 'Literatura', filosofia: 'Filosofía', 'ipn-matematicas': 'Matemáticas', 'ipn-escrita': 'Competencia escrita',
+    'ipn-lectora': 'Competencia lectora', 'ipn-ingles': 'Reading comprehension', 'ipn-historia': 'Historia', 'ipn-biologia-basica': 'Biología',
+    'ipn-biologia-medica': 'Biología', 'ipn-quimica': 'Química', 'ipn-quimica-sociales': 'Química', 'ipn-fisica-ingenieria': 'Física',
+    'ipn-fisica-medica': 'Física', 'ipn-fisica-sociales': 'Física'
+  };
   const AVISOS_MIN = [30, 10, 5];         // minutos restantes en los que avisa
   const WHATSAPP = '525579928461';
   /* ================================================================ */
 
-  const BANCO = window.BANCO || {};
+  const BANCO = window.BANCO = window.BANCO || {};
   const $ = (s, raiz) => (raiz || document).querySelector(s);
   const $$ = (s, raiz) => [...(raiz || document).querySelectorAll(s)];
   const LETRAS = 'ABCD';
   const suma = cuotas => Object.values(cuotas).reduce((a, b) => a + b, 0);
-  const nombreDe = m => { const b = BANCO[m.split('+')[0]]; return b ? b.nombre : m; };
+  const nombreDe = m => MATERIAS[m.split('+')[0]] || m;
   // Pinta la página con los colores del examen (assets/css/examen.css)
-  const colores = tipo => { document.documentElement.dataset.examen = tipo; };
+  const colores = tipo => {
+    document.documentElement.dataset.examen = tipo;
+    // Con el tema IPN o UNAM, el sitio toma el color del examen (sin cambiar la elección guardada)
+    if (window.OCSTema && OCSTema.actual() !== 'oscuro') OCSTema.mostrar(tipo);
+  };
+
+  // Descarga los bancos de preguntas de un examen, una sola vez cada archivo
+  const pedidos = {};
+  const pedirArchivo = m => pedidos[m] = pedidos[m] || new Promise((bien, mal) => {
+    const s = document.createElement('script');
+    s.src = `assets/js/banco/${m}.js`;
+    s.onload = bien;
+    s.onerror = () => { delete pedidos[m]; s.remove(); mal(new Error(m)); };
+    document.head.appendChild(s);
+  });
+  const archivosDe = cuotas => Object.keys(cuotas).flatMap(m => m.split('+'));
+  const cargarBanco = (tipo, area) => Promise.all(archivosDe(EXAMENES[tipo].areas[area].preguntas).map(pedirArchivo));
 
 
   /* ==================== 2. FIGURAS ==================== */
@@ -189,7 +215,7 @@
     }
     return salen.concat(frescasAntes(sueltas, x => vistas.has(x.h)).slice(0, cuantas - salen.length)).map(({ m, q, h }) => {
       const r = revolver(q.r);
-      return { m, p: q.p, r, bien: r.indexOf(q.r[0]), fig: q.figura, lec: q.lectura && BANCO[m].lecturas[q.lectura], h };
+      return { m, idioma: BANCO[m].idioma, p: q.p, r, bien: r.indexOf(q.r[0]), fig: q.figura, lec: q.lectura && BANCO[m].lecturas[q.lectura], h };
     });
   }
   function armar(tipo, area) {
@@ -232,7 +258,8 @@
 
   function prepararInicio() {
     // Un enlace como examen_unam.html#ipn abre ese examen ya elegido
-    const pedido = location.hash.slice(1), inicial = EXAMENES[pedido] ? pedido : Object.keys(EXAMENES)[0];
+    const pedido = location.hash.slice(1), tema = window.OCSTema ? OCSTema.actual() : '';
+    const inicial = EXAMENES[pedido] ? pedido : EXAMENES[tema] ? tema : Object.keys(EXAMENES)[0];
     $('#tipos').innerHTML = Object.entries(EXAMENES).map(([k, e]) => `
       <label class="eleccion">
         <input type="radio" name="tipo" value="${k}" ${k === inicial ? 'checked' : ''}>
@@ -240,6 +267,7 @@
       </label>`).join('');
     const pintarReparto = () => {
       const a = EXAMENES[elegido('tipo')].areas[elegido('area')];
+      cargarBanco(elegido('tipo'), elegido('area')).catch(() => {});   // se adelanta la descarga; si falla, se reintenta al empezar
       $('#reparto-titulo').textContent = `Preguntas por materia, ${a.corto}`;
       $('#reparto').innerHTML = barras(a.preguntas);
     };
@@ -258,9 +286,18 @@
     $('#tipos').addEventListener('change', pintarTipo);
     $('#areas').addEventListener('change', pintarReparto);
     pintarTipo();
-    $('#empezar').addEventListener('click', () => {
-      const tipo = elegido('tipo'), area = elegido('area');
+    // Al cambiar el color del sitio a IPN o UNAM se elige ese examen
+    document.addEventListener('ocs:tema', e => {
+      const r = $(`#tipos input[value="${e.detail}"]`);
+      if (r && !r.checked && !$('#vista-inicio').hidden) { r.checked = true; pintarTipo(); }
+    });
+    $('#empezar').addEventListener('click', async () => {
+      const tipo = elegido('tipo'), area = elegido('area'), boton = $('#empezar');
       if (avance && !avance.terminado && examen && !confirmarReemplazo()) return;
+      boton.disabled = true;
+      try { await cargarBanco(tipo, area); }
+      catch (e) { $('.inicio__nota').textContent = 'No se pudieron descargar las preguntas. Revisa tu conexión y vuelve a intentarlo.'; return; }
+      finally { boton.disabled = false; }
       conTransicion(() => {
         examen = armar(tipo, area);       // el reloj empieza aquí
         avance = { resp: examen.preguntas.map(() => null), marcas: [], actual: 0, terminado: 0 };
@@ -333,7 +370,7 @@
     avance.actual = i; guardarAvance();
     const q = examen.preguntas[i], total = examen.preguntas.length;
     $(`#mapa [data-ir="${i}"]`).setAttribute('aria-current', 'true');
-    $('#pregunta').lang = BANCO[q.m].idioma || 'es';
+    $('#pregunta').lang = q.idioma || 'es';
     $('#pregunta').innerHTML = `
       <p class="pregunta__materia">${nombreDe(q.m)}</p>
       ${q.lec ? `<div class="lectura" tabindex="0" role="region" aria-label="Texto de lectura">${q.lec.split('\n').map(x => `<p>${pinta(x)}</p>`).join('')}</div>` : ''}
@@ -445,7 +482,7 @@
   examen = leer('ocsExamen'); avance = leer('ocsAvance');
   // Si lo guardado está incompleto o cambió el nombre de una materia, se ignora
   if (!examen || !avance || !Array.isArray(examen.preguntas) || !Array.isArray(avance.resp) ||
-      avance.resp.length !== examen.preguntas.length || !EXAMENES[examen.tipo] || !EXAMENES[examen.tipo].areas[examen.area] || !examen.preguntas.every(q => BANCO[q.m])) examen = avance = null;
+      avance.resp.length !== examen.preguntas.length || !EXAMENES[examen.tipo] || !EXAMENES[examen.tipo].areas[examen.area] || !examen.preguntas.every(q => MATERIAS[q.m])) examen = avance = null;
   if (examen && !avance.terminado && Date.now() >= examen.fin) { avance.terminado = examen.fin; avance.porTiempo = true; guardarAvance(); }
   if (examen && avance.terminado) mostrarResultado(); else mostrarInicio();
 })();

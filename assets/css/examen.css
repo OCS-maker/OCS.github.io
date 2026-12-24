@@ -8,39 +8,26 @@
 
 /* ---------- 1. Colores de cada examen y general ----------
    simulador.js escribe data-examen="unam" o "ipn" en <html> según el examen elegido.
-   --franja y --franja-texto   fondo y letras del encabezado y de la barra del reloj
-   --realce                    color de los detalles: avance, opción elegida, barras
-   Lo que no se cambia aquí se toma de ocs.css. */
+   · Con el tema Oscuro, el fondo queda negro y el examen pone sus detalles (aquí abajo).
+   · Con el tema IPN o UNAM se usan los colores completos de ocs.css, sección 2. */
 
-/* UNAM: azul y oro */
-html[data-examen="unam"] {                              /* noche */
+/* UNAM sobre negro: azul y oro */
+html[data-theme="oscuro"][data-examen="unam"] {
   --superficie: #07121f; --superficie-2: #0f2338;
   --texto-suave: #b4c3d6; --texto-tenue: #879ab2;
   --acento: #f0b429; --acento-texto: #00213f;
+  --marca: #003d79; --marca-honda: #002750;
   --realce: #f0b429; --realce-texto: #00213f;
-  --franja: #003d79; --franja-texto: #ffffff; --franja-detalle: #f0b429;
+  --franja: #003d79; --franja-detalle: #f0b429;
 }
-html[data-examen="unam"][data-theme="light"] {          /* día */
-  --superficie: #f1f5fa; --superficie-2: #e1eaf4;
-  --texto: #002b5c; --texto-suave: #3b5878; --texto-tenue: #5b728c;
-  --borde: rgba(0, 43, 92, 0.15); --borde-fuerte: rgba(0, 43, 92, 0.44);
-  --acento: #003d79; --acento-texto: #ffffff;
-  --realce: #003d79; --realce-texto: #ffffff;
-}
-/* IPN: guinda y blanco */
-html[data-examen="ipn"] {                               /* noche */
+/* IPN sobre negro: guinda y blanco */
+html[data-theme="oscuro"][data-examen="ipn"] {
   --superficie: #180810; --superficie-2: #341224;
   --texto-suave: #d8bccb; --texto-tenue: #b08c9f;
-  --acento: #ffffff; --acento-texto: #6c1d45;
-  --realce: #ffffff; --realce-texto: #6c1d45;
-  --franja: #6c1d45; --franja-texto: #ffffff; --franja-detalle: #ffffff;
-}
-html[data-examen="ipn"][data-theme="light"] {           /* día */
-  --superficie: #fbf4f7; --superficie-2: #f3e2ea;
-  --texto: #4a1030; --texto-suave: #744a60; --texto-tenue: #866075;
-  --borde: rgba(74, 16, 48, 0.15); --borde-fuerte: rgba(74, 16, 48, 0.44);
-  --acento: #6c1d45; --acento-texto: #ffffff;
-  --realce: #6c1d45; --realce-texto: #ffffff;
+  --acento-texto: #6c1d45;
+  --marca: #6c1d45; --marca-honda: #4a122e;
+  --realce-texto: #6c1d45;
+  --franja: #6c1d45;
 }
 
 /* Franja de color de lado a lado, que se desvanece hacia el fondo de la página */
