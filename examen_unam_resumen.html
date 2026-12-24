@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Estructura del examen tipo UNAM | OCS</title>
-  <meta name="description" content="Cuántas preguntas tiene cada materia en el examen tipo UNAM: 120 en total.">
+  <title>Estructura de los exámenes UNAM e IPN | OCS</title>
+  <meta name="description" content="Cuántas preguntas tiene cada materia en los exámenes de admisión de la UNAM (120) y el IPN (140).">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="canonical" href="https://ocs-maker.github.io/OCS.github.io/examen_unam_resumen.html">
@@ -12,8 +12,8 @@
   <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Estructura del examen tipo UNAM | OCS">
-  <meta property="og:description" content="Cuántas preguntas tiene cada materia en el examen tipo UNAM: 120 en total.">
+  <meta property="og:title" content="Estructura de los exámenes UNAM e IPN | OCS">
+  <meta property="og:description" content="Cuántas preguntas tiene cada materia en los exámenes de admisión de la UNAM (120) y el IPN (140).">
   <meta property="og:url" content="https://ocs-maker.github.io/OCS.github.io/examen_unam_resumen.html">
   <meta property="og:image" content="https://ocs-maker.github.io/OCS.github.io/assets/img/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -59,10 +59,11 @@
       <div class="contenedor">
         <header class="cabecera">
           <h1 class="titulo">Cómo se reparte el examen</h1>
-          <p class="subtitulo">120 preguntas de opción múltiple en 3 horas. Cada una vale un acierto y el reparto depende del área de tu carrera.</p>
+          <p class="subtitulo">El de la UNAM tiene 120 preguntas y el del IPN 140, los dos en 3 horas. Cada pregunta vale un acierto y el reparto depende del área de tu carrera.</p>
         </header>
         <!-- Preguntas por materia y área. Si cambian, actualiza también assets/js/simulador.js -->
-        <div class="tabla-caja" tabindex="0" role="region" aria-label="Preguntas por materia y área">
+        <h2 class="titulo-2" style="margin-bottom: 20px">UNAM</h2>
+        <div class="tabla-caja" tabindex="0" role="region" aria-label="UNAM: preguntas por materia y área">
         <table class="tabla">
           <thead><tr><th scope="col">Materia</th><th scope="col">Área 1</th><th scope="col">Área 2</th><th scope="col">Área 3</th><th scope="col">Área 4</th></tr></thead>
           <tbody>
@@ -86,8 +87,32 @@
           <li>Área 3: Ciencias Sociales</li>
           <li>Área 4: Humanidades y de las Artes</li>
         </ul>
+
+        <h2 class="titulo-2" style="margin: 72px 0 20px">IPN</h2>
+        <div class="tabla-caja" tabindex="0" role="region" aria-label="IPN: preguntas por materia y área">
+        <table class="tabla">
+          <thead><tr><th scope="col">Materia</th><th scope="col">Ingeniería</th><th scope="col">Médico Biológicas</th><th scope="col">Sociales</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Matemáticas</th><td>37</td><td>33</td><td>37</td></tr>
+            <tr><th scope="row">Competencia escrita</th><td>20</td><td>20</td><td>20</td></tr>
+            <tr><th scope="row">Competencia lectora</th><td>20</td><td>20</td><td>20</td></tr>
+            <tr><th scope="row">Química</th><td>17</td><td>17</td><td>17</td></tr>
+            <tr><th scope="row">Física</th><td>17</td><td>13</td><td>17</td></tr>
+            <tr><th scope="row">Biología</th><td>9</td><td>17</td><td>9</td></tr>
+            <tr><th scope="row">Historia</th><td>10</td><td>10</td><td>10</td></tr>
+            <tr><th scope="row">Reading comprehension</th><td>10</td><td>10</td><td>10</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>140</td><td>140</td><td>140</td></tr></tfoot>
+        </table>
+        </div>
+        <ul class="tabla__areas suave">
+          <li>Ingeniería: Ingeniería y Ciencias Físico Matemáticas</li>
+          <li>Médico Biológicas: Ciencias Médico Biológicas</li>
+          <li>Sociales: Ciencias Sociales y Administrativas. Su Química es solo de los cursos I y II</li>
+        </ul>
         <div class="botones" style="margin-top: 48px">
-          <a class="boton" href="examen_unam.html">Abrir simulador</a>
+          <a class="boton" href="examen_unam.html#unam">Simulador UNAM</a>
+          <a class="boton" href="examen_unam.html#ipn">Simulador IPN</a>
           <a class="boton boton--secundario" href="index.html#cursos">Volver a Cursos</a>
         </div>
       </div>

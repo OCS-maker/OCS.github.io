@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simulador de examen de admisión UNAM | OCS</title>
-  <meta name="description" content="Simulador del examen de admisión UNAM: 120 preguntas, las cuatro áreas, temporizador de 3 horas y revisión de tus errores.">
+  <title>Simulador de examen de admisión UNAM e IPN | OCS</title>
+  <meta name="description" content="Simulador de los exámenes de admisión de la UNAM (120 preguntas) y el IPN (140 preguntas), con temporizador de 3 horas y revisión de tus errores.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="canonical" href="https://ocs-maker.github.io/OCS.github.io/examen_unam.html">
@@ -12,8 +12,8 @@
   <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
-  <meta property="og:title" content="Simulador de examen de admisión UNAM | OCS">
-  <meta property="og:description" content="Simulador del examen de admisión UNAM: 120 preguntas, las cuatro áreas, temporizador de 3 horas y revisión de tus errores.">
+  <meta property="og:title" content="Simulador de examen de admisión UNAM e IPN | OCS">
+  <meta property="og:description" content="Simulador de los exámenes de admisión de la UNAM (120 preguntas) y el IPN (140 preguntas), con temporizador de 3 horas y revisión de tus errores.">
   <meta property="og:url" content="https://ocs-maker.github.io/OCS.github.io/examen_unam.html">
   <meta property="og:image" content="https://ocs-maker.github.io/OCS.github.io/assets/img/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -66,9 +66,10 @@
 
     <!-- ============ 1. INICIO ============ -->
     <section id="vista-inicio" hidden>
-      <header class="cabecera">
-        <h1 class="titulo">Simulador del examen de admisión</h1>
-        <p class="subtitulo">120 preguntas, repartidas por materia como en el examen real. Cada intento sortea preguntas distintas del banco.</p>
+      <!-- Título y texto cambian con el examen elegido (simulador.js) -->
+      <header class="cabecera franja">
+        <h1 class="titulo" id="inicio-titulo">Simulador del examen de admisión</h1>
+        <p class="subtitulo" id="inicio-texto"></p>
       </header>
 
       <div class="pendiente" id="pendiente" hidden>
@@ -128,7 +129,7 @@
         <div>
           <h1 class="resultado__numero"><span id="aciertos">0</span> <small id="aciertos-total"></small></h1>
           <p class="subtitulo" id="detalle"></p>
-          <p class="suave resultado__nota">Los aciertos que pide la UNAM cambian cada año según la carrera y el plantel. Compara tu número con el de la tuya.</p>
+          <p class="suave resultado__nota" id="nota-resultado"></p>
           <div class="botones">
             <button class="boton" type="button" id="otro">Hacer otro examen</button>
             <a class="boton boton--secundario" id="asesoria" target="_blank" rel="noopener noreferrer" href="https://wa.me/525579928461">Pedir asesoría</a>
@@ -174,7 +175,7 @@
     </div>
   </footer>
 
-  <!-- Banco de preguntas: un archivo por materia. Después va el simulador -->
+  <!-- Banco de preguntas de la UNAM: un archivo por materia. Después va el del IPN y el simulador -->
   <script src="assets/js/banco/espanol.js"></script>
   <script src="assets/js/banco/matematicas.js"></script>
   <script src="assets/js/banco/fisica.js"></script>
@@ -185,6 +186,19 @@
   <script src="assets/js/banco/geografia.js"></script>
   <script src="assets/js/banco/literatura.js"></script>
   <script src="assets/js/banco/filosofia.js"></script>
+  <!-- Banco del IPN -->
+  <script src="assets/js/banco/ipn-matematicas.js"></script>
+  <script src="assets/js/banco/ipn-escrita.js"></script>
+  <script src="assets/js/banco/ipn-lectora.js"></script>
+  <script src="assets/js/banco/ipn-ingles.js"></script>
+  <script src="assets/js/banco/ipn-historia.js"></script>
+  <script src="assets/js/banco/ipn-biologia-basica.js"></script>
+  <script src="assets/js/banco/ipn-biologia-medica.js"></script>
+  <script src="assets/js/banco/ipn-quimica.js"></script>
+  <script src="assets/js/banco/ipn-quimica-sociales.js"></script>
+  <script src="assets/js/banco/ipn-fisica-ingenieria.js"></script>
+  <script src="assets/js/banco/ipn-fisica-medica.js"></script>
+  <script src="assets/js/banco/ipn-fisica-sociales.js"></script>
   <script src="assets/js/simulador.js"></script>
 </body>
 </html>

@@ -18,37 +18,62 @@
   'use strict';
 
   /* ==================== 1. CONFIG · edita aquí ==================== */
+  /* Cada examen lleva: nombre, minutos, nota (sale en los resultados) y sus áreas.
+     Cada área lleva: nombre completo, corto (para los títulos), ejemplos de carreras
+     y preguntas = { archivo del banco: cuántas salen }.
+     · Con un + se juntan dos archivos en una sola materia: 'archivo-a+archivo-b': 17
+     · El total de preguntas se suma solo.
+     · Los colores de cada examen están en assets/css/examen.css, sección 1. */
   const EXAMENES = {
     unam: {
       nombre: 'UNAM',
-      activo: true,
       minutos: 180,                       // 3 horas
-      areas: {
+      nota: 'Los aciertos que pide la UNAM cambian cada año según la carrera y el plantel. Compara tu número con el de la tuya.',
+      areas: {                            // 120 preguntas en cada área
         1: {
-          nombre: 'Físico-Matemáticas e Ingenierías',
+          nombre: 'Área 1. Físico-Matemáticas e Ingenierías', corto: 'Área 1',
           ejemplos: 'Ingenierías, Arquitectura, Actuaría',
-          // materia (nombre del archivo del banco): cuántas preguntas. Deben sumar 120
           preguntas: { espanol: 18, matematicas: 26, fisica: 16, quimica: 10, biologia: 10, 'historia-universal': 10, 'historia-mexico': 10, literatura: 10, geografia: 10 }
         },
         2: {
-          nombre: 'Biológicas, Químicas y de la Salud',
+          nombre: 'Área 2. Biológicas, Químicas y de la Salud', corto: 'Área 2',
           ejemplos: 'Medicina, Psicología, Química',
           preguntas: { espanol: 18, matematicas: 24, fisica: 12, quimica: 13, biologia: 13, 'historia-universal': 10, 'historia-mexico': 10, literatura: 10, geografia: 10 }
         },
         3: {
-          nombre: 'Ciencias Sociales',
+          nombre: 'Área 3. Ciencias Sociales', corto: 'Área 3',
           ejemplos: 'Derecho, Administración, Economía',
           preguntas: { espanol: 18, matematicas: 24, fisica: 10, quimica: 10, biologia: 10, 'historia-universal': 14, 'historia-mexico': 14, literatura: 10, geografia: 10 }
         },
         4: {
-          nombre: 'Humanidades y Artes',
+          nombre: 'Área 4. Humanidades y Artes', corto: 'Área 4',
           ejemplos: 'Letras, Historia, Filosofía',
           preguntas: { espanol: 18, matematicas: 22, fisica: 10, quimica: 10, biologia: 10, 'historia-universal': 10, 'historia-mexico': 10, literatura: 10, geografia: 10, filosofia: 10 }
         }
       }
     },
-    // Para abrir el del Poli: pon activo: true y agrega sus minutos y áreas como arriba
-    ipn: { nombre: 'IPN (Poli)', activo: false }
+    ipn: {
+      nombre: 'IPN',
+      minutos: 180,                       // 3 horas
+      nota: 'El IPN no pide un mínimo fijo: ordena a los aspirantes por número de aciertos y el corte de cada carrera cambia cada año.',
+      areas: {                            // 140 preguntas en cada área (Guía IPN 2026, nivel superior)
+        ingenieria: {
+          nombre: 'Ingeniería y Ciencias Físico Matemáticas', corto: 'Ingeniería',
+          ejemplos: 'ESIME, ESIA, ESCOM, UPIICSA, ESFM',
+          preguntas: { 'ipn-matematicas': 37, 'ipn-escrita': 20, 'ipn-lectora': 20, 'ipn-ingles': 10, 'ipn-historia': 10, 'ipn-biologia-basica': 9, 'ipn-quimica': 17, 'ipn-fisica-ingenieria+ipn-fisica-medica': 17 }
+        },
+        medicas: {
+          nombre: 'Ciencias Médico Biológicas', corto: 'Médico Biológicas',
+          ejemplos: 'ESM, ENCB, ENMyH, ESEO, CICS',
+          preguntas: { 'ipn-matematicas': 33, 'ipn-escrita': 20, 'ipn-lectora': 20, 'ipn-ingles': 10, 'ipn-historia': 10, 'ipn-biologia-medica+ipn-biologia-basica': 17, 'ipn-quimica': 17, 'ipn-fisica-medica': 13 }
+        },
+        sociales: {
+          nombre: 'Ciencias Sociales y Administrativas', corto: 'Sociales',
+          ejemplos: 'ESCA, ESE, EST',
+          preguntas: { 'ipn-matematicas': 37, 'ipn-escrita': 20, 'ipn-lectora': 20, 'ipn-ingles': 10, 'ipn-historia': 10, 'ipn-biologia-basica': 9, 'ipn-quimica-sociales': 17, 'ipn-fisica-sociales+ipn-fisica-medica': 17 }
+        }
+      }
+    }
   };
   const AVISOS_MIN = [30, 10, 5];         // minutos restantes en los que avisa
   const WHATSAPP = '525579928461';
@@ -58,6 +83,10 @@
   const $ = (s, raiz) => (raiz || document).querySelector(s);
   const $$ = (s, raiz) => [...(raiz || document).querySelectorAll(s)];
   const LETRAS = 'ABCD';
+  const suma = cuotas => Object.values(cuotas).reduce((a, b) => a + b, 0);
+  const nombreDe = m => { const b = BANCO[m.split('+')[0]]; return b ? b.nombre : m; };
+  // Pinta la página con los colores del examen (assets/css/examen.css)
+  const colores = tipo => { document.documentElement.dataset.examen = tipo; };
 
 
   /* ==================== 2. FIGURAS ==================== */
@@ -87,7 +116,7 @@
 
 
   /* ==================== 3. ESCRITURA DE FÓRMULAS ==================== */
-  // Convierte x^{2}, H_{2}O, {1|2}, √{x}, __texto__ y _____ en HTML
+  // Convierte x^{2}, H_{2}O, {1|2}, √{x}, __texto__, _____ y ↵ en HTML
   const ESCAPE = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
   function pinta(t) {
     let html = '', i = 0, raya = false;
@@ -124,7 +153,7 @@
       } else if (c === '_' && t[i + 1] === '_') {
         html += raya ? '</u>' : '<u>'; raya = !raya; i += 2;
       } else {
-        html += c === '\n' ? '<br>' : ESCAPE[c] || c; i++;
+        html += c === '\n' || c === '↵' ? '<br>' : ESCAPE[c] || c; i++;
       }
     }
     return html + (raya ? '</u>' : '');
@@ -144,21 +173,23 @@
     return h;
   }
   function sortear(materia, cuantas, vistas) {
-    const banco = BANCO[materia];
-    if (!banco) return [];
-    const nuevas = l => { const n = l.filter(q => !vistas.has(huella(q))); return n; };
-    let salen = [];
-    if (banco.lecturas) {                 // un texto con todas sus preguntas
-      const textos = Object.keys(banco.lecturas).map(k => banco.preguntas.filter(q => q.lectura === k)).filter(l => l.length && l.length <= cuantas);
-      const libres = textos.filter(l => nuevas(l).length === l.length);
-      salen = revolver(libres.length ? libres : textos)[0] || [];
+    // Junta las preguntas de uno o varios archivos ('archivo-a+archivo-b')
+    const todas = materia.split('+').filter(m => BANCO[m]).flatMap(m => BANCO[m].preguntas.map(q => ({ m, q, h: huella(q) })));
+    // Primero las que no han salido en otros exámenes; después las demás
+    const frescasAntes = (lista, vista) => { const l = revolver(lista); return l.filter(x => !vista(x)).concat(l.filter(vista)); };
+    const sueltas = todas.filter(x => !x.q.lectura), salen = [];
+
+    // Textos de lectura: cada uno entra completo, con todas sus preguntas.
+    // Sale uno por examen, o los que quepan si la materia es de pura lectura
+    const textos = {};
+    todas.forEach(x => { if (x.q.lectura) (textos[x.q.lectura] = textos[x.q.lectura] || []).push(x); });
+    for (const t of frescasAntes(Object.values(textos), t => t.some(x => vistas.has(x.h)))) {
+      if (salen.length && sueltas.length) break;
+      if (salen.length + t.length <= cuantas) salen.push(...t);
     }
-    const sueltas = banco.preguntas.filter(q => !q.lectura), faltan = cuantas - salen.length;
-    // Primero las que no han salido; si no alcanzan, completa con las demás
-    const frescas = revolver(nuevas(sueltas)), usadas = revolver(sueltas.filter(q => vistas.has(huella(q))));
-    return salen.concat(frescas.concat(usadas).slice(0, faltan)).map(q => {
+    return salen.concat(frescasAntes(sueltas, x => vistas.has(x.h)).slice(0, cuantas - salen.length)).map(({ m, q, h }) => {
       const r = revolver(q.r);
-      return { m: materia, p: q.p, r, bien: r.indexOf(q.r[0]), fig: q.figura, lec: q.lectura && banco.lecturas[q.lectura], h: huella(q) };
+      return { m, p: q.p, r, bien: r.indexOf(q.r[0]), fig: q.figura, lec: q.lectura && BANCO[m].lecturas[q.lectura], h };
     });
   }
   function armar(tipo, area) {
@@ -195,28 +226,38 @@
   function barras(cuotas) {
     const max = Math.max(...Object.values(cuotas));
     return Object.entries(cuotas).sort((a, b) => b[1] - a[1]).map(([m, n], i) =>
-      `<li${i ? '' : ' class="lider"'}><span>${BANCO[m] ? BANCO[m].nombre : m}</span><i style="--n: ${n}; --max: ${max}"></i><b>${n}</b></li>`).join('');
+      `<li${i ? '' : ' class="lider"'}><span>${nombreDe(m)}</span><i style="--n: ${n}; --max: ${max}"></i><b>${n}</b></li>`).join('');
   }
   const elegido = n => ($(`input[name="${n}"]:checked`) || {}).value;
 
   function prepararInicio() {
-    $('#tipos').innerHTML = Object.entries(EXAMENES).map(([k, e], i) => `
-      <label class="eleccion${e.activo ? '' : ' eleccion--cerrada'}">
-        <input type="radio" name="tipo" value="${k}" ${e.activo ? '' : 'disabled'} ${i ? '' : 'checked'}>
-        <span><b>${e.nombre}</b><small>${e.activo ? `120 preguntas, ${e.minutos / 60} horas` : 'Próximamente'}</small></span>
-      </label>`).join('');
-    const areas = EXAMENES[elegido('tipo')].areas;
-    $('#areas').innerHTML = Object.entries(areas).map(([k, a], i) => `
+    // Un enlace como examen_unam.html#ipn abre ese examen ya elegido
+    const pedido = location.hash.slice(1), inicial = EXAMENES[pedido] ? pedido : Object.keys(EXAMENES)[0];
+    $('#tipos').innerHTML = Object.entries(EXAMENES).map(([k, e]) => `
       <label class="eleccion">
-        <input type="radio" name="area" value="${k}" ${i ? '' : 'checked'}>
-        <span><b>Área ${k}. ${a.nombre}</b><small>${a.ejemplos}</small></span>
+        <input type="radio" name="tipo" value="${k}" ${k === inicial ? 'checked' : ''}>
+        <span><b>${e.nombre}</b><small>${suma(Object.values(e.areas)[0].preguntas)} preguntas, ${e.minutos / 60} horas</small></span>
       </label>`).join('');
-    const pintar = () => {
-      $('#reparto-titulo').textContent = `Preguntas por materia, Área ${elegido('area')}`;
-      $('#reparto').innerHTML = barras(areas[elegido('area')].preguntas);
+    const pintarReparto = () => {
+      const a = EXAMENES[elegido('tipo')].areas[elegido('area')];
+      $('#reparto-titulo').textContent = `Preguntas por materia, ${a.corto}`;
+      $('#reparto').innerHTML = barras(a.preguntas);
     };
-    $('#areas').addEventListener('change', pintar);
-    pintar();
+    const pintarTipo = () => {
+      const tipo = elegido('tipo'), ex = EXAMENES[tipo];
+      colores(tipo);
+      $('#inicio-titulo').textContent = `Simulador del examen ${ex.nombre}`;
+      $('#inicio-texto').textContent = `${suma(Object.values(ex.areas)[0].preguntas)} preguntas en ${ex.minutos / 60} horas, repartidas por materia como en el examen real. Cada intento sortea preguntas distintas del banco.`;
+      $('#areas').innerHTML = Object.entries(ex.areas).map(([k, a], i) => `
+        <label class="eleccion">
+          <input type="radio" name="area" value="${k}" ${i ? '' : 'checked'}>
+          <span><b>${a.nombre}</b><small>${a.ejemplos}</small></span>
+        </label>`).join('');
+      pintarReparto();
+    };
+    $('#tipos').addEventListener('change', pintarTipo);
+    $('#areas').addEventListener('change', pintarReparto);
+    pintarTipo();
     $('#empezar').addEventListener('click', () => {
       const tipo = elegido('tipo'), area = elegido('area');
       if (avance && !avance.terminado && examen && !confirmarReemplazo()) return;
@@ -231,10 +272,14 @@
   }
   function confirmarReemplazo() { return window.confirm('Se borrará el examen que dejaste a medias. ¿Empezar uno nuevo?'); }
 
+  // «UNAM, Área 2» o «IPN, Ingeniería»
+  const titulo = ex => `${EXAMENES[ex.tipo].nombre}, ${EXAMENES[ex.tipo].areas[ex.area].corto}`;
+
   function mostrarInicio() {
+    colores(elegido('tipo'));
     const pendiente = examen && avance && !avance.terminado;
     $('#pendiente').hidden = !pendiente;
-    if (pendiente) $('#pendiente-texto').textContent = `UNAM, Área ${examen.area}: llevas ${contestadas()} de ${examen.preguntas.length} y te quedan ${reloj(examen.fin - Date.now())}.`;
+    if (pendiente) $('#pendiente-texto').textContent = `${titulo(examen)}: llevas ${contestadas()} de ${examen.preguntas.length} y te quedan ${reloj(examen.fin - Date.now())}.`;
     ver('inicio');
   }
 
@@ -256,7 +301,8 @@
   }
   function abrirExamen() {
     if (Date.now() >= examen.fin) { terminar(true); return; }
-    $('#examen-nombre').textContent = `${EXAMENES[examen.tipo].nombre}, Área ${examen.area}`;
+    colores(examen.tipo);
+    $('#examen-nombre').textContent = titulo(examen);
     pintarMapa();
     ver('examen');
     irA(avance.actual, true);
@@ -267,7 +313,8 @@
   function pintarMapa() {
     let html = '', materia = '';
     examen.preguntas.forEach((q, i) => {
-      if (q.m !== materia) { html += `${materia ? '</div></section>' : ''}<section><h3>${BANCO[q.m].nombre}</h3><div class="mapa__fila">`; materia = q.m; }
+      const m = nombreDe(q.m);
+      if (m !== materia) { html += `${materia ? '</div></section>' : ''}<section><h3>${m}</h3><div class="mapa__fila">`; materia = m; }
       html += `<button type="button" data-ir="${i}">${i + 1}</button>`;
     });
     $('#mapa').innerHTML = html + '</div></section>';
@@ -286,8 +333,9 @@
     avance.actual = i; guardarAvance();
     const q = examen.preguntas[i], total = examen.preguntas.length;
     $(`#mapa [data-ir="${i}"]`).setAttribute('aria-current', 'true');
+    $('#pregunta').lang = BANCO[q.m].idioma || 'es';
     $('#pregunta').innerHTML = `
-      <p class="pregunta__materia">${BANCO[q.m].nombre}</p>
+      <p class="pregunta__materia">${nombreDe(q.m)}</p>
       ${q.lec ? `<div class="lectura" tabindex="0" role="region" aria-label="Texto de lectura">${q.lec.split('\n').map(x => `<p>${pinta(x)}</p>`).join('')}</div>` : ''}
       <fieldset>
         <legend class="pregunta__texto" tabindex="-1"><span class="pregunta__num">${i + 1}.</span> ${pinta(q.p)}</legend>
@@ -354,18 +402,20 @@
 
   function mostrarResultado() {
     const qs = examen.preguntas, total = qs.length, bien = qs.filter((q, i) => acerto(i)).length;
+    colores(examen.tipo);
     const vacias = total - contestadas(), min = Math.round((avance.terminado - examen.inicio) / 60000);
     $('#aciertos').textContent = bien;
     $('#aciertos-total').textContent = `de ${total} aciertos`;
-    $('#detalle').textContent = `${avance.porTiempo ? 'Se acabó el tiempo. ' : ''}UNAM, Área ${examen.area}. ` +
+    $('#detalle').textContent = `${avance.porTiempo ? 'Se acabó el tiempo. ' : ''}${titulo(examen)}. ` +
       `${total - vacias - bien} incorrectas, ${vacias} sin contestar. ` +
       `Usaste ${min < 60 ? '' : Math.floor(min / 60) + ' h '}${min % 60} min.`;
+    $('#nota-resultado').textContent = EXAMENES[examen.tipo].nota;
     const por = {};
-    qs.forEach((q, i) => { const x = por[q.m] = por[q.m] || [0, 0]; x[1]++; if (acerto(i)) x[0]++; });
+    qs.forEach((q, i) => { const n = nombreDe(q.m), x = por[n] = por[n] || [0, 0]; x[1]++; if (acerto(i)) x[0]++; });
     // De la materia más floja a la más fuerte
     $('#por-materia').innerHTML = Object.entries(por).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).map(([m, [a, t]]) =>
-      `<li><span>${BANCO[m].nombre}</span><i><i style="width: ${a / t * 100}%"></i></i><b>${a}/${t}</b></li>`).join('');
-    $('#asesoria').href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola, hice el simulador UNAM (Área ${examen.area}) y saqué ${bien} de ${total}. Quiero una asesoría.`);
+      `<li><span>${m}</span><i><i style="width: ${a / t * 100}%"></i></i><b>${a}/${t}</b></li>`).join('');
+    $('#asesoria').href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola, hice el simulador ${titulo(examen)}, y saqué ${bien} de ${total}. Quiero una asesoría.`);
     $$('input[name="filtro"]').forEach(r => { r.checked = r.value === 'mal'; });
     pintarRevision('mal');
     ver('resultado');
@@ -379,7 +429,7 @@
       if (q.lec) lecturaPrevia = q.lec;
       const mia = avance.resp[i];
       return `<li>
-        <p class="pregunta__materia">${BANCO[q.m].nombre}</p>${lec}
+        <p class="pregunta__materia">${nombreDe(q.m)}</p>${lec}
         <p class="revision__pregunta"><span class="pregunta__num">${i + 1}.</span> ${pinta(q.p)}</p>${q.fig ? figura(q.fig) : ''}
         ${mia !== null && mia !== q.bien ? `<p class="revision__mia"><b>Tu respuesta:</b> ${pinta(q.r[mia])}</p>` : ''}
         <p class="revision__bien"><b>${mia === q.bien ? 'Tu respuesta, correcta' : 'Correcta'}:</b> ${pinta(q.r[q.bien])}</p></li>`;
@@ -395,7 +445,7 @@
   examen = leer('ocsExamen'); avance = leer('ocsAvance');
   // Si lo guardado está incompleto o cambió el nombre de una materia, se ignora
   if (!examen || !avance || !Array.isArray(examen.preguntas) || !Array.isArray(avance.resp) ||
-      avance.resp.length !== examen.preguntas.length || !examen.preguntas.every(q => BANCO[q.m])) examen = avance = null;
+      avance.resp.length !== examen.preguntas.length || !EXAMENES[examen.tipo] || !EXAMENES[examen.tipo].areas[examen.area] || !examen.preguntas.every(q => BANCO[q.m])) examen = avance = null;
   if (examen && !avance.terminado && Date.now() >= examen.fin) { avance.terminado = examen.fin; avance.porTiempo = true; guardarAvance(); }
   if (examen && avance.terminado) mostrarResultado(); else mostrarInicio();
 })();
