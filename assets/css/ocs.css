@@ -566,7 +566,9 @@ html[data-theme="light"] .icono-sol, html:not([data-theme="light"]) .icono-luna 
   .practica, .llamado { padding: 28px 20px; }
   .derivada { padding: 16px; }
   .barras li { grid-template-columns: 8.75rem 1fr 2ch; gap: 10px; }
-  .tabla thead th { font-size: 0.8125rem; }
+  .tabla thead th { font-size: 0.8125rem; white-space: normal; vertical-align: bottom; }
+  .tabla tbody th { padding-right: 12px; white-space: normal; }
+  .tabla :is(th, td) + :is(th, td) { padding-left: 10px; }
   .recurso--guias { grid-template-columns: 1fr; }
   .recurso__portadas img { width: calc(50% - 6px); }
   .plantilla { padding: 20px; }

@@ -1,6 +1,7 @@
 BANCO DE PREGUNTAS DE OCS
 =========================
-Hay un archivo por materia. Cada renglón es una pregunta:
+Hay un archivo por materia. Los que empiezan con ipn- son del examen del IPN;
+los demás son del examen de la UNAM. Cada renglón es una pregunta:
 
   { p: "La pregunta", r: ["CORRECTA", "incorrecta", "incorrecta", "incorrecta"] },
 
@@ -15,10 +16,12 @@ CÓMO ESCRIBIR FÓRMULAS
   __texto__      subrayado (dos guiones bajos de cada lado)
   _____          espacio por completar (tres guiones bajos o más)
   \n             salto de renglón
+  ↵              salto de renglón dentro de un párrafo de lectura (poemas, cartas)
 
 EXTRAS (van después de las respuestas)
   figura: "coseno"     dibuja una gráfica. Se definen en simulador.js, en FIGURAS
-  lectura: "huesos"    liga la pregunta a un texto (solo en espanol.js)
+  lectura: "huesos"    liga la pregunta a un texto (espanol.js, ipn-lectora.js
+                       e ipn-ingles.js). El texto va arriba, en "lecturas"
 
 SI LA PÁGINA DEJA DE FUNCIONAR después de editar, casi siempre falta una coma al
 final del renglón o quedó una comilla " dentro del texto. VS Code lo marca en rojo.
