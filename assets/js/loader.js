@@ -38,7 +38,7 @@
   // Tapa el contenido hasta que la pantalla de carga esté lista (evita parpadeos)
   html.classList.add('ocs-precarga');
   var estilo = document.createElement('style');
-  estilo.textContent = 'html.ocs-precarga body>*:not(.ocs-loader){visibility:hidden}' +
+  estilo.textContent = 'html.ocs-precarga body>*:not(.ocs-loader):not(.fondo-ondas){visibility:hidden}' +
     'html.ocs-precarga{background:var(--fondo,#000)}';
   document.head.appendChild(estilo);
 
@@ -110,12 +110,13 @@
   function mostrar() {
     construir();
     lluvia();
+    html.classList.add('ocs-cargando');
     loader.classList.add('is-active');
     return esperar(CONFIG.fundidoMs);
   }
   function ocultar() {
     if (!loader) return;
-    html.classList.remove('ocs-precarga');
+    html.classList.remove('ocs-precarga', 'ocs-cargando');
     loader.classList.remove('sin-fundido', 'is-active');
     esperar(CONFIG.fundidoMs).then(function () {
       if (!loader.classList.contains('is-active')) clearInterval(reloj);
@@ -145,6 +146,7 @@
     var yaVino = false;
     try { yaVino = sessionStorage.getItem('ocsVisita') === '1'; sessionStorage.setItem('ocsVisita', '1'); } catch (e) { /* modo privado */ }
     construir();
+    html.classList.add('ocs-cargando');
     loader.classList.add('sin-fundido', 'is-active');
     lluvia();
     esperar(yaVino ? CONFIG.entrePaginasMs : CONFIG.primeraVisitaMs).then(function () {

@@ -92,7 +92,11 @@
   }
 
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tiempo = 8, antes = 0, cuadro = 0, lentos = 0, fijo = quieto;
+  var tiempo = 8;
+  // Al pasar a otra página del sitio, las ondas siguen donde iban
+  try { var g = JSON.parse(sessionStorage.getItem('ocsOndas')); if (g && Date.now() - g[1] < 10000) tiempo = g[0] + (quieto ? 0 : (Date.now() - g[1]) / 1000); } catch (e) { /* modo privado */ }
+  addEventListener('pagehide', function () { try { sessionStorage.setItem('ocsOndas', JSON.stringify([tiempo, Date.now()])); } catch (e) { /* modo privado */ } });
+  var antes = 0, cuadro = 0, lentos = 0, fijo = quieto;
   function dibujar() { gl.uniform1f(u.t, tiempo * VELOCIDAD); gl.drawArrays(gl.TRIANGLES, 0, 3); }
   function enExamen() { var v = document.getElementById('vista-examen'); return v && !v.hidden; }   // sin distracciones al contestar
   function paso(ahora) {

@@ -1,18 +1,22 @@
 /* ==========================================================================
    OCS · PANTALLA DE CARGA / TRANSICIÓN BINARIA
    Lluvia de 0 y 1, fórmulas y código, con el logo OCS al centro.
+   No tiene fondo propio: el contenido se desvanece y quedan a la vista las
+   mismas ondas de la página (fondo.js), sin cortes.
    Los tiempos y los textos se cambian en assets/js/loader.js (CONFIG).
    ========================================================================== */
 .ocs-loader {
   position: fixed; inset: 0; z-index: 9999;
   display: grid; place-items: center; overflow: hidden;
-  background: linear-gradient(180deg, var(--fondo) 0%, var(--marca-honda) 60%, var(--marca) 100%);   /* colores del tema */
   color: #fff;
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity 0.22s ease-out, visibility 0s linear 0.22s;
 }
 
 .ocs-loader.is-active { opacity: 1; visibility: visible; pointer-events: all; transition: opacity 0.22s ease-out, visibility 0s; }
+/* El contenido de la página se va y regresa mientras las ondas siguen */
+body > *:not(.ocs-loader):not(.fondo-ondas) { transition: opacity 0.22s ease-out; }
+.ocs-cargando body > *:not(.ocs-loader):not(.fondo-ondas) { opacity: 0; }
 .ocs-loader.sin-fundido { transition: none; }
 
 /* Los dígitos se desvanecen hacia el centro para que el logo se lea limpio */
