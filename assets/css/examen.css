@@ -17,6 +17,7 @@ html[data-theme="oscuro"][data-examen="unam"] {
   --texto-suave: #b4c3d6; --texto-tenue: #879ab2;
   --acento: #f0b429; --acento-texto: #00213f;
   --marca: #003d79; --marca-honda: #002750;
+  --onda: #003f7c; --onda-luz: #7cc0ff;
   --realce: #f0b429; --realce-texto: #00213f;
   --franja: #003d79; --franja-detalle: #f0b429;
 }
@@ -26,6 +27,7 @@ html[data-theme="oscuro"][data-examen="ipn"] {
   --texto-suave: #d8bccb; --texto-tenue: #b08c9f;
   --acento-texto: #6c1d45;
   --marca: #6c1d45; --marca-honda: #4a122e;
+  --onda: #741e4c; --onda-luz: #ff9cc8;
   --realce-texto: #6c1d45;
   --franja: #6c1d45;
 }
