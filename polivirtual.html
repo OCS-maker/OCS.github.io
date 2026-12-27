@@ -12,6 +12,7 @@
   ➜ IMAGEN: están en assets/img/materias/. Cambia el src de la materia.
   ➜ AGREGAR materia: copia un <article class="materia"> completo.
   ➜ WhatsApp: reemplaza 525579928461.
+  ➜ CUENTA para transferencias y tarjeta en 3D: assets/js/compra.js, en CONFIG.
   ==========================================================================
 -->
 <html lang="es">
@@ -38,12 +39,14 @@
   <link rel="preload" href="assets/fonts/texto.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/ocs.css">
   <link rel="stylesheet" href="assets/css/loader.css">
+  <link rel="stylesheet" href="assets/css/compra.css">
 
   <!-- Tema de color y pantalla de carga: van sin "defer" para aplicarse
        antes de que se vea la página -->
   <script src="assets/js/tema.js"></script>
   <script src="assets/js/loader.js"></script>
   <script src="assets/js/fondo.js" defer></script>
+  <script src="assets/js/compra.js" defer></script>
 </head>
 <body>
 
@@ -72,7 +75,7 @@
       <div class="contenedor">
         <header class="cabecera">
           <h1 class="titulo">Materias de POLIVIRTUAL</h1>
-          <p class="subtitulo">$700 MXN la materia completa o $100 MXN por tarea. El botón abre WhatsApp con tu mensaje listo.</p>
+          <p class="subtitulo">$700 MXN la materia completa o $100 MXN por tarea. Pídela por WhatsApp o cómprala por transferencia.</p>
           <nav class="saltos" aria-label="Ramas">
             <a href="#matematicas">Matemáticas</a>
             <a href="#quimica">Química</a>
@@ -96,6 +99,7 @@
                     <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20%C3%81lgebra" target="_blank" rel="noopener noreferrer" aria-label="Álgebra completo, $700">Completo $700</a>
                     <a class="boton boton--secundario boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20%C3%81lgebra" target="_blank" rel="noopener noreferrer" aria-label="Álgebra por tarea, $100">Por tarea $100</a>
                   </div>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="POLIVIRTUAL de Álgebra" data-precios="Materia completa $700 | Una tarea $100" aria-label="Comprar POLIVIRTUAL de Álgebra por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -111,6 +115,7 @@
                     <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa" target="_blank" rel="noopener noreferrer" aria-label="Geometría y Trigonometría completo, $700">Completo $700</a>
                     <a class="boton boton--secundario boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa" target="_blank" rel="noopener noreferrer" aria-label="Geometría y Trigonometría por tarea, $100">Por tarea $100</a>
                   </div>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="POLIVIRTUAL de Geometría y Trigonometría" data-precios="Materia completa $700 | Una tarea $100" aria-label="Comprar POLIVIRTUAL de Geometría y Trigonometría por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -126,6 +131,7 @@
                     <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Geometr%C3%ADa%20Anal%C3%ADtica" target="_blank" rel="noopener noreferrer" aria-label="Geometría Analítica completo, $700">Completo $700</a>
                     <a class="boton boton--secundario boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Geometr%C3%ADa%20Anal%C3%ADtica" target="_blank" rel="noopener noreferrer" aria-label="Geometría Analítica por tarea, $100">Por tarea $100</a>
                   </div>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="POLIVIRTUAL de Geometría Analítica" data-precios="Materia completa $700 | Una tarea $100" aria-label="Comprar POLIVIRTUAL de Geometría Analítica por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -141,6 +147,7 @@
                     <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20C%C3%A1lculo%20Diferencial" target="_blank" rel="noopener noreferrer" aria-label="Cálculo Diferencial completo, $700">Completo $700</a>
                     <a class="boton boton--secundario boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Diferencial" target="_blank" rel="noopener noreferrer" aria-label="Cálculo Diferencial por tarea, $100">Por tarea $100</a>
                   </div>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="POLIVIRTUAL de Cálculo Diferencial" data-precios="Materia completa $700 | Una tarea $100" aria-label="Comprar POLIVIRTUAL de Cálculo Diferencial por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -156,6 +163,7 @@
                     <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20C%C3%A1lculo%20Integral" target="_blank" rel="noopener noreferrer" aria-label="Cálculo Integral completo, $700">Completo $700</a>
                     <a class="boton boton--secundario boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20C%C3%A1lculo%20Integral" target="_blank" rel="noopener noreferrer" aria-label="Cálculo Integral por tarea, $100">Por tarea $100</a>
                   </div>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="POLIVIRTUAL de Cálculo Integral" data-precios="Materia completa $700 | Una tarea $100" aria-label="Comprar POLIVIRTUAL de Cálculo Integral por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -178,6 +186,7 @@
                     <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Qu%C3%ADmica%20II" target="_blank" rel="noopener noreferrer" aria-label="Química II completo, $700">Completo $700</a>
                     <a class="boton boton--secundario boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20II" target="_blank" rel="noopener noreferrer" aria-label="Química II por tarea, $100">Por tarea $100</a>
                   </div>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="POLIVIRTUAL de Química II" data-precios="Materia completa $700 | Una tarea $100" aria-label="Comprar POLIVIRTUAL de Química II por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -193,6 +202,7 @@
                     <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20POLIVIRTUAL%20completo%20de%20Qu%C3%ADmica%20III" target="_blank" rel="noopener noreferrer" aria-label="Química III completo, $700">Completo $700</a>
                     <a class="boton boton--secundario boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20una%20tarea%20de%20POLIVIRTUAL%20de%20Qu%C3%ADmica%20III" target="_blank" rel="noopener noreferrer" aria-label="Química III por tarea, $100">Por tarea $100</a>
                   </div>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="POLIVIRTUAL de Química III" data-precios="Materia completa $700 | Una tarea $100" aria-label="Comprar POLIVIRTUAL de Química III por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
