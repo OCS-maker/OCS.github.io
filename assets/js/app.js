@@ -14,43 +14,52 @@
   var pestanas = [].slice.call(document.querySelectorAll('.pestana'));
 
   function existe(id) { return paneles.some(function (p) { return p.id === id; }); }
-  function idDesdeHash() {
-    var id = location.hash.slice(1);
-    id = ALIAS[id] || id;
-    return existe(id) ? id : PESTANA_INICIAL;
+  /* Un enlace puede llevar a una pestaña (#cursos) o a un apartado dentro de ella (#trabajos) */
+  function buscar(hash) {
+    var id = ALIAS[hash] || hash;
+    if (existe(id)) return { panel: id, apartado: null };
+    var el = id && document.getElementById(id), panel = el && el.closest('.panel');
+    return panel ? { panel: panel.id, apartado: el } : null;
+  }
+  function desdeHash() { return buscar(location.hash.slice(1)) || { panel: PESTANA_INICIAL, apartado: null }; }
+  function subirA(apartado, suave) {
+    if (!apartado) { window.scrollTo(0, 0); return; }
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    apartado.scrollIntoView({ behavior: suave && !quieto ? 'smooth' : 'auto', block: 'start' });
   }
 
-  function activar(id) {
+  function activar(id, apartado) {
     paneles.forEach(function (p) { p.classList.toggle('is-activa', p.id === id); });
     pestanas.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     document.title = document.getElementById(id).getAttribute('data-titulo');
-    window.scrollTo(0, 0);
+    subirA(apartado, false);
   }
 
-  function irA(id, guardar) {
-    if (guardar && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
-    if (document.getElementById(id).classList.contains('is-activa')) { window.scrollTo(0, 0); return; }
-    var cambiar = function () { activar(id); };
+  function irA(destino, guardar) {
+    var id = destino.panel, hash = '#' + (destino.apartado ? destino.apartado.id : id);
+    if (guardar && location.hash !== hash) history.pushState(null, '', hash);
+    if (document.getElementById(id).classList.contains('is-activa')) { subirA(destino.apartado, true); return; }
+    var cambiar = function () { activar(id, destino.apartado); };
     if (window.OCSLoader) window.OCSLoader.transicion(cambiar); else cambiar();
   }
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var id = a.getAttribute('href').slice(1);
-    id = ALIAS[id] || id;
-    if (!existe(id)) return;
+    var destino = buscar(a.getAttribute('href').slice(1));
+    if (!destino) return;
     e.preventDefault();
-    irA(id, true);
+    irA(destino, true);
   });
-  window.addEventListener('popstate', function () { irA(idDesdeHash(), false); });
+  window.addEventListener('popstate', function () { irA(desdeHash(), false); });
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  activar(idDesdeHash());
-  window.addEventListener('load', function () { if (location.hash) window.scrollTo(0, 0); });
+  var inicial = desdeHash();
+  activar(inicial.panel, inicial.apartado);
+  window.addEventListener('load', function () { if (location.hash) subirA(desdeHash().apartado, false); });
 
   /* ---- Aviso de cookies: guarda la respuesta para no volver a preguntar ---- */
   var aviso = document.getElementById('aviso-cookies');

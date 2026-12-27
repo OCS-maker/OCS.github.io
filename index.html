@@ -19,6 +19,7 @@
 
   ➜ CAMBIAR WhatsApp: reemplaza 525579928461 en los .html y en demos.js
   ➜ CAMBIAR una imagen: pon tu archivo en assets/img/ y cambia el "src"
+  ➜ AGREGAR un trabajo realizado: busca "TRABAJOS REALIZADOS" en la sección I
   ➜ AGREGAR un curso: hay un bloque listo para copiar en la sección II
   ==========================================================================
 -->
@@ -150,6 +151,7 @@
             <p class="subtitulo">Escribo el código, armo la estructura y cuido el diseño. Tú recibes una página lista para atender clientes.</p>
             <div class="botones">
               <a class="boton" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Cotizar mi sitio web</a>
+              <a class="boton boton--secundario" href="#trabajos">Ver trabajos realizados</a>
             </div>
           </div>
           <figure class="dibujo" data-capas>
@@ -176,6 +178,52 @@ pedido.onclick = () =&gt;
             </figcaption>
           </figure>
         </header>
+
+        <!-- ===== TRABAJOS REALIZADOS =====
+             Cada sitio es un <article class="trabajo">. Para AGREGAR OTRO:
+               1. Copia el bloque completo, desde <article> hasta </article>, y pégalo debajo.
+               2. Cambia el nombre, los textos y los enlaces.
+               3. Cambia name="calceton" por otro nombre en los 4 botones (no se puede repetir).
+               4. Pon tus dos imágenes en assets/img/trabajos/. Cada una lleva 4 pantallas
+                  del mismo tamaño, una debajo de otra, en el orden de los botones:
+                    computadora: 1200 x 3000 (4 de 1200 x 750)   celular: 400 x 3464 (4 de 400 x 866) -->
+        <div class="bloque" id="trabajos">
+          <h2 class="titulo-2">Trabajos realizados</h2>
+          <p class="subtitulo bloque__texto">Así queda un sitio terminado y en línea.</p>
+
+          <article class="trabajo">
+            <div class="trabajo__muestra">
+              <a class="trabajo__vista" href="https://calcetonmx.com/" target="_blank" rel="noopener" aria-label="Abrir calcetonmx.com en otra pestaña">
+                <div class="navegador"><div class="navegador__barra" aria-hidden="true"><i></i><i></i><i></i><span>calcetonmx.com</span></div>
+                  <div class="trabajo__pantalla"><img src="assets/img/trabajos/calceton-pc.webp" width="1200" height="3000" loading="lazy" decoding="async" alt="Sitio de CALCETÓN en computadora"></div></div>
+                <div class="telefono"><div class="trabajo__pantalla trabajo__pantalla--celular"><img src="assets/img/trabajos/calceton-celular.webp" width="400" height="3464" loading="lazy" decoding="async" alt="Sitio de CALCETÓN en celular"></div></div>
+              </a>
+              <fieldset class="trabajo__pantallas">
+                <legend>Recorre el sitio</legend>
+                <div class="opciones">
+                  <label class="opcion"><input type="radio" name="calceton" value="1" autocomplete="off" checked><span>Inicio</span></label>
+                  <label class="opcion"><input type="radio" name="calceton" value="2" autocomplete="off"><span>Catálogo</span></label>
+                  <label class="opcion"><input type="radio" name="calceton" value="3" autocomplete="off"><span>Cómo comprar</span></label>
+                  <label class="opcion"><input type="radio" name="calceton" value="4" autocomplete="off"><span>Suscripción</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="trabajo__texto">
+              <h3>CALCETÓN</h3>
+              <p>Tienda en línea de tenis, playeras, mochilas y accesorios de basketball.</p>
+              <ul class="trabajo__lista">
+                <li>Catálogo por categorías con buscador</li>
+                <li>Carrito con pago por transferencia o tarjeta</li>
+                <li>Suscripción mensual para clientes</li>
+                <li>Versión para celular y botón de WhatsApp</li>
+              </ul>
+              <div class="botones">
+                <a class="boton" href="https://calcetonmx.com/" target="_blank" rel="noopener">Visitar calcetonmx.com</a>
+                <a class="boton boton--secundario" href="https://wa.me/525579928461?text=Hola%2C%20vi%20el%20sitio%20de%20CALCET%C3%93N%20en%20tu%20p%C3%A1gina%20y%20quiero%20cotizar%20uno%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Quiero un sitio así</a>
+              </div>
+            </div>
+          </article>
+        </div>
 
         <div class="bloque">
         <h2 class="titulo-2">Pruébalo con tu negocio</h2>
