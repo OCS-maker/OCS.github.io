@@ -11,6 +11,7 @@
   ➜ IMAGEN: están en assets/img/materias/. Cambia el src de la materia.
   ➜ AGREGAR materia: copia un <article class="materia"> completo.
   ➜ WhatsApp: reemplaza 525579928461.
+  ➜ CUENTA para transferencias y tarjeta en 3D: assets/js/compra.js, en CONFIG.
   ==========================================================================
 -->
 <html lang="es">
@@ -37,12 +38,14 @@
   <link rel="preload" href="assets/fonts/texto.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/ocs.css">
   <link rel="stylesheet" href="assets/css/loader.css">
+  <link rel="stylesheet" href="assets/css/compra.css">
 
   <!-- Tema de color y pantalla de carga: van sin "defer" para aplicarse
        antes de que se vea la página -->
   <script src="assets/js/tema.js"></script>
   <script src="assets/js/loader.js"></script>
   <script src="assets/js/fondo.js" defer></script>
+  <script src="assets/js/compra.js" defer></script>
 </head>
 <body>
 
@@ -71,7 +74,7 @@
       <div class="contenedor">
         <header class="cabecera">
           <h1 class="titulo">Apoyo para tu ETS</h1>
-          <p class="subtitulo">Elige tu nivel y tu materia. El botón abre WhatsApp con tu mensaje listo.</p>
+          <p class="subtitulo">Elige tu nivel y tu materia. Pídela por WhatsApp o cómprala por transferencia.</p>
           <nav class="saltos" aria-label="Niveles">
             <a href="#nms">Nivel Medio Superior</a>
             <a href="#ns">Nivel Superior</a>
@@ -94,6 +97,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20%C3%81lgebra%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Álgebra, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Álgebra (NMS)" data-precios="$800" aria-label="Comprar ETS de Álgebra (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -107,6 +111,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Geometr%C3%ADa%20y%20Trigonometr%C3%ADa%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Geometría y Trigonometría, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Geometría y Trigonometría (NMS)" data-precios="$800" aria-label="Comprar ETS de Geometría y Trigonometría (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -120,6 +125,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Geometr%C3%ADa%20Anal%C3%ADtica%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Geometría Analítica, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Geometría Analítica (NMS)" data-precios="$800" aria-label="Comprar ETS de Geometría Analítica (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -133,6 +139,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Diferencial%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Diferencial, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Cálculo Diferencial (NMS)" data-precios="$800" aria-label="Comprar ETS de Cálculo Diferencial (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -146,6 +153,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Integral%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Integral, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Cálculo Integral (NMS)" data-precios="$800" aria-label="Comprar ETS de Cálculo Integral (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -159,6 +167,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Probabilidad%20y%20Estad%C3%ADstica%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Probabilidad y Estadística, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Probabilidad y Estadística (NMS)" data-precios="$800" aria-label="Comprar ETS de Probabilidad y Estadística (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -176,6 +185,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20I%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química I, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Química I (NMS)" data-precios="$800" aria-label="Comprar ETS de Química I (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -189,6 +199,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20II%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química II, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Química II (NMS)" data-precios="$800" aria-label="Comprar ETS de Química II (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -202,6 +213,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20III%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química III, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Química III (NMS)" data-precios="$800" aria-label="Comprar ETS de Química III (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -215,6 +227,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Qu%C3%ADmica%20IV%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Química IV, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Química IV (NMS)" data-precios="$800" aria-label="Comprar ETS de Química IV (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -232,6 +245,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20I%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Física I, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Física I (NMS)" data-precios="$800" aria-label="Comprar ETS de Física I (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -245,6 +259,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20II%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Física II, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Física II (NMS)" data-precios="$800" aria-label="Comprar ETS de Física II (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -258,6 +273,7 @@
                 <div class="materia__compra">
                   <span class="precio">$800 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20F%C3%ADsica%20III%20%28NMS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Física III, NMS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Física III (NMS)" data-precios="$800" aria-label="Comprar ETS de Física III (NMS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -279,6 +295,7 @@
                 <div class="materia__compra">
                   <span class="precio">$1200 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Diferencial%20e%20Integral%20%28NS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Diferencial e Integral, NS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Cálculo Diferencial e Integral (NS)" data-precios="$1200" aria-label="Comprar ETS de Cálculo Diferencial e Integral (NS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -292,6 +309,7 @@
                 <div class="materia__compra">
                   <span class="precio">$1200 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20C%C3%A1lculo%20Vectorial%20%28NS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Cálculo Vectorial, NS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Cálculo Vectorial (NS)" data-precios="$1200" aria-label="Comprar ETS de Cálculo Vectorial (NS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
@@ -305,6 +323,7 @@
                 <div class="materia__compra">
                   <span class="precio">$1200 <small>MXN</small></span>
                   <a class="boton boton--chico" href="https://wa.me/525579928461?text=Hola%2C%20quiero%20obtener%20el%20apoyo%20para%20ETS%20de%20Ecuaciones%20Diferenciales%20%28NS%29" target="_blank" rel="noopener noreferrer" aria-label="Obtener Ecuaciones Diferenciales, NS">Obtener</a>
+                  <button class="boton boton--secundario boton--chico boton--transferir" type="button" data-transferir="ETS de Ecuaciones Diferenciales (NS)" data-precios="$1200" aria-label="Comprar ETS de Ecuaciones Diferenciales (NS) por transferencia">Comprar por transferencia</button>
                 </div>
               </div>
             </article>
